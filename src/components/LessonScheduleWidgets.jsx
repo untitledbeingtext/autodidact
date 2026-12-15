@@ -7,26 +7,73 @@ function toLocalIsoDate(dateObj) {
   ).padStart(2, "0")}`;
 }
 
+function addDays(dateObj, days) {
+  const d = new Date(dateObj);
+  d.setDate(d.getDate() + days);
+  return d;
+}
+
+// Step one week forward (dir = 1) or backward (dir = -1), jumping over skipped (cancelled) weeks.
+function stepWeek(dateObj, dir, skippedSet) {
+  let d = addDays(dateObj, 7 * dir);
+  while (skippedSet.has(toLocalIsoDate(d))) d = addDays(d, 7 * dir);
+  return d;
+}
+
+function parseIso(iso) {
+  if (!iso) return null;
+  const d = new Date(`${iso}T00:00:00`);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+/**
+ * Lessons run weekly from a module start date (Lesson 1).
+ * options.skippedDates  -> ["YYYY-MM-DD"]: weeks with no class; lessons slide forward.
+ * options.dateOverrides -> { [lessonNumber]: "YYYY-MM-DD" }: delay a lesson to a new date,
+ *                          and following lessons continue weekly from that new date.
+ */
 export function buildLessonSchedule(
   lessons = [],
   currentLesson = 1,
-  anchorDateStr = "2026-12-16"
+  moduleStartDateStr = "2026-12-16",
+  options = {}
 ) {
-  const baseDate = new Date(`${anchorDateStr}T00:00:00`);
-  const safeBase = Number.isNaN(baseDate.getTime())
-    ? new Date("2026-12-16T00:00:00")
-    : baseDate;
+  const skipped = new Set(options.skippedDates || []);
+  const overrides = options.dateOverrides || {};
+  const todayIso = toLocalIsoDate(new Date());
 
-  return Array.from({ length: 10 }, (_, idx) => {
+  let cursor = parseIso(moduleStartDateStr) || new Date("2026-12-16T00:00:00");
+  while (skipped.has(toLocalIsoDate(cursor))) {
+    cursor = addDays(cursor, 7);
+  }
+
+  const slots = new Array(10);
+  const movedMap = new Array(10).fill(false);
+
+  for (let idx = 0; idx < 10; idx++) {
+    const lessonNum = idx + 1;
+    const explicitMove = parseIso(overrides[lessonNum]);
+
+    if (explicitMove) {
+      let d = explicitMove;
+      while (skipped.has(toLocalIsoDate(d))) {
+        d = addDays(d, 7);
+      }
+      slots[idx] = d;
+      movedMap[idx] = true;
+      cursor = d;
+    } else if (idx === 0) {
+      slots[idx] = cursor;
+    } else {
+      cursor = stepWeek(cursor, 1, skipped);
+      slots[idx] = cursor;
+    }
+  }
+
+  const rawItems = slots.map((dt, idx) => {
     const lessonNum = idx + 1;
     const found = lessons.find((l) => Number(l.lesson) === lessonNum);
-    const offsetWeeks = lessonNum - Number(currentLesson || 1);
-    const dt = new Date(safeBase);
-    dt.setDate(safeBase.getDate() + offsetWeeks * 7);
-
-    let status = "upcoming";
-    if (lessonNum < Number(currentLesson || 1)) status = "completed";
-    else if (lessonNum === Number(currentLesson || 1)) status = "active";
+    const finalIso = toLocalIsoDate(dt);
 
     return {
       lesson: lessonNum,
@@ -34,10 +81,23 @@ export function buildLessonSchedule(
       project: found?.project || "",
       concepts: found?.concepts || [],
       lessonUrl: found?.lessonUrl || "",
-      date: toLocalIsoDate(dt),
+      slotDate: finalIso,
+      date: finalIso,
+      moved: movedMap[idx],
       displayDate: dt.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit" }),
-      status,
     };
+  });
+
+  const autoNext = rawItems.find((item) => item.date >= todayIso)?.lesson ?? 10;
+  const activeLessonNum = options.manualLesson
+    ? Math.min(10, Math.max(1, Number(options.manualLesson)))
+    : autoNext;
+
+  return rawItems.map((item) => {
+    let status = "upcoming";
+    if (item.lesson < activeLessonNum) status = "completed";
+    else if (item.lesson === activeLessonNum) status = "active";
+    return { ...item, status };
   });
 }
 
@@ -63,12 +123,15 @@ export function LessonProgressStrip({
               key={item.lesson}
               type="button"
               onClick={() => onSelectLesson?.(item)}
-              title={`L${item.lesson} (${item.displayDate}): ${item.title}`}
+              title={`L${item.lesson} (${item.displayDate}${item.moved ? ", delayed" : ""}): ${item.title}`}
               className={`px-1.5 py-2 rounded-sm border text-center transition cursor-pointer ${boxStyle} ${isSelected ? "ring-2 ring-slate-900 ring-offset-1" : ""
                 }`}
             >
               <div className="text-[11px] font-semibold">L{item.lesson}</div>
-              <div className="text-[10px] opacity-85 mt-0.5">{item.displayDate}</div>
+              <div className="text-[10px] opacity-85 mt-0.5">
+                {item.displayDate}
+                {item.moved ? "*" : ""}
+              </div>
             </button>
           );
         })}
@@ -83,7 +146,9 @@ export function SidebarMonthlyCalendar({
   onSelectLessonByDate,
   googleConnected = false,
   onConnectGoogleCalendar,
+  skippedDates = [],
 }) {
+  const skippedSet = useMemo(() => new Set(skippedDates), [skippedDates]);
   const now = new Date();
   const todayIso = toLocalIsoDate(now);
 
@@ -172,6 +237,8 @@ export function SidebarMonthlyCalendar({
           } else if (isToday) {
             dayStyle = "bg-slate-900 text-white font-bold";
           }
+          const isSkipped = !matchedLesson && skippedSet.has(iso);
+          if (isSkipped) dayStyle = "bg-rose-50 text-rose-500 line-through";
 
           return (
             <button
@@ -182,9 +249,11 @@ export function SidebarMonthlyCalendar({
               title={
                 matchedLesson
                   ? `${classLabel ? `${classLabel} • ` : ""}L${matchedLesson.lesson}: ${matchedLesson.title}`
-                  : isToday
-                    ? `Today (${iso})`
-                    : iso
+                  : isSkipped
+                    ? `Class off (${iso})`
+                    : isToday
+                      ? `Today (${iso})`
+                      : iso
               }
               className={`h-6 w-full rounded flex items-center justify-center transition ${dayStyle} ${isToday && matchedLesson ? "ring-2 ring-amber-400" : ""
                 } ${matchedLesson ? "cursor-pointer" : "cursor-default"}`}

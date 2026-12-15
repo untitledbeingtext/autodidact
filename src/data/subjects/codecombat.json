@@ -1,0 +1,1740 @@
+{
+  "track": "CODECOMBAT",
+  "sessionsPerModule": 10,
+  "courses": [
+    {
+      "id": "CS1",
+      "name": "Computer Science 1",
+      "levels": [
+        {
+          "key": "cs1-1",
+          "module": "Module 1: Basic Syntax",
+          "title": "1. Level: Dungeons of Kithgard",
+          "summary": "Learn the basics of moving your hero and defeating enemies in the dungeon."
+        },
+        {
+          "key": "cs1-2",
+          "module": "Module 1: Basic Syntax",
+          "title": "2. Level: Gems in the Deep",
+          "summary": "Collect gems while avoiding spikes and ogres."
+        },
+        {
+          "key": "cs1-3",
+          "module": "Module 1: Basic Syntax",
+          "title": "3. Level: Shadow Guard",
+          "summary": "Sneak past the shadow guard without getting spotted."
+        },
+        {
+          "key": "cs1-4",
+          "module": "Module 1: Basic Syntax",
+          "title": "4. Level: Enemy Mine",
+          "summary": "Lure ogres onto explosive mines safely."
+        },
+        {
+          "key": "cs1-5",
+          "module": "Module 1: Basic Syntax",
+          "title": "5. Level: True Names",
+          "summary": "Target specific enemies by name when multiple foes appear."
+        },
+        {
+          "key": "cs1-6",
+          "module": "Module 1: Basic Syntax",
+          "title": "6. Level: Cellar Messenger",
+          "summary": "Navigate corridors and defeat ogres along the way."
+        },
+        {
+          "key": "cs1-7",
+          "module": "Module 1: Basic Syntax",
+          "title": "7. Concept Challenge: Level: Kithgard Gates",
+          "summary": "Open the gates and clear the path to the exit."
+        },
+        {
+          "key": "cs1-8",
+          "module": "Module 2: Arguments",
+          "title": "8. Level: Brawns",
+          "summary": "Use arguments to attack specific targets and collect gems."
+        },
+        {
+          "key": "cs1-9",
+          "module": "Module 2: Arguments",
+          "title": "9. Level: Woodlayer",
+          "summary": "Chop or clear paths and defeat ogres using arguments."
+        },
+        {
+          "key": "cs1-10",
+          "module": "Module 2: Arguments",
+          "title": "10. Level: The Raised Sword",
+          "summary": "Use attack arguments to defeat nearby munchkins."
+        },
+        {
+          "key": "cs1-11",
+          "module": "Module 2: Arguments",
+          "title": "11. Concept Challenge: Level: Dread Door",
+          "summary": "Break through the dread door and defeat the guards."
+        },
+        {
+          "key": "cs1-12",
+          "module": "Module 3: Loops",
+          "title": "12. Level: Haunted Kithmaze",
+          "summary": "Use a loop to navigate repetitive dungeon paths."
+        },
+        {
+          "key": "cs1-13",
+          "module": "Module 3: Loops",
+          "title": "13. Level: Riddling Kithmaze",
+          "summary": "Combine loop repetition with problem solving in the maze."
+        },
+        {
+          "key": "cs1-14",
+          "module": "Module 3: Loops",
+          "title": "14. Level: Cupboards of Kithgard",
+          "summary": "Attack cupboards to find items and gems using loops."
+        },
+        {
+          "key": "cs1-15",
+          "module": "Module 3: Loops",
+          "title": "15. Concept Challenge: Level: Known Enemy",
+          "summary": "Store an enemy in a variable and attack it inside a loop."
+        },
+        {
+          "key": "cs1-16",
+          "module": "Module 4: Variables",
+          "title": "16. Level: Master of Names",
+          "summary": "Assign targets to variables for cleaner, reusable commands."
+        },
+        {
+          "key": "cs1-17",
+          "module": "Module 4: Variables",
+          "title": "17. Level: Lowly Kithmen",
+          "summary": "Use variables to track and defeat incoming ogres."
+        },
+        {
+          "key": "cs1-18",
+          "module": "Module 4: Variables",
+          "title": "18. Level: A Hundred Lions",
+          "summary": "Clear waves of enemies and grab treasures using variables and loops."
+        },
+        {
+          "key": "cs1-19",
+          "module": "Module 4: Variables",
+          "title": "19. Concept Challenge: Level: The Final Kithmaze",
+          "summary": "Combine movement, variables, and loops to escape the final maze."
+        }
+      ]
+    },
+    {
+      "id": "CS2",
+      "name": "Computer Science 2",
+      "levels": [
+        {
+          "key": "cs2-1",
+          "module": "Module 1: Coordinate Systems",
+          "title": "1. Level: Defense of Plainswood",
+          "summary": "Build fences at specific XY coordinates to protect peasants."
+        },
+        {
+          "key": "cs2-2",
+          "module": "Module 1: Coordinate Systems",
+          "title": "2. Level: Winding Trail",
+          "summary": "Move along waypoints using XY coordinates."
+        },
+        {
+          "key": "cs2-3",
+          "module": "Module 1: Coordinate Systems",
+          "title": "3. Level: Peaks and Valleys",
+          "summary": "Navigate forest terrain using XY coordinates."
+        },
+        {
+          "key": "cs2-4",
+          "module": "Module 1: Coordinate Systems",
+          "title": "4. Level: Forest Evasion",
+          "summary": "Evade headhunters and move safely through the forest."
+        },
+        {
+          "key": "cs2-5",
+          "module": "Module 1: Coordinate Systems",
+          "title": "5. Concept Challenge: Level: Gem Berries",
+          "summary": "Use XY coordinates to collect gems."
+        },
+        {
+          "key": "cs2-6",
+          "module": "Module 2: Conditionals Part 1",
+          "title": "6. Level: Woodland Cubbies",
+          "summary": "Check corners and react conditionally for safety."
+        },
+        {
+          "key": "cs2-6a",
+          "module": "Module 2: Conditionals Part 1",
+          "title": "6a. Practice Level: Backwoods Ambush",
+          "summary": "Conditionally ambush ogre sentries in the backwoods."
+        },
+        {
+          "key": "cs2-7",
+          "module": "Module 2: Conditionals Part 1",
+          "title": "7. Level: Patrol Buster",
+          "summary": "Defeat ogre patrols with selective conditional targeting."
+        },
+        {
+          "key": "cs2-7a",
+          "module": "Module 2: Conditionals Part 1",
+          "title": "7a. Practice Level: Patrol Buster A",
+          "summary": "Practice selective conditional targeting against patrols."
+        },
+        {
+          "key": "cs2-8",
+          "module": "Module 2: Conditionals Part 1",
+          "title": "8. Level: Picnic Buster",
+          "summary": "Protect picnickers from patrolling ogres."
+        },
+        {
+          "key": "cs2-8a",
+          "module": "Module 2: Conditionals Part 1",
+          "title": "8a. Practice Level: Eagle Eye",
+          "summary": "Spot ogres using conditional checks."
+        },
+        {
+          "key": "cs2-9",
+          "module": "Module 2: Conditionals Part 1",
+          "title": "9. Level: If-stravaganza",
+          "summary": "Wait for the right condition before attacking incoming ogres."
+        },
+        {
+          "key": "cs2-10",
+          "module": "Module 2: Conditionals Part 1",
+          "title": "10. Level: Village Guard",
+          "summary": "Defend a village from marauding munchkins."
+        },
+        {
+          "key": "cs2-11",
+          "module": "Module 2: Conditionals Part 1",
+          "title": "11. Level: Thornbush Farm",
+          "summary": "Distinguish targets and defend the farm."
+        },
+        {
+          "key": "cs2-12",
+          "module": "Module 2: Conditionals Part 1",
+          "title": "12. Concept Challenge: Level: Cleanup",
+          "summary": "Use conditional (if) statements to check if enemies exist."
+        },
+        {
+          "key": "cs2-13",
+          "module": "Module 2: Conditionals Part 1",
+          "title": "13. Combo Challenge: Level: Middle Point",
+          "summary": "Combine XY coordinates and if-statements to protect the village."
+        },
+        {
+          "key": "cs2-14",
+          "module": "Module 3: Conditionals Part 2",
+          "title": "14. Level: Back to Back",
+          "summary": "Patrol village entrances defensively using if/else."
+        },
+        {
+          "key": "cs2-15",
+          "module": "Module 3: Conditionals Part 2",
+          "title": "15. Level: Ogre Encampment",
+          "summary": "Recover treasure from an ogre encampment."
+        },
+        {
+          "key": "cs2-16",
+          "module": "Module 3: Conditionals Part 2",
+          "title": "16. Concept Challenge: Level: Sacred Glade",
+          "summary": "Use an if-else statement to protect the glade."
+        },
+        {
+          "key": "cs2-17",
+          "module": "Module 3: Conditionals Part 2",
+          "title": "17. Level: Woodland Cleaver",
+          "summary": "Use cleave when enemies are close."
+        },
+        {
+          "key": "cs2-18",
+          "module": "Module 3: Conditionals Part 2",
+          "title": "18. Level: Elseweyr",
+          "summary": "Practice if/else branching logic."
+        },
+        {
+          "key": "cs2-19",
+          "module": "Module 3: Conditionals Part 2",
+          "title": "19. Level: Backwoods Standoff",
+          "summary": "Combine conditional checks with cleave attacks."
+        },
+        {
+          "key": "cs2-19a",
+          "module": "Module 3: Conditionals Part 2",
+          "title": "19a. Practice Level: Backwoods Standoff A",
+          "summary": "Practice cleaving groups of munchkins."
+        },
+        {
+          "key": "cs2-19b",
+          "module": "Module 3: Conditionals Part 2",
+          "title": "19b. Practice Level: Backwoods Standoff B",
+          "summary": "Final practice camp for conditional cleave logic."
+        },
+        {
+          "key": "cs2-20",
+          "module": "Module 3: Conditionals Part 2",
+          "title": "20. Challenge Level: Range Finder",
+          "summary": "Measure distance to targets before firing."
+        },
+        {
+          "key": "cs2-21",
+          "module": "Module 3: Conditionals Part 2",
+          "title": "21. Level: Peasant Protection",
+          "summary": "Stay near Victor and defend against approaching ogres."
+        },
+        {
+          "key": "cs2-22",
+          "module": "Module 3: Conditionals Part 2",
+          "title": "22. Level: Munchkin Swarm",
+          "summary": "Loot a chest while handling a swarm of munchkins."
+        },
+        {
+          "key": "cs2-23",
+          "module": "Module 3: Conditionals Part 2",
+          "title": "23. Concept Challenge: Level: Brave Ogres",
+          "summary": "Use if-else to defeat ogres that get close."
+        },
+        {
+          "key": "cs2-24",
+          "module": "Module 4: Conditionals Part 3",
+          "title": "24. Level: Maniac Munchkins",
+          "summary": "Defend while munchkins attack and open a chest."
+        },
+        {
+          "key": "cs2-25",
+          "module": "Module 4: Conditionals Part 3",
+          "title": "25. Concept Challenge: Level: Free Billy",
+          "summary": "Use else-if (elif) to free the trapped burl."
+        },
+        {
+          "key": "cs2-26",
+          "module": "Module 4: Conditionals Part 3",
+          "title": "26. Level: Forest Fire Dancing",
+          "summary": "Use nested if statements to dodge fireballs."
+        },
+        {
+          "key": "cs2-27",
+          "module": "Module 4: Conditionals Part 3",
+          "title": "27. Level: Stillness in Motion",
+          "summary": "Stay centered using nested if-statements."
+        },
+        {
+          "key": "cs2-28",
+          "module": "Module 4: Conditionals Part 3",
+          "title": "28. Level: The Agrippa Defense",
+          "summary": "Let enemies get close before striking."
+        },
+        {
+          "key": "cs2-28a",
+          "module": "Module 4: Conditionals Part 3",
+          "title": "28a. Practice Level: The Agrippa Defense A",
+          "summary": "Practice defensive timing with nested conditions."
+        },
+        {
+          "key": "cs2-28b",
+          "module": "Module 4: Conditionals Part 3",
+          "title": "28b. Practice Level: The Agrippa Defense B",
+          "summary": "Additional practice for defensive timing."
+        },
+        {
+          "key": "cs2-29",
+          "module": "Module 4: Conditionals Part 3",
+          "title": "29. Concept Challenge: Level: Dangerous Tree",
+          "summary": "Use nested if statements to defeat nearby ogres."
+        },
+        {
+          "key": "cs2-30",
+          "module": "Module 4: Conditionals Part 3",
+          "title": "30. Combo Challenge: Level: Last Guardian",
+          "summary": "Combine if-else, nested if, and comparison operators."
+        },
+        {
+          "key": "cs2-31",
+          "module": "Module 5: Functions Part 1",
+          "title": "31. Level: Village Rover",
+          "summary": "Use functions to simplify repetitive patrol routines."
+        },
+        {
+          "key": "cs2-32",
+          "module": "Module 5: Functions Part 1",
+          "title": "32. Level: Village Warder",
+          "summary": "Define multiple functions to defend the village."
+        },
+        {
+          "key": "cs2-33",
+          "module": "Module 5: Functions Part 1",
+          "title": "33. Level: Village Champion",
+          "summary": "Write your own functions to stop the ogre invasion."
+        },
+        {
+          "key": "cs2-34",
+          "module": "Module 5: Functions Part 1",
+          "title": "34. Level: A Fine Mint",
+          "summary": "Prevent ogre peons from stealing coins using functions."
+        },
+        {
+          "key": "cs2-35",
+          "module": "Module 5: Functions Part 1",
+          "title": "35. Concept Challenge: Level: Silent Village",
+          "summary": "Define and call a function."
+        },
+        {
+          "key": "cs2-36",
+          "module": "Module 6: Functions Part 2",
+          "title": "36. Level: Backwoods Fork",
+          "summary": "Use a function with parameters to simplify logic."
+        },
+        {
+          "key": "cs2-37",
+          "module": "Module 6: Functions Part 2",
+          "title": "37. Challenge Level: Tomb Raider",
+          "summary": "Navigate a tomb and clear obstacles using functions."
+        },
+        {
+          "key": "cs2-38",
+          "module": "Module 6: Functions Part 2",
+          "title": "38. Level: Tomb Ghost",
+          "summary": "Move carefully and attack wisely using functions."
+        },
+        {
+          "key": "cs2-39",
+          "module": "Module 6: Functions Part 2",
+          "title": "39. Level: Seek-and-Hide",
+          "summary": "Evade ogre hunters and handle nearby brawlers."
+        },
+        {
+          "key": "cs2-40",
+          "module": "Module 6: Functions Part 2",
+          "title": "40. Level: Forest Miners",
+          "summary": "Mine gems safely using parameterized functions."
+        },
+        {
+          "key": "cs2-41",
+          "module": "Module 6: Functions Part 2",
+          "title": "41. Challenge Level: Leave it to Cleaver",
+          "summary": "Defend the homestead with function parameters."
+        },
+        {
+          "key": "cs2-42",
+          "module": "Module 6: Functions Part 2",
+          "title": "42. Concept Challenge: Level: Timberland Trap",
+          "summary": "Use a function with a parameter to avoid traps."
+        },
+        {
+          "key": "cs2-43",
+          "module": "Module 6: Functions Part 2",
+          "title": "43. Level: Return to Thornbush Farm",
+          "summary": "Defend Thornbush Farm using function parameters."
+        },
+        {
+          "key": "cs2-43a",
+          "module": "Module 6: Functions Part 2",
+          "title": "43a. Practice Level: Return to Thornbush Farm A",
+          "summary": "Practice farm defense with parameters."
+        },
+        {
+          "key": "cs2-43b",
+          "module": "Module 6: Functions Part 2",
+          "title": "43b. Practice Level: Return to Thornbush Farm B",
+          "summary": "Additional practice for parameterized defense."
+        },
+        {
+          "key": "cs2-44",
+          "module": "Module 6: Functions Part 2",
+          "title": "44. Challenge Level: Agrippa Refactored",
+          "summary": "Refactor defense logic into clean functions."
+        },
+        {
+          "key": "cs2-45",
+          "module": "Module 6: Functions Part 2",
+          "title": "45. Challenge Level: Closed Crossroad",
+          "summary": "Choose actions by location and function logic."
+        },
+        {
+          "key": "cs2-46",
+          "module": "Module 6: Functions Part 2",
+          "title": "46. Challenge Level: Greed Traps",
+          "summary": "Avoid traps and defeat ogres using functions."
+        },
+        {
+          "key": "cs2-47",
+          "module": "Module 6: Functions Part 2",
+          "title": "47. Concept Challenge: Challenge Level: Last Cannon",
+          "summary": "Define and use a function with multiple parameters."
+        },
+        {
+          "key": "cs2-48",
+          "module": "Module 6: Functions Part 2",
+          "title": "48. Combo Challenge: Challenge Level: Functional Patrol",
+          "summary": "Combine patrol logic, conditionals, and functions."
+        },
+        {
+          "key": "cs2-49",
+          "module": "Module 7: Events",
+          "title": "49. Challenge Level: Backwoods Buddy",
+          "summary": "Command a pet to speak using events."
+        },
+        {
+          "key": "cs2-49a",
+          "module": "Module 7: Events",
+          "title": "49a. Practice Level: Buddy's Name A",
+          "summary": "Practice pet event responses."
+        },
+        {
+          "key": "cs2-49b",
+          "module": "Module 7: Events",
+          "title": "49b. Practice Level: Buddy's Name B",
+          "summary": "Practice handling pet events."
+        },
+        {
+          "key": "cs2-50",
+          "module": "Module 7: Events",
+          "title": "50. Challenge Level: Buddy's Name",
+          "summary": "Respond to pet event messages."
+        },
+        {
+          "key": "cs2-51",
+          "module": "Module 7: Events",
+          "title": "51. Challenge Level: Phd Kitty",
+          "summary": "Use pet event handlers to answer questions."
+        },
+        {
+          "key": "cs2-52",
+          "module": "Module 7: Events",
+          "title": "52. Challenge Level: Pet Quiz",
+          "summary": "Use event handlers to solve a pet quiz."
+        },
+        {
+          "key": "cs2-53",
+          "module": "Module 7: Events",
+          "title": "53. Concept Challenge: Level: Timely Word",
+          "summary": "Use event handlers and the hear event."
+        },
+        {
+          "key": "cs2-54",
+          "module": "Module 7: Events",
+          "title": "54. Challenge Level: Go Fetch",
+          "summary": "Send your pet for help when trapped."
+        },
+        {
+          "key": "cs2-55",
+          "module": "Module 7: Events",
+          "title": "55. Challenge Level: Guard Dog",
+          "summary": "Use pet events to guard against enemies."
+        },
+        {
+          "key": "cs2-56",
+          "module": "Module 7: Events",
+          "title": "56. Challenge Level: Long Road",
+          "summary": "Navigate the road and use potions/events wisely."
+        },
+        {
+          "key": "cs2-57",
+          "module": "Module 7: Events",
+          "title": "57. Concept Challenge: Level: Tough Bait",
+          "summary": "Practice using the spawn event."
+        },
+        {
+          "key": "cs2-58",
+          "module": "Module 7: Events",
+          "title": "58. Challenge Level: Forest Jogging",
+          "summary": "Coordinate pet movement via events."
+        },
+        {
+          "key": "cs2-59",
+          "module": "Module 7: Events",
+          "title": "59. Challenge Level: Forest Cannon Dancing",
+          "summary": "Keep your pet safe from cannonballs using events."
+        },
+        {
+          "key": "cs2-60",
+          "module": "Module 7: Events",
+          "title": "60. Concept Challenge: Level: Sharp Bait",
+          "summary": "Work with event handlers and event data."
+        },
+        {
+          "key": "cs2-61",
+          "module": "Module 7: Events",
+          "title": "61. Combo Challenge: Level: Eventful Skirmish",
+          "summary": "Combine hear and spawn events to protect the village."
+        },
+        {
+          "key": "cs2-62",
+          "module": "Module 7: Events",
+          "title": "62. Arena: Power Peak",
+          "summary": "Command a pet and survive in the Power Peak arena."
+        }
+      ]
+    },
+    {
+      "id": "CS3",
+      "name": "Computer Science 3",
+      "levels": [
+        {
+          "key": "cs3-1",
+          "module": "Module 1: Expressions",
+          "title": "1. Challenge Level: Friend and Foe",
+          "summary": "Distinguish friends from foes using expressions."
+        },
+        {
+          "key": "cs3-2",
+          "module": "Module 1: Expressions",
+          "title": "2. Challenge Level: Deja Brew",
+          "summary": "Work with string expressions and loops."
+        },
+        {
+          "key": "cs3-3",
+          "module": "Module 1: Expressions",
+          "title": "3. Challenge Level: Reward and Ruination",
+          "summary": "Evaluate expressions to collect rewards safely."
+        },
+        {
+          "key": "cs3-4",
+          "module": "Module 1: Expressions",
+          "title": "4. Concept Challenge: Challenge Level: Air Rescue Service",
+          "summary": "Concatenate strings to rescue peasants."
+        },
+        {
+          "key": "cs3-5",
+          "module": "Module 1: Expressions",
+          "title": "5. Challenge Level: The Wizard's Door",
+          "summary": "Use mathematical expressions to find the door."
+        },
+        {
+          "key": "cs3-6",
+          "module": "Module 1: Expressions",
+          "title": "6. Challenge Level: The Wizard's Haunt",
+          "summary": "Calculate positions with math expressions."
+        },
+        {
+          "key": "cs3-7",
+          "module": "Module 1: Expressions",
+          "title": "7. Challenge Level: The Wizard's Plane",
+          "summary": "Solve math expression challenges in the plane."
+        },
+        {
+          "key": "cs3-8",
+          "module": "Module 1: Expressions",
+          "title": "8. Concept Challenge: Challenge Level: True Alchemy",
+          "summary": "Practice basic math operators and expressions."
+        },
+        {
+          "key": "cs3-9",
+          "module": "Module 2: Properties",
+          "title": "9. Challenge Level: Coincrumbs",
+          "summary": "Use object properties to collect treasure and avoid traps."
+        },
+        {
+          "key": "cs3-10",
+          "module": "Module 2: Properties",
+          "title": "10. Challenge Level: White Rabbit",
+          "summary": "Follow targets using their properties."
+        },
+        {
+          "key": "cs3-11",
+          "module": "Module 2: Properties",
+          "title": "11. Challenge Level: Chameleons",
+          "summary": "Identify enemies using properties."
+        },
+        {
+          "key": "cs3-12",
+          "module": "Module 2: Properties",
+          "title": "12. Concept Challenge: Level: Rich and Safe",
+          "summary": "Use the pos property to collect gems."
+        },
+        {
+          "key": "cs3-13",
+          "module": "Module 2: Properties",
+          "title": "13. Combo Challenge: Level: Wind Correction",
+          "summary": "Use properties and expressions to aim accurately."
+        },
+        {
+          "key": "cs3-14",
+          "module": "Module 2: Properties",
+          "title": "14. Challenge Level: Backwoods Bombardier",
+          "summary": "Use target positions to aim artillery."
+        },
+        {
+          "key": "cs3-15",
+          "module": "Module 2: Properties",
+          "title": "15. Level: Thumb Biter",
+          "summary": "Check enemy properties before acting."
+        },
+        {
+          "key": "cs3-16",
+          "module": "Module 2: Properties",
+          "title": "16. Level: Endangered Burl",
+          "summary": "Protect burls while hunting ogres using properties."
+        },
+        {
+          "key": "cs3-17",
+          "module": "Module 2: Properties",
+          "title": "17. Level: Taunting",
+          "summary": "Differentiate ogre types using properties."
+        },
+        {
+          "key": "cs3-18",
+          "module": "Module 2: Properties",
+          "title": "18. Concept Challenge: Level: Wrong Type",
+          "summary": "Use unit type and equality operators to find enemies."
+        },
+        {
+          "key": "cs3-19",
+          "module": "Module 3: Return",
+          "title": "19. Challenge Level: Burlbole Grove",
+          "summary": "Use functions with return values to decide attacks."
+        },
+        {
+          "key": "cs3-20",
+          "module": "Module 3: Return",
+          "title": "20. Challenge Level: Blind Distance",
+          "summary": "Return distance calculations from helper functions."
+        },
+        {
+          "key": "cs3-21",
+          "module": "Module 3: Return",
+          "title": "21. Challenge Level: Hit and Freeze",
+          "summary": "Use return values to evaluate targets."
+        },
+        {
+          "key": "cs3-22",
+          "module": "Module 3: Return",
+          "title": "22. Challenge Level: Coin Hunter",
+          "summary": "Use return statements to filter valid coins."
+        },
+        {
+          "key": "cs3-23",
+          "module": "Module 3: Return",
+          "title": "23. Challenge Level: Agrippa Returned",
+          "summary": "Refactor defense helpers using return values."
+        },
+        {
+          "key": "cs3-24",
+          "module": "Module 3: Return",
+          "title": "24. Challenge Level: Metal Detector",
+          "summary": "Check target conditions with functions returning booleans."
+        },
+        {
+          "key": "cs3-25",
+          "module": "Module 3: Return",
+          "title": "25. Concept Challenge: Level: Ogre Invaders",
+          "summary": "Write a function with a return statement to target ogres."
+        },
+        {
+          "key": "cs3-26",
+          "module": "Module 3: Return",
+          "title": "26. Combo Challenge: Level: Forest Storm",
+          "summary": "Combine equality, type property, and return statements."
+        },
+        {
+          "key": "cs3-27",
+          "module": "Module 4: Comparisons",
+          "title": "27. Level: Passing Through",
+          "summary": "Use comparison operators to avoid peaceful ogres."
+        },
+        {
+          "key": "cs3-28",
+          "module": "Module 4: Comparisons",
+          "title": "28. Challenge Level: Useful Competitors",
+          "summary": "Filter coins from poison using comparisons."
+        },
+        {
+          "key": "cs3-29",
+          "module": "Module 4: Comparisons",
+          "title": "29. Level: Wonderglade",
+          "summary": "Check item types and conditions with comparisons."
+        },
+        {
+          "key": "cs3-30",
+          "module": "Module 4: Comparisons",
+          "title": "30. Level: Cursed Wonderglade",
+          "summary": "Navigate hazards using comparison logic."
+        },
+        {
+          "key": "cs3-31",
+          "module": "Module 4: Comparisons",
+          "title": "31. Concept Challenge: Level: Wild Alliance",
+          "summary": "Use the not-equal operator to avoid attacking burls."
+        },
+        {
+          "key": "cs3-32",
+          "module": "Module 4: Comparisons",
+          "title": "32. Level: Gems or Death",
+          "summary": "Use comparisons and if-statements to choose targets."
+        },
+        {
+          "key": "cs3-33",
+          "module": "Module 4: Comparisons",
+          "title": "33. Level: Burls Beets Booleans",
+          "summary": "Practice boolean comparisons and logic."
+        },
+        {
+          "key": "cs3-34",
+          "module": "Module 4: Comparisons",
+          "title": "34. Challenge Level: Salted Earth",
+          "summary": "Defend the settlement using comparisons."
+        },
+        {
+          "key": "cs3-35",
+          "module": "Module 4: Comparisons",
+          "title": "35. Challenge Level: Star Shower",
+          "summary": "Collect valuable items using comparison checks."
+        },
+        {
+          "key": "cs3-36",
+          "module": "Module 4: Comparisons",
+          "title": "36. Level: Forest Shadow",
+          "summary": "Move stealthily and compare distances/positions."
+        },
+        {
+          "key": "cs3-37",
+          "module": "Module 4: Comparisons",
+          "title": "37. Concept Challenge: Level: Warders",
+          "summary": "Use boolean OR to target munchkins or throwers."
+        },
+        {
+          "key": "cs3-38",
+          "module": "Module 4: Comparisons",
+          "title": "38. Challenge Level: Spring Thunder",
+          "summary": "Use boolean conditions to collect loot safely."
+        },
+        {
+          "key": "cs3-39",
+          "module": "Module 4: Comparisons",
+          "title": "39. Challenge Level: Teleport Lasso",
+          "summary": "Combine comparisons and boolean logic."
+        },
+        {
+          "key": "cs3-40",
+          "module": "Module 4: Comparisons",
+          "title": "40. Challenge Level: Brawler Hunt",
+          "summary": "Target brawlers using comparison conditions."
+        },
+        {
+          "key": "cs3-41",
+          "module": "Module 4: Comparisons",
+          "title": "41. Concept Challenge: Level: Helpful Hunting",
+          "summary": "Identify sick burls using boolean AND."
+        },
+        {
+          "key": "cs3-42",
+          "module": "Module 4: Comparisons",
+          "title": "42. Challenge Level: Usual Day",
+          "summary": "Simplify recurring boolean checks."
+        },
+        {
+          "key": "cs3-43",
+          "module": "Module 4: Comparisons",
+          "title": "43. Challenge Level: Logical Path",
+          "summary": "Follow the path using compound boolean logic."
+        },
+        {
+          "key": "cs3-44",
+          "module": "Module 4: Comparisons",
+          "title": "44. Challenge Level: Logical Circle",
+          "summary": "Solve multi-step boolean logic puzzles."
+        },
+        {
+          "key": "cs3-45",
+          "module": "Module 4: Comparisons",
+          "title": "45. Challenge Level: Logical Conclusion",
+          "summary": "Apply compound boolean expressions to rescue Lukacs."
+        },
+        {
+          "key": "cs3-46",
+          "module": "Module 4: Comparisons",
+          "title": "46. Combo Challenge: Level: Nonandor",
+          "summary": "Use logical operators to make smart decisions."
+        },
+        {
+          "key": "cs3-47",
+          "module": "Module 5: Movement",
+          "title": "47. Level: The Mighty Sand Yak",
+          "summary": "Dodge sand yaks using movement and vector/coordinate logic."
+        },
+        {
+          "key": "cs3-48",
+          "module": "Module 5: Movement",
+          "title": "48. Level: Oasis",
+          "summary": "Navigate past sand yaks to reach the oasis."
+        },
+        {
+          "key": "cs3-49",
+          "module": "Module 5: Movement",
+          "title": "49. Level: Sarven Road",
+          "summary": "Watch for ogre scouts while moving down the road."
+        },
+        {
+          "key": "cs3-50",
+          "module": "Module 5: Movement",
+          "title": "50. Concept Challenge: Level: Dried Irrigation",
+          "summary": "Use relative coordinates to move."
+        },
+        {
+          "key": "cs3-51",
+          "module": "Module 5: Movement",
+          "title": "51. Level: Sarven Gaps",
+          "summary": "Build fences at calculated positions to protect the oasis."
+        },
+        {
+          "key": "cs3-52",
+          "module": "Module 5: Movement",
+          "title": "52. Level: Crossroads",
+          "summary": "Defend the trading post by checking attack directions."
+        },
+        {
+          "key": "cs3-53",
+          "module": "Module 5: Movement",
+          "title": "53. Level: Interception",
+          "summary": "Intercept ogres and protect your peasant."
+        },
+        {
+          "key": "cs3-54",
+          "module": "Module 5: Movement",
+          "title": "54. Level: Thunderhooves",
+          "summary": "Fence off stampeding sand yaks."
+        },
+        {
+          "key": "cs3-55",
+          "module": "Module 5: Movement",
+          "title": "55. Concept Challenge: Level: Friendly Minefield",
+          "summary": "Use position comparison to navigate a minefield."
+        },
+        {
+          "key": "cs3-56",
+          "module": "Module 5: Movement",
+          "title": "56. Level: Kithgard Enchanter",
+          "summary": "Use functions to solve dungeon challenges."
+        },
+        {
+          "key": "cs3-57",
+          "module": "Module 6: Properties Revisited",
+          "title": "57. Level: Minesweeper",
+          "summary": "Lead peasants safely using object properties."
+        },
+        {
+          "key": "cs3-58",
+          "module": "Module 6: Properties Revisited",
+          "title": "58. Level: Operation 'Killdeer'",
+          "summary": "Use properties and conditions to bait and defeat enemies."
+        },
+        {
+          "key": "cs3-59",
+          "module": "Module 6: Properties Revisited",
+          "title": "59. Level: Medical Attention",
+          "summary": "Monitor health properties and get healed when needed."
+        },
+        {
+          "key": "cs3-60",
+          "module": "Module 6: Properties Revisited",
+          "title": "60. Concept Challenge: Level: Valley of the King",
+          "summary": "Attack while health is above a threshold of maxHealth."
+        },
+        {
+          "key": "cs3-61",
+          "module": "Module 6: Properties Revisited",
+          "title": "61. Combo Challenge: Level: Valley of a Thousand Rocks",
+          "summary": "Combine properties, loops, and conditionals to pass safely."
+        },
+        {
+          "key": "cs3-62",
+          "module": "Module 6: Properties Revisited",
+          "title": "62. Level: Keeping Time",
+          "summary": "Track time and gold to summon allies in time."
+        },
+        {
+          "key": "cs3-63",
+          "module": "Module 6: Properties Revisited",
+          "title": "63. Level: Crux of the Desert",
+          "summary": "Place fire-traps using coordinate and direction properties."
+        },
+        {
+          "key": "cs3-64",
+          "module": "Module 7: Break and Continue",
+          "title": "64. Level: Hoarding Gold",
+          "summary": "Use break to stop collecting gold when needed."
+        },
+        {
+          "key": "cs3-65",
+          "module": "Module 7: Break and Continue",
+          "title": "65. Level: Decoy Drill",
+          "summary": "Gather gold and build decoys using loop control."
+        },
+        {
+          "key": "cs3-66",
+          "module": "Module 7: Break and Continue",
+          "title": "66. Concept Challenge: Level: Greed Protection",
+          "summary": "Use break when it is time to head to safety."
+        },
+        {
+          "key": "cs3-67",
+          "module": "Module 7: Break and Continue",
+          "title": "67. Level: Continuous Alchemy",
+          "summary": "Use continue to skip invalid cases in loops."
+        },
+        {
+          "key": "cs3-68",
+          "module": "Module 7: Break and Continue",
+          "title": "68. Concept Challenge: Level: Master Of Camouflage",
+          "summary": "Use continue to skip iterations cleanly."
+        },
+        {
+          "key": "cs3-69",
+          "module": "Module 7: Break and Continue",
+          "title": "69. Combo Challenge: Level: Escape to the Spring",
+          "summary": "Combine continue, break, time, and gold to escape."
+        },
+        {
+          "key": "cs3-70",
+          "module": "Module 7: Break and Continue",
+          "title": "70. Level: Fast and Furry-ous",
+          "summary": "Use loop control and conditions to catch targets."
+        },
+        {
+          "key": "cs3-71",
+          "module": "Module 7: Break and Continue",
+          "title": "71. Level: Sand Mushrooms",
+          "summary": "Filter items using continue and conditionals."
+        },
+        {
+          "key": "cs3-72",
+          "module": "Module 7: Break and Continue",
+          "title": "72. Level: Mushroom Noise",
+          "summary": "Avoid hazards using loop flow control."
+        },
+        {
+          "key": "cs3-73",
+          "module": "Module 7: Break and Continue",
+          "title": "73. Level: Key Traps",
+          "summary": "Command allies/pets to avoid key traps."
+        },
+        {
+          "key": "cs3-74",
+          "module": "Module 7: Break and Continue",
+          "title": "74. Level: Chain of Command",
+          "summary": "Issue pet commands via event handlers."
+        },
+        {
+          "key": "cs3-75",
+          "module": "Module 7: Break and Continue",
+          "title": "75. Level: Pet Engineer",
+          "summary": "Use pet events to operate battle devices."
+        },
+        {
+          "key": "cs3-76",
+          "module": "Module 7: Break and Continue",
+          "title": "76. Level: Pet Translator",
+          "summary": "Process pet messages with string/event logic."
+        },
+        {
+          "key": "cs3-77",
+          "module": "Module 7: Break and Continue",
+          "title": "77. Challenge Level: Pet Adjutant",
+          "summary": "Coordinate pet actions using events."
+        },
+        {
+          "key": "cs3-78",
+          "module": "Module 7: Break and Continue",
+          "title": "78. Challenge Level: Alchemic Power",
+          "summary": "Use event handlers and conditions to win battles."
+        },
+        {
+          "key": "cs3-79",
+          "module": "Module 7: Break and Continue",
+          "title": "79. Concept Challenge: Challenge Level: Pet Explorer",
+          "summary": "Use event data to identify the right speaker."
+        },
+        {
+          "key": "cs3-80",
+          "module": "Module 7: Break and Continue",
+          "title": "80. Challenge Level: Dangerous Key",
+          "summary": "Choose the right key using event/message clues."
+        },
+        {
+          "key": "cs3-81",
+          "module": "Module 7: Break and Continue",
+          "title": "81. Challenge Level: Olympic Race",
+          "summary": "Run and complete the race using loops and events."
+        },
+        {
+          "key": "cs3-82",
+          "module": "Module 7: Break and Continue",
+          "title": "82. Arena: Cross Bones",
+          "summary": "Head-to-head arena battle in the desert."
+        }
+      ]
+    },
+    {
+      "id": "CS4",
+      "name": "Computer Science 4",
+      "levels": [
+        {
+          "key": "cs4-1",
+          "module": "Module 1: While Loops Revisited",
+          "title": "1. Level: Dust",
+          "summary": "Use while loops to handle canyon ambushes."
+        },
+        {
+          "key": "cs4-2",
+          "module": "Module 1: While Loops Revisited",
+          "title": "2. Level: Double Cheek",
+          "summary": "Collect gold stealthily using while loops."
+        },
+        {
+          "key": "cs4-3",
+          "module": "Module 1: While Loops Revisited",
+          "title": "3. Level: Canyon of Storms",
+          "summary": "Observe animals and react using while loops."
+        },
+        {
+          "key": "cs4-4",
+          "module": "Module 1: While Loops Revisited",
+          "title": "4. Level: No Pain No Gain",
+          "summary": "Manage stamina and actions inside a while loop."
+        },
+        {
+          "key": "cs4-5",
+          "module": "Module 1: While Loops Revisited",
+          "title": "5. Level: Desert Combat",
+          "summary": "Command soldiers and fight foes in a while loop."
+        },
+        {
+          "key": "cs4-6",
+          "module": "Module 1: While Loops Revisited",
+          "title": "6. Level: Bait and Switch",
+          "summary": "Place decoys and lure ogres using while loops."
+        },
+        {
+          "key": "cs4-7",
+          "module": "Module 1: While Loops Revisited",
+          "title": "7. Level: Mirage Maker",
+          "summary": "Lure brawlers away with decoys before attacking."
+        },
+        {
+          "key": "cs4-8",
+          "module": "Module 1: While Loops Revisited",
+          "title": "8. Level: Spinach Power",
+          "summary": "Use while loops and buffs to clear enemies."
+        },
+        {
+          "key": "cs4-9",
+          "module": "Module 2: Lists Part 1",
+          "title": "9. Level: Team Work",
+          "summary": "Work with lists/arrays of items and targets."
+        },
+        {
+          "key": "cs4-10",
+          "module": "Module 2: Lists Part 1",
+          "title": "10. Level: Coordinated Defense",
+          "summary": "Position defenses using list elements."
+        },
+        {
+          "key": "cs4-11",
+          "module": "Module 2: Lists Part 1",
+          "title": "11. Level: Recruiting Queue",
+          "summary": "Iterate through a queue/list one by one."
+        },
+        {
+          "key": "cs4-12",
+          "module": "Module 2: Lists Part 1",
+          "title": "12. Level: Second Gem",
+          "summary": "Index into lists to pick the right gem."
+        },
+        {
+          "key": "cs4-13",
+          "module": "Module 3: Lists Part 2",
+          "title": "13. Level: Sarven Savior",
+          "summary": "Filter friends from foes using lists."
+        },
+        {
+          "key": "cs4-14",
+          "module": "Module 3: Lists Part 2",
+          "title": "14. Level: Bank Raid",
+          "summary": "Defend gold by iterating over enemy lists."
+        },
+        {
+          "key": "cs4-15",
+          "module": "Module 3: Lists Part 2",
+          "title": "15. Level: Wandering Souls",
+          "summary": "Process lists of targets to clear the area."
+        },
+        {
+          "key": "cs4-16",
+          "module": "Module 3: Lists Part 2",
+          "title": "16. Level: Lurkers",
+          "summary": "Filter ogres out of mixed unit lists."
+        },
+        {
+          "key": "cs4-17",
+          "module": "Module 3: Lists Part 2",
+          "title": "17. Level: Preferential Treatment",
+          "summary": "Prioritize dangerous enemies from a list."
+        },
+        {
+          "key": "cs4-18",
+          "module": "Module 3: Lists Part 2",
+          "title": "18. Level: Sarven Shepherd",
+          "summary": "Defend the oasis from waves of ogres using lists."
+        },
+        {
+          "key": "cs4-19",
+          "module": "Module 3: Lists Part 2",
+          "title": "19. Challenge Level: Shine Getter",
+          "summary": "Filter only gold coins from available items."
+        },
+        {
+          "key": "cs4-20",
+          "module": "Module 3: Lists Part 2",
+          "title": "20. Level: Marauder",
+          "summary": "Target enemies efficiently using list filtering."
+        },
+        {
+          "key": "cs4-21",
+          "module": "Module 3: Lists Part 2",
+          "title": "21. Level: Sand Snakes",
+          "summary": "Find targets from lists when nearest-glasses are jammed."
+        },
+        {
+          "key": "cs4-22",
+          "module": "Module 3: Lists Part 2",
+          "title": "22. Level: Odd Sandstorm",
+          "summary": "Separate friends from foes using lists."
+        },
+        {
+          "key": "cs4-23",
+          "module": "Module 3: Lists Part 2",
+          "title": "23. Challenge Level: Mad Maxer",
+          "summary": "Find the farthest or specific target in a list."
+        },
+        {
+          "key": "cs4-24",
+          "module": "Module 4: Movement Revisited",
+          "title": "24. Challenge Level: Brittle Morale",
+          "summary": "Target the commander first in a list."
+        },
+        {
+          "key": "cs4-25",
+          "module": "Module 4: Movement Revisited",
+          "title": "25. Challenge Level: Mad Maxer Strikes Back",
+          "summary": "Find the weakest enemy from a list."
+        },
+        {
+          "key": "cs4-26",
+          "module": "Module 4: Movement Revisited",
+          "title": "26. Challenge Level: Wishing Well",
+          "summary": "Collect an exact coin total from item lists."
+        },
+        {
+          "key": "cs4-27",
+          "module": "Module 4: Movement Revisited",
+          "title": "27. Level: Crag Tag",
+          "summary": "Chase a moving target using updated positions."
+        },
+        {
+          "key": "cs4-28",
+          "module": "Module 4: Movement Revisited",
+          "title": "28. Level: Slalom",
+          "summary": "Weave between points to collect gems and avoid traps."
+        },
+        {
+          "key": "cs4-29",
+          "module": "Module 4: Movement Revisited",
+          "title": "29. Level: Ogre Gorge Gouger",
+          "summary": "Gather gold and handle ogres in the gorge."
+        },
+        {
+          "key": "cs4-30",
+          "module": "Module 4: Movement Revisited",
+          "title": "30. Level: Cloudrip Commander",
+          "summary": "Summon and command troops with list/loop logic."
+        },
+        {
+          "key": "cs4-31",
+          "module": "Module 4: Movement Revisited",
+          "title": "31. Level: Mountain Mercenaries",
+          "summary": "Raise funds to summon soldiers and survive waves."
+        },
+        {
+          "key": "cs4-32",
+          "module": "Module 5: For Loops",
+          "title": "32. Level: Timber Guard",
+          "summary": "Use for loops to command troops."
+        },
+        {
+          "key": "cs4-33",
+          "module": "Module 5: For Loops",
+          "title": "33. Level: Zoo Keeper",
+          "summary": "Protect the Yeti cage using for loops over friends."
+        },
+        {
+          "key": "cs4-34",
+          "module": "Module 5: For Loops",
+          "title": "34. Level: Noble Sacrifice",
+          "summary": "Command soldiers with for loops to clear ogre camps."
+        },
+        {
+          "key": "cs4-35",
+          "module": "Module 5: For Loops",
+          "title": "35. Level: Hunting Party",
+          "summary": "Search for ogre camps using for loops."
+        },
+        {
+          "key": "cs4-36",
+          "module": "Module 5: For Loops",
+          "title": "36. Level: Borrowed Sword",
+          "summary": "Use for loops to coordinate attacks against enemies."
+        },
+        {
+          "key": "cs4-37",
+          "module": "Module 5: For Loops",
+          "title": "37. Arena: Summation Summit",
+          "summary": "Gather gems/gold and summon units in Summation Summit."
+        }
+      ]
+    },
+    {
+      "id": "CS5",
+      "name": "Computer Science 5",
+      "levels": [
+        {
+          "key": "cs5-1",
+          "module": "Module 1: Functions Revisited",
+          "title": "1. Level: Vital Powers",
+          "summary": "Structure multi-step logic with reusable functions."
+        },
+        {
+          "key": "cs5-2",
+          "module": "Module 1: Functions Revisited",
+          "title": "2. Level: The Two Flowers",
+          "summary": "Protect the Ring Bearer using modular functions."
+        },
+        {
+          "key": "cs5-3",
+          "module": "Module 1: Functions Revisited",
+          "title": "3. Level: Hunters and Prey",
+          "summary": "Protect reindeer and hunt ogres using functions."
+        },
+        {
+          "key": "cs5-4",
+          "module": "Module 1: Functions Revisited",
+          "title": "4. Level: Reaping Fire",
+          "summary": "Defend your mine with mines and griffins via functions."
+        },
+        {
+          "key": "cs5-5",
+          "module": "Module 1: Functions Revisited",
+          "title": "5. Challenge Level: Toil and Trouble",
+          "summary": "Handle ogre witches using helper functions."
+        },
+        {
+          "key": "cs5-6",
+          "module": "Module 1: Functions Revisited",
+          "title": "6. Level: Mixed Unit Tactics",
+          "summary": "Command mixed troop types cleanly with functions."
+        },
+        {
+          "key": "cs5-7",
+          "module": "Module 2: Modulo",
+          "title": "7. Level: Steelclaw Gap",
+          "summary": "Use the modulo operator (%) to assign periodic actions."
+        },
+        {
+          "key": "cs5-8",
+          "module": "Module 2: Modulo",
+          "title": "8. Level: Ring Bearer",
+          "summary": "Escort the Ring Bearer using modulo/periodic checks."
+        },
+        {
+          "key": "cs5-9",
+          "module": "Module 2: Modulo",
+          "title": "9. Level: Library Tactician",
+          "summary": "Command troops in waves using modulo."
+        },
+        {
+          "key": "cs5-10",
+          "module": "Module 2: Modulo",
+          "title": "10. Level: The Geometry of Flowers",
+          "summary": "Draw geometric flower patterns using math and modulo."
+        },
+        {
+          "key": "cs5-11",
+          "module": "Module 3: Strings",
+          "title": "11. Level: The Spy Among Us",
+          "summary": "Inspect names and strings to identify spies."
+        },
+        {
+          "key": "cs5-12",
+          "module": "Module 3: Strings",
+          "title": "12. Level: In My Name",
+          "summary": "Match string patterns/characters to unlock the chest."
+        },
+        {
+          "key": "cs5-13",
+          "module": "Module 3: Strings",
+          "title": "13. Level: Highlanders",
+          "summary": "Filter units by name/string properties."
+        },
+        {
+          "key": "cs5-14",
+          "module": "Module 4: For Loops Revisited",
+          "title": "14. Level: Perimeter Defense",
+          "summary": "Place defenses around a perimeter using for loops."
+        },
+        {
+          "key": "cs5-15",
+          "module": "Module 4: For Loops Revisited",
+          "title": "15. Challenge Level: Dangerous Tracks",
+          "summary": "Place traps along tracks using for loops."
+        },
+        {
+          "key": "cs5-16",
+          "module": "Module 4: For Loops Revisited",
+          "title": "16. Level: Resource Valleys",
+          "summary": "Assign peasants to gather from resource valleys."
+        },
+        {
+          "key": "cs5-17",
+          "module": "Module 4: For Loops Revisited",
+          "title": "17. Level: Flawless Pairs",
+          "summary": "Find matching pairs of gems using nested/for loops."
+        },
+        {
+          "key": "cs5-18",
+          "module": "Module 4: For Loops Revisited",
+          "title": "18. Level: Twins Power",
+          "summary": "Coordinate pairs/twins using loops."
+        },
+        {
+          "key": "cs5-19",
+          "module": "Module 4: For Loops Revisited",
+          "title": "19. Level: Think Ahead",
+          "summary": "Predict moves and react using loop logic."
+        },
+        {
+          "key": "cs5-20",
+          "module": "Module 4: For Loops Revisited",
+          "title": "20. Level: Grid Search",
+          "summary": "Search grid coordinates systematically using loops."
+        },
+        {
+          "key": "cs5-21",
+          "module": "Module 4: For Loops Revisited",
+          "title": "21. Level: Grid Minefield",
+          "summary": "Traverse or target grid cells safely with loops."
+        },
+        {
+          "key": "cs5-22",
+          "module": "Module 4: For Loops Revisited",
+          "title": "22. Level: To Arms!",
+          "summary": "Alert and command soldiers using for loops."
+        },
+        {
+          "key": "cs5-23",
+          "module": "Module 5: Matrices",
+          "title": "23. Level: Power Points",
+          "summary": "Read and navigate 2D grid/matrix points."
+        },
+        {
+          "key": "cs5-24",
+          "module": "Module 5: Matrices",
+          "title": "24. Level: Danger Valley",
+          "summary": "Rescue hostages using 2D matrix/grid logic."
+        },
+        {
+          "key": "cs5-25",
+          "module": "Module 5: Matrices",
+          "title": "25. Level: Sleepwalkers",
+          "summary": "Avoid waking yetis using matrix checks."
+        },
+        {
+          "key": "cs5-26",
+          "module": "Module 5: Matrices",
+          "title": "26. Level: Cannon Landing Force",
+          "summary": "Calculate landing/grid targets using matrices."
+        },
+        {
+          "key": "cs5-27",
+          "module": "Module 5: Matrices",
+          "title": "27. Challenge Level: Snowdrops",
+          "summary": "Track grid positions/states using 2D arrays."
+        },
+        {
+          "key": "cs5-28",
+          "module": "Module 5: Matrices",
+          "title": "28. Challenge Level: Reindeer Wakeup",
+          "summary": "Use arrays to track and wake reindeer."
+        },
+        {
+          "key": "cs5-29",
+          "module": "Module 5: Matrices",
+          "title": "29. Challenge Level: Reindeer Spotter",
+          "summary": "Check array entries to place reindeer in pens."
+        },
+        {
+          "key": "cs5-30",
+          "module": "Module 5: Matrices",
+          "title": "30. Level: Reindeer Tender",
+          "summary": "Check and modify arrays to organize reindeer."
+        },
+        {
+          "key": "cs5-31",
+          "module": "Module 5: Matrices",
+          "title": "31. Level: Ritual of Rectangling",
+          "summary": "Compute rectangular bounds/areas from points."
+        },
+        {
+          "key": "cs5-32",
+          "module": "Module 5: Matrices",
+          "title": "32. Challenge Level: Square Shield",
+          "summary": "Use geometry and array/grid calculations to defend."
+        },
+        {
+          "key": "cs5-33",
+          "module": "Module 5: Matrices",
+          "title": "33. Challenge Level: Area of Yetis",
+          "summary": "Calculate areas/regions to counter yetis."
+        },
+        {
+          "key": "cs5-34",
+          "module": "Module 5: Matrices",
+          "title": "34. Level: Bits And Trits",
+          "summary": "Encode/decode values with base/bit logic."
+        }
+      ]
+    },
+    {
+      "id": "CS6",
+      "name": "Computer Science 6",
+      "levels": [
+        {
+          "key": "cs6-1",
+          "module": "Module 1: Common Algorithms",
+          "title": "1. Level: Misty Island Mine",
+          "summary": "Coordinate peasants and defenses using common algorithms."
+        },
+        {
+          "key": "cs6-2",
+          "module": "Module 1: Common Algorithms",
+          "title": "2. Level: Grim Determination",
+          "summary": "Command paladins against ogre warlocks."
+        },
+        {
+          "key": "cs6-3",
+          "module": "Module 1: Common Algorithms",
+          "title": "3. Level: Yeti Eater",
+          "summary": "Find extreme/target values in collections to defeat yetis."
+        },
+        {
+          "key": "cs6-4",
+          "module": "Module 1: Common Algorithms",
+          "title": "4. Level: Antipodes",
+          "summary": "Find opposite/matching pairs using algorithms."
+        },
+        {
+          "key": "cs6-5",
+          "module": "Module 1: Common Algorithms",
+          "title": "5. Level: The Hunt Begins",
+          "summary": "Compute the average size of a population as a baseline."
+        },
+        {
+          "key": "cs6-6",
+          "module": "Module 1: Common Algorithms",
+          "title": "6. Level: Yak Heist",
+          "summary": "Filter elements above the average value."
+        },
+        {
+          "key": "cs6-7",
+          "module": "Module 1: Common Algorithms",
+          "title": "7. Level: Slumbering Sample",
+          "summary": "Sample and aggregate data from a group."
+        },
+        {
+          "key": "cs6-8",
+          "module": "Module 2: Vectors",
+          "title": "8. Challenge Level: Circle Walking",
+          "summary": "Use vectors to mirror or offset movement."
+        },
+        {
+          "key": "cs6-9",
+          "module": "Module 2: Vectors",
+          "title": "9. Challenge Level: Skating Away",
+          "summary": "Navigate around obstacles using vector math."
+        },
+        {
+          "key": "cs6-9a",
+          "module": "Module 2: Vectors",
+          "title": "9a. Practice Level: Brewball",
+          "summary": "Practice vector movement and aiming in a minefield."
+        },
+        {
+          "key": "cs6-10",
+          "module": "Module 2: Vectors",
+          "title": "10. Challenge Level: Precision Kicking",
+          "summary": "Calculate trajectories/directions using vectors."
+        },
+        {
+          "key": "cs6-11",
+          "module": "Module 2: Vectors",
+          "title": "11. Challenge Level: Ice Soccer",
+          "summary": "Use vector addition/scaling for fast flag movement."
+        },
+        {
+          "key": "cs6-12",
+          "module": "Module 2: Vectors",
+          "title": "12. Level: Serpent Savings",
+          "summary": "Guide movement smoothly using vectors."
+        },
+        {
+          "key": "cs6-13",
+          "module": "Module 2: Vectors",
+          "title": "13. Challenge Level: Snowflakes on the Ice",
+          "summary": "Generate fractal/symmetric patterns with vectors."
+        },
+        {
+          "key": "cs6-14",
+          "module": "Module 3: More Algorithms",
+          "title": "14. Level: Ice Life",
+          "summary": "Simulate grid/cell states across generations."
+        },
+        {
+          "key": "cs6-15",
+          "module": "Module 3: More Algorithms",
+          "title": "15. Challenge Level: Coded Orders",
+          "summary": "Decode instructions and place troops at target spots."
+        },
+        {
+          "key": "cs6-16",
+          "module": "Module 3: More Algorithms",
+          "title": "16. Challenge Level: Guess My Number",
+          "summary": "Use search/halving strategy to guess within attempts."
+        },
+        {
+          "key": "cs6-17",
+          "module": "Module 3: More Algorithms",
+          "title": "17. Challenge Level: Form Up!",
+          "summary": "Arrange and order units algorithmically."
+        },
+        {
+          "key": "cs6-18",
+          "module": "Module 4: Data Structures",
+          "title": "18. Level: First Out",
+          "summary": "Work with FIFO queues to process items in order."
+        },
+        {
+          "key": "cs6-19",
+          "module": "Module 4: Data Structures",
+          "title": "19. Level: Double Queue",
+          "summary": "Manage multiple queues for tasks and workers."
+        },
+        {
+          "key": "cs6-20",
+          "module": "Module 4: Data Structures",
+          "title": "20. Level: Queue Manager",
+          "summary": "Enqueue and dequeue operations to control flow."
+        },
+        {
+          "key": "cs6-21",
+          "module": "Module 4: Data Structures",
+          "title": "21. Level: Key Stack",
+          "summary": "Use LIFO stack order to match keys and doors."
+        },
+        {
+          "key": "cs6-22",
+          "module": "Module 4: Data Structures",
+          "title": "22. Level: Stack Triage",
+          "summary": "Peek and pop from a stack before acting."
+        },
+        {
+          "key": "cs6-23",
+          "module": "Module 4: Data Structures",
+          "title": "23. Challenge Level: Alchemic Stack",
+          "summary": "Distribute items/potions using stack operations."
+        },
+        {
+          "key": "cs6-24",
+          "module": "Module 4: Data Structures",
+          "title": "24. Level: Linked Keys",
+          "summary": "Traverse linked nodes/references to find matches."
+        },
+        {
+          "key": "cs6-25",
+          "module": "Module 4: Data Structures",
+          "title": "25. Level: Count Links",
+          "summary": "Follow and count links along a linked structure."
+        },
+        {
+          "key": "cs6-26",
+          "module": "Module 4: Data Structures",
+          "title": "26. Level: Gem by Gem",
+          "summary": "Follow linked references to locate the exit."
+        },
+        {
+          "key": "cs6-27",
+          "module": "Module 4: Data Structures",
+          "title": "27. Level: Wireless",
+          "summary": "Update/replace a node inside a linked structure."
+        },
+        {
+          "key": "cs6-28",
+          "module": "Module 4: Data Structures",
+          "title": "28. Level: Hashed Yaks",
+          "summary": "Look up entries by key/hash without waking sleeping yaks."
+        },
+        {
+          "key": "cs6-29",
+          "module": "Module 4: Data Structures",
+          "title": "29. Level: Hashing Magic",
+          "summary": "Implement/use a hash function to store and retrieve items."
+        },
+        {
+          "key": "cs6-30",
+          "module": "Module 5: Advanced Algorithms",
+          "title": "30. Challenge Level: Match Cord",
+          "summary": "Use path/timing algorithms around minefields."
+        },
+        {
+          "key": "cs6-31",
+          "module": "Module 5: Advanced Algorithms",
+          "title": "31. Challenge Level: Golden Choice",
+          "summary": "Optimize choices across steps/paths."
+        },
+        {
+          "key": "cs6-32",
+          "module": "Module 5: Advanced Algorithms",
+          "title": "32. Challenge Level: Kelvintaph Pillars",
+          "summary": "Navigate obstacles and stay warm with careful planning."
+        },
+        {
+          "key": "cs6-33",
+          "module": "Module 5: Advanced Algorithms",
+          "title": "33. Challenge Level: Fragile Maze",
+          "summary": "Find a valid path through a fragile ice maze."
+        },
+        {
+          "key": "cs6-34",
+          "module": "Module 5: Advanced Algorithms",
+          "title": "34. Challenge Level: Treasured in Ice",
+          "summary": "Navigate an ice maze to claim the treasure."
+        },
+        {
+          "key": "cs6-35",
+          "module": "Module 5: Advanced Algorithms",
+          "title": "35. Challenge Level: Broken Circles",
+          "summary": "Plan safe steps to reach the center chest."
+        },
+        {
+          "key": "cs6-36",
+          "module": "Module 5: Advanced Algorithms",
+          "title": "36. Challenge Level: Bombing Run",
+          "summary": "Calculate angles/rotations for bombing runs."
+        },
+        {
+          "key": "cs6-37",
+          "module": "Module 5: Advanced Algorithms",
+          "title": "37. Level: Ace of Coders",
+          "summary": "Competitive arena level in Computer Science 6."
+        }
+      ]
+    }
+  ]
+}

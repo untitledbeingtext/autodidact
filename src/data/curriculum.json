@@ -77,48 +77,6 @@
     "Tư duy vòng lặp còn lúng túng",
     "Cần Mentor kèm sát 2 buổi đầu"
   ],
-  "modules": [
-    {
-      "id": "mod_sc_01",
-      "track": "Scratch",
-      "name": "M1: Visual Logic & Motion",
-      "prerequisites": [
-        "Tư duy không gian 2D"
-      ]
-    },
-    {
-      "id": "mod_sc_02",
-      "track": "Scratch",
-      "name": "M2: Events, Loops & Cloning",
-      "prerequisites": [
-        "M1: Visual Logic & Motion"
-      ]
-    },
-    {
-      "id": "mod_bl_01",
-      "track": "Blocky",
-      "name": "M1: Puzzle Sequencing & Conditions",
-      "prerequisites": [
-        "Nhận diện giao diện khối"
-      ]
-    },
-    {
-      "id": "mod_py_01",
-      "track": "Python",
-      "name": "M1: Syntax, Variables & I/O",
-      "prerequisites": [
-        "Gõ phím cơ bản"
-      ]
-    },
-    {
-      "id": "mod_py_02",
-      "track": "Python",
-      "name": "M2: Functions & Pygame Loops",
-      "prerequisites": [
-        "M1: Syntax, Variables"
-      ]
-    }
-  ],
   "instructorSchedule": [
     "CN (10AM-12PM)",
     "CN (2-4PM)",

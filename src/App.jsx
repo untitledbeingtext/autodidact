@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useRef } from 'react';
 import {
   Video,
   Check,
@@ -14,18 +14,35 @@ import {
   Users,
   ClipboardCheck,
   TrendingUp,
-  MessageSquarePlus
+  MessageSquarePlus,
+  Pencil,
+  Trash2,
+  X,
+  UserPlus,
+  CalendarX,
+  CalendarClock,
+  Ban,
+  FolderOpen
 } from 'lucide-react';
 
 import curriculumData from './data/curriculum.json';
 import INITIAL_CLASSES from './data/classes.json';
 import INITIAL_STUDENTS from './data/students.json';
-import MODULES_DATA from './data/modules.json';
+import { SUBJECT_MODULES, CODECOMBAT_COURSES, CODECOMBAT_DATA } from './data/subjects';
 import {
   buildLessonSchedule,
   LessonProgressStrip,
   SidebarMonthlyCalendar
 } from './components/LessonScheduleWidgets';
+import { ClassFormModal, AddStudentModal } from './components/ClassEditors';
+import {
+  fsSupported,
+  pickDataFolder,
+  restoreDataFolder,
+  requestAccess,
+  forgetDataFolder,
+  writeJsonFile
+} from './lib/fileSync';
 
 const TRIAL_STUDENT_MODULES = import.meta.glob('./data/trial_students.json', {
   eager: true
@@ -43,7 +60,7 @@ const {
   quickIssues: QUICK_ISSUES
 } = curriculumData;
 
-const MODULES = [...MODULES_DATA].sort(
+const MODULES = [...SUBJECT_MODULES].sort(
   (a, b) => String(a.track).localeCompare(String(b.track)) || a.order - b.order
 );
 
@@ -51,11 +68,16 @@ function normalizeTrack(track) {
   return String(track || '').trim().toUpperCase();
 }
 
+function isCodeCombatTrack(track) {
+  const t = normalizeTrack(track).replace(/\s+/g, '');
+  return t === 'CODECOMBAT';
+}
+
 // Starting module suggested from the trial result (the teacher can still change it)
 const PLACEMENT_RULES = {
   PYTHON: { 'Type 1': 'python-m1', 'Type 2': 'python-m2' },
   SCRATCH: { 'Type 1': 'scratch-m1', 'Type 2': 'scratch-m2' },
-  CODECOMBAT: { 'Type 1': 'codecombat-m1', 'Type 2': 'codecombat-m2' },
+  CODECOMBAT: { 'Type 1': 'CS1', 'Type 2': 'CS2' },
   BLOCKY: { 'Type 1': 'blocky-m1', 'Type 2': 'blocky-m2' }
 };
 
@@ -69,6 +91,10 @@ const PLACEMENT_HINTS = {
       'Cat and Mouse: green flag → forever move 10 steps → point towards the target → stop on touch. Can repeat it, then move on to variables.',
     'Type 2':
       'Cat and Mouse upgraded with variables (speed-up) and lists. Defaults to mod 2; adjust if the student can do more.'
+  },
+  CODECOMBAT: {
+    'Type 1': 'Start from CS1 (Basic Syntax, Arguments, Loops, Variables) at student pace.',
+    'Type 2': 'Start from CS2 (Coordinate Systems, Conditionals, Functions, Events) at student pace.'
   }
 };
 
@@ -76,6 +102,9 @@ function suggestedModuleId(student) {
   const candidateId =
     PLACEMENT_RULES[normalizeTrack(student?.track)]?.[student?.studentType || 'Type 1'];
   if (!candidateId) return null;
+  if (isCodeCombatTrack(student?.track)) {
+    return CODECOMBAT_COURSES.some(c => c.id === candidateId) ? candidateId : null;
+  }
   return MODULES.some(m => m.id === candidateId) ? candidateId : null;
 }
 
@@ -90,22 +119,30 @@ function loadSavedWorkspace() {
   }
 }
 
-// Merge saved runtime edits (moduleId, currentLesson, nextSessionDate, lessonLog) onto INITIAL_CLASSES
-function mergeClassesWithSaved(savedClasses) {
-  if (!Array.isArray(savedClasses) || savedClasses.length === 0) return INITIAL_CLASSES;
+function mergeClassesWithSaved(savedClasses, deletedIds = []) {
+  const deleted = new Set(deletedIds);
+  const base = INITIAL_CLASSES.filter(c => !deleted.has(c.id));
+  if (!Array.isArray(savedClasses)) return base;
   const savedMap = new Map(savedClasses.map(c => [c.id, c]));
-  return INITIAL_CLASSES.map(baseCls => {
-    const prev = savedMap.get(baseCls.id);
-    if (!prev) return baseCls;
-    return {
-      ...baseCls,
-      moduleId: prev.moduleId ?? baseCls.moduleId,
-      currentLesson: prev.currentLesson ?? baseCls.currentLesson,
-      nextSessionDate: prev.nextSessionDate ?? baseCls.nextSessionDate,
-      lessonLog: prev.lessonLog ?? baseCls.lessonLog
-    };
-  });
+  const baseIds = new Set(INITIAL_CLASSES.map(c => c.id));
+  const merged = base.map(b => (savedMap.has(b.id) ? { ...b, ...savedMap.get(b.id) } : b));
+  const created = savedClasses.filter(c => !baseIds.has(c.id) && !deleted.has(c.id));
+  return [...merged, ...created];
 }
+
+const todayLocalIso = () => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(
+    d.getDate()
+  ).padStart(2, '0')}`;
+};
+
+const isCancelledClass = c => String(c?.status || '').toLowerCase() === 'cancelled';
+
+const fmtShortDate = iso => {
+  const [, m, d] = String(iso).split('-');
+  return d && m ? `${d}/${m}` : String(iso);
+};
 
 const SAVED_WORKSPACE = loadSavedWorkspace();
 
@@ -253,24 +290,81 @@ export default function App() {
   const [trialStudents, setTrialStudents] = useState(
     SAVED_WORKSPACE?.trialStudents || INITIAL_TRIAL_STUDENTS
   );
-  const [classes, setClasses] = useState(() => mergeClassesWithSaved(SAVED_WORKSPACE?.classes));
+  const [deletedClassIds, setDeletedClassIds] = useState(SAVED_WORKSPACE?.deletedClassIds || []);
+  const [classes, setClasses] = useState(() =>
+    mergeClassesWithSaved(SAVED_WORKSPACE?.classes, SAVED_WORKSPACE?.deletedClassIds)
+  );
   const [selectedStudentId, setSelectedStudentId] = useState(
     (INITIAL_TRIAL_STUDENTS[0] || INITIAL_STUDENTS[0])?.id || ''
   );
 
-  // Only highlight class sessions after user clicks a class in Classes tab
   const [hasSelectedClass, setHasSelectedClass] = useState(false);
-  // Per-class progress map: { [classId]: { moduleId, lessonNumber, anchorDate } }
-  const [classProgressMap, setClassProgressMap] = useState({});
+  const [classForm, setClassForm] = useState(null);
+  const [showAddStudent, setShowAddStudent] = useState(false);
+  const [skipPick, setSkipPick] = useState('');
+  const [movePick, setMovePick] = useState('');
+  const [moveDate, setMoveDate] = useState('');
   const [googleConnected, setGoogleConnected] = useState(false);
+  const [manualLessonByClass, setManualLessonByClass] = useState({});
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ students, trialStudents, classes }));
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({ students, trialStudents, classes, deletedClassIds })
+      );
     } catch {
       // storage unavailable or full: keep working in memory
     }
-  }, [students, trialStudents, classes]);
+  }, [students, trialStudents, classes, deletedClassIds]);
+
+  // ---- Auto-save into the project's src/data/*.json (File System Access API) ----
+  const [dataDir, setDataDir] = useState({ handle: null, granted: false });
+  const [syncState, setSyncState] = useState({ status: 'idle', at: null, error: '' });
+  const baselineRef = useRef(null);
+  const writeQueueRef = useRef(Promise.resolve());
+
+  const snapshotOf = d =>
+    JSON.stringify({ classes: d.classes, students: d.students, trialStudents: d.trialStudents });
+
+  const flushToFolder = (handle, data) => {
+    writeQueueRef.current = writeQueueRef.current.then(async () => {
+      setSyncState(prev => ({ ...prev, status: 'saving', error: '' }));
+      try {
+        await writeJsonFile(handle, 'classes.json', data.classes);
+        await writeJsonFile(handle, 'students.json', data.students);
+        await writeJsonFile(handle, 'trial_students.json', data.trialStudents);
+        baselineRef.current = snapshotOf(data);
+        setSyncState({ status: 'saved', at: new Date(), error: '' });
+      } catch (err) {
+        setSyncState({ status: 'error', at: null, error: err?.message || 'Write failed' });
+      }
+    });
+    return writeQueueRef.current;
+  };
+
+  useEffect(() => {
+    if (!fsSupported()) return;
+    restoreDataFolder()
+      .then(setDataDir)
+      .catch(() => { });
+  }, []);
+
+  useEffect(() => {
+    if (!dataDir.handle || !dataDir.granted) return;
+    const snap = snapshotOf({ classes, students, trialStudents });
+    if (baselineRef.current === null) {
+      baselineRef.current = snap;
+      return;
+    }
+    if (snap === baselineRef.current) return;
+    const timer = setTimeout(
+      () => flushToFolder(dataDir.handle, { classes, students, trialStudents }),
+      700
+    );
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [classes, students, trialStudents, dataDir]);
 
   const [showSchemaModal, setShowSchemaModal] = useState(false);
   const [showHelpModal, setShowHelpModal] = useState(false);
@@ -317,7 +411,9 @@ export default function App() {
 
   const assignedStudentIds = useMemo(() => {
     const ids = new Set();
-    classes.forEach(c => (c.enrolledIds || []).forEach(id => ids.add(id)));
+    classes
+      .filter(c => !isCancelledClass(c))
+      .forEach(c => (c.enrolledIds || []).forEach(id => ids.add(id)));
     enrichedStudents.forEach(s => {
       if (s.assignedClassId) ids.add(s.id);
     });
@@ -400,7 +496,34 @@ export default function App() {
     );
   }, [activeClass, enrichedStudents]);
 
-  const classModules = activeClass
+  const enrollCandidates = useMemo(() => {
+    if (!activeClass) return [];
+    const enrolled = new Set(activeClass.enrolledIds || []);
+    const byId = new Map();
+    [...trialStudents, ...students].forEach(s => byId.set(s.id, s));
+    return [...byId.values()]
+      .filter(s => !enrolled.has(s.id))
+      .map(s => ({
+        id: s.id,
+        name: s.name,
+        track: s.track,
+        age: s.age,
+        studentType: s.studentType,
+        currentClassName: classes.find(c => c.id === s.assignedClassId && !isCancelledClass(c))?.name
+      }));
+  }, [activeClass, students, trialStudents, classes]);
+
+  const formTracks = useMemo(
+    () =>
+      Array.from(
+        new Set([...allTracks, ...MODULES.map(m => normalizeTrack(m.track)), 'CODECOMBAT'].filter(Boolean))
+      ),
+    [allTracks]
+  );
+
+  const classIsCodeCombat = activeClass ? isCodeCombatTrack(activeClass.track) : false;
+
+  const classModules = activeClass && !classIsCodeCombat
     ? MODULES.filter(m => normalizeTrack(m.track) === normalizeTrack(activeClass.track))
     : [];
 
@@ -408,18 +531,15 @@ export default function App() {
     if (!cls) {
       return {
         moduleId: MODULES[0]?.id || '',
-        lessonNumber: 1,
-        anchorDate: '2026-12-16'
+        moduleStartDate: '2026-12-16'
       };
     }
-    const saved = classProgressMap[cls.id];
     const trackMods = MODULES.filter(
       m => normalizeTrack(m.track) === normalizeTrack(cls.track)
     );
     return {
-      moduleId: saved?.moduleId || cls.moduleId || trackMods[0]?.id || '',
-      lessonNumber: saved?.lessonNumber ?? cls.currentLesson ?? 1,
-      anchorDate: saved?.anchorDate || cls.nextSessionDate || '2026-12-16'
+      moduleId: cls.moduleId || trackMods[0]?.id || '',
+      moduleStartDate: cls.moduleStartDate || cls.nextSessionDate || '2026-12-16'
     };
   };
 
@@ -434,18 +554,62 @@ export default function App() {
     ? classModules.find(m => m.order === activeModule.order + 1) || null
     : null;
 
+  // CodeCombat active CS course & current level selection
+  const activeCcCourse = useMemo(() => {
+    if (!classIsCodeCombat) return null;
+    const savedCs = activeClass?.codecombatCs || 'CS1';
+    return CODECOMBAT_COURSES.find(c => c.id === savedCs) || CODECOMBAT_COURSES[0] || null;
+  }, [classIsCodeCombat, activeClass?.codecombatCs]);
+
+  const activeCcLevel = useMemo(() => {
+    if (!activeCcCourse) return null;
+    const savedKey = activeClass?.codecombatLevelKey;
+    return (
+      activeCcCourse.levels.find(lv => lv.key === savedKey) ||
+      activeCcCourse.levels[0] ||
+      null
+    );
+  }, [activeCcCourse, activeClass?.codecombatLevelKey]);
+
   const scheduledLessons = useMemo(
     () =>
       buildLessonSchedule(
         activeModule?.lessons || [],
-        currentClassProgress.lessonNumber,
-        currentClassProgress.anchorDate
+        1,
+        currentClassProgress.moduleStartDate,
+        {
+          skippedDates: activeClass?.skippedDates,
+          dateOverrides: activeClass?.dateOverrides,
+          manualLesson: activeClass ? manualLessonByClass[activeClass.id] : null
+        }
       ),
-    [activeModule, currentClassProgress.lessonNumber, currentClassProgress.anchorDate]
+    [
+      activeModule,
+      currentClassProgress.moduleStartDate,
+      activeClass?.skippedDates,
+      activeClass?.dateOverrides,
+      activeClass?.id,
+      manualLessonByClass
+    ]
   );
 
+  const nextActiveLesson =
+    scheduledLessons.find(l => l.status === 'active') || scheduledLessons[0] || null;
+
+  const selectedLessonNumber =
+    (activeClass && manualLessonByClass[activeClass.id]) || nextActiveLesson?.lesson || 1;
+
+  const upcomingLessons = scheduledLessons.filter(l => l.status !== 'completed');
+  const skipLesson = upcomingLessons.some(l => String(l.lesson) === skipPick)
+    ? skipPick
+    : String(upcomingLessons[0]?.lesson ?? '');
+  const moveLesson = upcomingLessons.some(l => String(l.lesson) === movePick)
+    ? movePick
+    : String(upcomingLessons[0]?.lesson ?? '');
+
   const activeLessonObj =
-    scheduledLessons.find(l => l.lesson === currentClassProgress.lessonNumber) ||
+    scheduledLessons.find(l => l.lesson === selectedLessonNumber) ||
+    nextActiveLesson ||
     scheduledLessons[0] ||
     null;
 
@@ -545,34 +709,323 @@ export default function App() {
     setCustomIssueInput('');
   };
 
-  const handleSetClassModule = (classId, moduleId) => {
+  const updateClass = (classId, patch) =>
     setClasses(prev =>
-      prev.map(c => (c.id === classId ? { ...c, moduleId: moduleId || null } : c))
+      prev.map(c =>
+        c.id === classId ? { ...c, ...(typeof patch === 'function' ? patch(c) : patch) } : c
+      )
     );
+
+  const releaseStudents = (studentIds, fromClassId) => {
+    const ids = new Set(studentIds);
+    const apply = list =>
+      list.map(s =>
+        ids.has(s.id) && s.assignedClassId === fromClassId ? { ...s, assignedClassId: null } : s
+      );
+    setStudents(apply);
+    setTrialStudents(apply);
   };
 
   const handleChangeModuleForClass = (classId, newModuleId) => {
-    handleSetClassModule(classId, newModuleId);
-    setClassProgressMap(prev => ({
-      ...prev,
-      [classId]: {
-        ...(prev[classId] || {}),
-        moduleId: newModuleId,
-        lessonNumber: 1
-      }
+    updateClass(classId, {
+      moduleId: newModuleId || null,
+      currentLesson: 1,
+      skippedDates: [],
+      dateOverrides: {}
+    });
+    setManualLessonByClass(prev => ({ ...prev, [classId]: null }));
+  };
+
+  const handleChangeCodeCombatProgress = (classId, csId, levelKey) => {
+    const course = CODECOMBAT_COURSES.find(c => c.id === csId) || CODECOMBAT_COURSES[0];
+    const level =
+      course?.levels.find(lv => lv.key === levelKey) || course?.levels[0] || null;
+    updateClass(classId, {
+      codecombatCs: course?.id || 'CS1',
+      codecombatLevelKey: level?.key || ''
+    });
+  };
+
+  const handleInsertCodeCombatSummary = () => {
+    if (!activeClass || !activeCcCourse || !activeCcLevel) return;
+    const sessionTag = activeLessonObj ? `Session L${activeLessonObj.lesson} (${activeLessonObj.displayDate})` : 'Today';
+    const summaryBlock = `[${sessionTag} • ${activeCcCourse.id} - ${activeCcLevel.module}]\n${activeCcLevel.title}: ${activeCcLevel.summary}`;
+    updateLessonDraft(d => ({
+      ...d,
+      content: d.content.trim() ? `${d.content.trim()}\n\n${summaryBlock}` : summaryBlock
     }));
+    triggerToast('Inserted CodeCombat level summary');
   };
 
   const handleSelectLessonForActiveClass = lessonNum => {
     if (!activeClass) return;
-    setClassProgressMap(prev => ({
-      ...prev,
-      [activeClass.id]: {
-        ...(prev[activeClass.id] || currentClassProgress),
-        moduleId: activeModule?.id || currentClassProgress.moduleId,
-        lessonNumber: lessonNum
-      }
+    setManualLessonByClass(prev => ({ ...prev, [activeClass.id]: lessonNum }));
+  };
+
+  // ---- class: add / edit / cancel / restore / delete ----
+  const handleSubmitClassForm = values => {
+    if (classForm?.mode === 'edit') {
+      const moduleChanged = values.moduleId && values.moduleId !== classForm.cls.moduleId;
+      updateClass(classForm.cls.id, {
+        name: values.name,
+        level: values.level,
+        schedule: values.schedule,
+        capacity: values.capacity,
+        moduleId: values.moduleId || classForm.cls.moduleId,
+        moduleStartDate: values.moduleStartDate,
+        nextSessionDate: values.moduleStartDate,
+        meetLink: values.meetLink,
+        studyingApp: values.studyingApp,
+        ...(moduleChanged ? { skippedDates: [], dateOverrides: {} } : {})
+      });
+      setManualLessonByClass(prev => ({ ...prev, [classForm.cls.id]: null }));
+      triggerToast('Class updated');
+    } else {
+      const id = `CLS-${Date.now().toString(36).toUpperCase()}`;
+      const trackMods = MODULES.filter(
+        m => normalizeTrack(m.track) === normalizeTrack(values.track)
+      );
+      setClasses(prev => [
+        ...prev,
+        {
+          id,
+          name: values.name,
+          track: values.track,
+          level: values.level,
+          schedule: values.schedule,
+          capacity: values.capacity,
+          enrolledIds: [],
+          moduleId: values.moduleId || trackMods[0]?.id || null,
+          ...(isCodeCombatTrack(values.track)
+            ? {
+              codecombatCs: 'CS1',
+              codecombatLevelKey: CODECOMBAT_COURSES[0]?.levels[0]?.key || 'cs1-1'
+            }
+            : {}),
+          currentLesson: 1,
+          moduleStartDate: values.moduleStartDate,
+          nextSessionDate: values.moduleStartDate,
+          meetLink: values.meetLink,
+          studyingApp: values.studyingApp,
+          status: 'Active',
+          skippedDates: [],
+          dateOverrides: {},
+          lessonLog: []
+        }
+      ]);
+      setDeletedClassIds(prev => prev.filter(x => x !== id));
+      setSelectedTrack(values.track);
+      setSelectedClassId(id);
+      setHasSelectedClass(true);
+      triggerToast('Class created');
+    }
+    setClassForm(null);
+  };
+
+  const handleCancelClass = cls => {
+    if (
+      !window.confirm(
+        `Cancel "${cls.name}"?\nIts students go back to the unassigned list. You can restore the class later.`
+      )
+    )
+      return;
+    updateClass(cls.id, { status: 'Cancelled', cancelledAt: new Date().toISOString() });
+    releaseStudents(cls.enrolledIds || [], cls.id);
+    triggerToast('Class cancelled');
+  };
+
+  const handleRestoreClass = cls => {
+    updateClass(cls.id, { status: 'Active', cancelledAt: null });
+    const ids = new Set(cls.enrolledIds || []);
+    const apply = list => list.map(s => (ids.has(s.id) ? { ...s, assignedClassId: cls.id } : s));
+    setStudents(apply);
+    setTrialStudents(apply);
+    triggerToast('Class restored');
+  };
+
+  const handleDeleteClass = cls => {
+    if (!window.confirm(`Delete "${cls.name}" permanently, including its lesson log?`)) return;
+    releaseStudents(cls.enrolledIds || [], cls.id);
+    setClasses(prev => prev.filter(c => c.id !== cls.id));
+    setDeletedClassIds(prev => Array.from(new Set([...prev, cls.id])));
+    setSelectedClassId('');
+    setHasSelectedClass(false);
+    triggerToast('Class deleted');
+  };
+
+  // ---- sessions: skip a week / delay lesson & following lessons ----
+  const handleSkipSession = lessonNum => {
+    const item = scheduledLessons.find(l => l.lesson === lessonNum);
+    if (!activeClass || !item) return;
+    if (
+      !window.confirm(
+        `No class on ${item.date} (L${item.lesson})?\nThis lesson and every lesson after it move forward one week.`
+      )
+    )
+      return;
+    setManualLessonByClass(prev => ({ ...prev, [activeClass.id]: null }));
+    updateClass(activeClass.id, c => {
+      const overrides = { ...(c.dateOverrides || {}) };
+      delete overrides[lessonNum];
+      return {
+        skippedDates: Array.from(new Set([...(c.skippedDates || []), item.date])).sort(),
+        dateOverrides: overrides
+      };
+    });
+    triggerToast(`Skipped ${item.displayDate} — schedule shifted`);
+  };
+
+  const handleMoveSession = (lessonNum, newDate) => {
+    const item = scheduledLessons.find(l => l.lesson === lessonNum);
+    if (!activeClass || !item || !newDate) return;
+    setManualLessonByClass(prev => ({ ...prev, [activeClass.id]: null }));
+    updateClass(activeClass.id, c => {
+      const overrides = {};
+      Object.entries(c.dateOverrides || {}).forEach(([k, v]) => {
+        if (Number(k) < lessonNum) overrides[k] = v;
+      });
+      overrides[lessonNum] = newDate;
+      return { dateOverrides: overrides };
+    });
+    triggerToast(`L${lessonNum} delayed to ${fmtShortDate(newDate)} — following lessons updated`);
+  };
+
+  const handleResetMovedSession = lessonNum => {
+    if (!activeClass) return;
+    setManualLessonByClass(prev => ({ ...prev, [activeClass.id]: null }));
+    updateClass(activeClass.id, c => {
+      const overrides = { ...(c.dateOverrides || {}) };
+      delete overrides[lessonNum];
+      return { dateOverrides: overrides };
+    });
+  };
+
+  const handleRestoreSkippedDate = date => {
+    if (!activeClass) return;
+    setManualLessonByClass(prev => ({ ...prev, [activeClass.id]: null }));
+    updateClass(activeClass.id, c => ({
+      skippedDates: (c.skippedDates || []).filter(d => d !== date)
     }));
+  };
+
+  // ---- students: enroll / remove / create / delete ----
+  const handleEnrollStudent = (cls, studentId) => {
+    if ((cls.enrolledIds || []).includes(studentId)) return;
+    const full = (cls.enrolledIds || []).length >= Number(cls.capacity || 0);
+    if (full && !window.confirm(`${cls.name} is full (${cls.capacity}). Add anyway?`)) return;
+
+    const fromTrial = trialStudents.find(s => s.id === studentId);
+    setStudents(prev =>
+      prev.some(s => s.id === studentId)
+        ? prev.map(s => (s.id === studentId ? { ...s, assignedClassId: cls.id } : s))
+        : fromTrial
+          ? [...prev, { ...fromTrial, assignedClassId: cls.id }]
+          : prev
+    );
+    setTrialStudents(prev =>
+      prev.map(s => (s.id === studentId ? { ...s, assignedClassId: cls.id } : s))
+    );
+    updateClass(cls.id, c => ({
+      enrolledIds: Array.from(new Set([...(c.enrolledIds || []), studentId]))
+    }));
+    triggerToast('Student added to class');
+  };
+
+  const handleCreateStudentInClass = (cls, { name, age, studentType }) => {
+    const full = (cls.enrolledIds || []).length >= Number(cls.capacity || 0);
+    if (full && !window.confirm(`${cls.name} is full (${cls.capacity}). Add anyway?`)) return;
+    const id = `STU-${Date.now().toString(36).toUpperCase()}`;
+    const now = new Date();
+    const trialTime = `${String(now.getDate()).padStart(2, '0')}/${String(
+      now.getMonth() + 1
+    ).padStart(2, '0')}/${now.getFullYear()}`;
+    setStudents(prev => [
+      ...prev,
+      {
+        id,
+        name,
+        track: cls.track,
+        studentType,
+        age: age ? Number(age) : null,
+        trialTime,
+        assignedClassId: cls.id,
+        moduleProgress: {},
+        feedbackLog: []
+      }
+    ]);
+    updateClass(cls.id, c => ({ enrolledIds: [...(c.enrolledIds || []), id] }));
+    triggerToast(`${name} created and enrolled`);
+  };
+
+  const handleRemoveStudentFromClass = (cls, student) => {
+    if (!window.confirm(`Remove ${student.name} from ${cls.name}?`)) return;
+    updateClass(cls.id, c => ({
+      enrolledIds: (c.enrolledIds || []).filter(id => id !== student.id)
+    }));
+    releaseStudents([student.id], cls.id);
+    triggerToast('Student removed from class');
+  };
+
+  const handleDeleteStudent = student => {
+    if (
+      !window.confirm(
+        `Delete ${student.name} permanently?\nThey are also removed from any class they are in.`
+      )
+    )
+      return;
+    setStudents(prev => prev.filter(s => s.id !== student.id));
+    setTrialStudents(prev => prev.filter(s => s.id !== student.id));
+    setClasses(prev =>
+      prev.map(c =>
+        (c.enrolledIds || []).includes(student.id)
+          ? { ...c, enrolledIds: c.enrolledIds.filter(id => id !== student.id) }
+          : c
+      )
+    );
+    triggerToast('Student deleted');
+  };
+
+  // ---- JSON folder link ----
+  const handleLinkFolder = async () => {
+    try {
+      const handle = await pickDataFolder();
+      setDataDir({ handle, granted: true });
+      await flushToFolder(handle, { classes, students, trialStudents });
+      triggerToast('Linked — every change now saves to the JSON files');
+    } catch (err) {
+      if (err?.name !== 'AbortError') triggerToast(err?.message || 'Could not link folder');
+    }
+  };
+
+  const handleReconnectFolder = async () => {
+    try {
+      if (await requestAccess(dataDir.handle)) {
+        setDataDir(d => ({ ...d, granted: true }));
+        await flushToFolder(dataDir.handle, { classes, students, trialStudents });
+        triggerToast('Data folder reconnected');
+      } else {
+        triggerToast('Access to the folder was not granted');
+      }
+    } catch (err) {
+      triggerToast(err?.message || 'Could not reconnect');
+    }
+  };
+
+  const handleUnlinkFolder = async () => {
+    await forgetDataFolder();
+    baselineRef.current = null;
+    setDataDir({ handle: null, granted: false });
+    setSyncState({ status: 'idle', at: null, error: '' });
+    triggerToast('Data folder unlinked');
+  };
+
+  const handleSetModuleStart = (studentId, moduleId, date) => {
+    updateStudentById(studentId, stu => {
+      const starts = { ...(stu.moduleStarts || {}) };
+      if (date) starts[moduleId] = date;
+      else delete starts[moduleId];
+      return { ...stu, moduleStarts: starts };
+    });
   };
 
   const handleToggleKnowledge = (studentId, moduleId, item) => {
@@ -614,6 +1067,18 @@ export default function App() {
     const entry = {
       id: `LS-${Date.now()}`,
       date: new Date().toLocaleDateString('en-GB'),
+      sessionNumber: activeLessonObj?.lesson || null,
+      ...(classIsCodeCombat && activeCcCourse && activeCcLevel
+        ? {
+          codecombat: {
+            cs: activeCcCourse.id,
+            module: activeCcLevel.module,
+            levelKey: activeCcLevel.key,
+            levelTitle: activeCcLevel.title,
+            levelSummary: activeCcLevel.summary
+          }
+        }
+        : {}),
       content: lessonDraft.content.trim(),
       studentFeedback
     };
@@ -700,7 +1165,11 @@ export default function App() {
   };
 
   const getDatabaseJson = () =>
-    JSON.stringify({ students, trialStudents, classes, modules: MODULES }, null, 2);
+    JSON.stringify(
+      { students, trialStudents, classes, modules: MODULES, codecombat: CODECOMBAT_DATA },
+      null,
+      2
+    );
 
   const activeCriteriaList =
     activeStudent?.studentType === 'Type 2' ? TYPE_2_CRITERIA : TYPE_1_CRITERIA;
@@ -712,6 +1181,23 @@ export default function App() {
     );
     return [...QUICK_ISSUES, ...extraIssues];
   }, [activeStudent]);
+
+  const syncLabel = (() => {
+    if (!dataDir.handle) return { text: 'Saved in this browser', tone: 'text-[#6b7280]' };
+    if (!dataDir.granted)
+      return { text: 'Data folder disconnected', tone: 'text-[#854d0e]' };
+    if (syncState.status === 'saving') return { text: 'Saving to JSON…', tone: 'text-[#6b7280]' };
+    if (syncState.status === 'error') return { text: 'JSON save failed', tone: 'text-[#991b1b]' };
+    if (syncState.status === 'saved' && syncState.at)
+      return {
+        text: `Saved to JSON ${syncState.at.toLocaleTimeString('en-GB', {
+          hour: '2-digit',
+          minute: '2-digit'
+        })}`,
+        tone: 'text-[#166534]'
+      };
+    return { text: 'Linked to data folder', tone: 'text-[#166534]' };
+  })();
 
   const currentSectionLabel =
     NAV_SECTIONS.find(s => s.id === activeTab)?.label || 'Trial Class';
@@ -730,6 +1216,12 @@ export default function App() {
         </div>
 
         <div className="flex items-center gap-2">
+          <span
+            className={`hidden sm:inline text-[11px] ${syncLabel.tone}`}
+            title={syncState.error || ''}
+          >
+            {syncLabel.text}
+          </span>
           <button
             type="button"
             onClick={() => setShowSchemaModal(true)}
@@ -807,6 +1299,9 @@ export default function App() {
               <SidebarMonthlyCalendar
                 scheduledLessons={activeTab === 'classes' && hasSelectedClass ? scheduledLessons : []}
                 classLabel={activeTab === 'classes' && hasSelectedClass ? activeClass?.name || '' : ''}
+                skippedDates={
+                  activeTab === 'classes' && hasSelectedClass ? activeClass?.skippedDates || [] : []
+                }
                 googleConnected={googleConnected}
                 onConnectGoogleCalendar={handleConnectGoogleCalendar}
                 onSelectLessonByDate={item => {
@@ -838,6 +1333,16 @@ export default function App() {
                   ? `Classes (${visibleClasses.length})`
                   : `Students (${visibleStudents.length})`}
               </h2>
+              {activeTab === 'classes' && (
+                <button
+                  type="button"
+                  onClick={() => setClassForm({ mode: 'add' })}
+                  className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] border border-[#e5e7eb] rounded-sm hover:bg-[#f3f4f6] cursor-pointer"
+                >
+                  <Plus className="w-3 h-3" />
+                  <span>New class</span>
+                </button>
+              )}
             </div>
 
             <div className="flex items-center gap-1 flex-wrap">
@@ -888,6 +1393,12 @@ export default function App() {
                   <div className="divide-y divide-[#f1f3f5]">
                     {group.classes.map(c => {
                       const isSelected = hasSelectedClass && activeClass?.id === c.id;
+                      const cancelled = isCancelledClass(c);
+                      const ccTag = isCodeCombatTrack(c.track)
+                        ? ` • ${c.codecombatCs || 'CS1'}`
+                        : c.moduleId
+                          ? ` • ${MODULES.find(m => m.id === c.moduleId)?.name.split(':')[0] || ''}`
+                          : '';
                       return (
                         <div
                           key={c.id}
@@ -895,20 +1406,23 @@ export default function App() {
                             setSelectedClassId(c.id);
                             setHasSelectedClass(true);
                           }}
-                          className={`px-3 py-2.5 cursor-pointer transition-colors ${isSelected ? 'bg-[#eef2ff]' : 'hover:bg-[#f9fafb]'
-                            }`}
+                          className={`px-3 py-2.5 cursor-pointer transition-colors ${cancelled ? 'opacity-50' : ''
+                            } ${isSelected ? 'bg-[#eef2ff]' : 'hover:bg-[#f9fafb]'}`}
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-sm text-[#111827]">{c._sched.timeLabel}</span>
+                            <span
+                              className={`text-sm text-[#111827] ${cancelled ? 'line-through' : ''
+                                }`}
+                            >
+                              {c._sched.timeLabel}
+                            </span>
                             <span className="text-[11px] text-[#6b7280] shrink-0">
-                              {c.enrolledIds.length}/{c.capacity}
+                              {cancelled ? 'Cancelled' : `${c.enrolledIds.length}/${c.capacity}`}
                             </span>
                           </div>
                           <div className="text-[11px] text-[#6b7280] truncate">
                             {c.name} • {c.level}
-                            {c.moduleId
-                              ? ` • ${MODULES.find(m => m.id === c.moduleId)?.name.split(':')[0] || ''}`
-                              : ''}
+                            {ccTag}
                           </div>
                         </div>
                       );
@@ -995,8 +1509,15 @@ export default function App() {
                       <span className="px-2.5 py-1 text-xs border border-[#e5e7eb] bg-[#f9fafb] rounded-sm">
                         {activeClass.track} • {activeClass.level}
                       </span>
-                      <span className="px-2.5 py-1 text-xs border rounded-sm bg-[#dcfce7] border-[#86efac] text-[#166534]">
-                        {activeClass.studyingApp || activeClass.status || 'Active'}
+                      <span
+                        className={`px-2.5 py-1 text-xs border rounded-sm ${isCancelledClass(activeClass)
+                            ? 'bg-[#fee2e2] border-[#fca5a5] text-[#991b1b]'
+                            : 'bg-[#dcfce7] border-[#86efac] text-[#166534]'
+                          }`}
+                      >
+                        {isCancelledClass(activeClass)
+                          ? 'Cancelled'
+                          : activeClass.studyingApp || activeClass.status || 'Active'}
                       </span>
                     </div>
                   </div>
@@ -1024,6 +1545,20 @@ export default function App() {
                         {activeClass.enrolledIds.length}/{activeClass.capacity}
                       </span>
                     </div>
+                    <div>
+                      <span className="text-[#6b7280] block text-[11px]">Module start</span>
+                      <span className="text-[#111827]">
+                        {fmtShortDate(currentClassProgress.moduleStartDate)}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-[#6b7280] block text-[11px]">Next session</span>
+                      <span className="text-[#111827]">
+                        {nextActiveLesson
+                          ? `L${nextActiveLesson.lesson} • ${nextActiveLesson.displayDate}`
+                          : '—'}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="pt-2 flex items-center justify-between gap-2 flex-wrap">
@@ -1031,7 +1566,7 @@ export default function App() {
                       href={
                         activeLessonObj?.lessonUrl ||
                         activeClass.meetLink ||
-                        'https://classin.com'
+                        '[https://classin.com](https://classin.com)'
                       }
                       target="_blank"
                       rel="noreferrer"
@@ -1041,66 +1576,303 @@ export default function App() {
                       <span>Open {activeClass.studyingApp || 'Classroom'}</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
+
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <button
+                        type="button"
+                        onClick={() => setClassForm({ mode: 'edit', cls: activeClass })}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs border border-[#e5e7eb] rounded-sm hover:bg-[#f9fafb] cursor-pointer"
+                      >
+                        <Pencil className="w-3.5 h-3.5" />
+                        <span>Edit</span>
+                      </button>
+                      {isCancelledClass(activeClass) ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => handleRestoreClass(activeClass)}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs border border-[#e5e7eb] rounded-sm hover:bg-[#f9fafb] cursor-pointer"
+                          >
+                            <RotateCcw className="w-3.5 h-3.5" />
+                            <span>Restore</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleDeleteClass(activeClass)}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs border border-[#fca5a5] text-[#991b1b] rounded-sm hover:bg-[#fef2f2] cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            <span>Delete</span>
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handleCancelClass(activeClass)}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs border border-[#fca5a5] text-[#991b1b] rounded-sm hover:bg-[#fef2f2] cursor-pointer"
+                        >
+                          <Ban className="w-3.5 h-3.5" />
+                          <span>Cancel class</span>
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
 
-                {/* Curriculum module + 10-Lesson Timeline Strip */}
+                {/* Curriculum module / CodeCombat CS & Level + 10-Lesson Timeline Strip */}
                 <div className="bg-white border border-[#e5e7eb] rounded-sm p-4 space-y-2.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="text-xs uppercase tracking-wider text-[#111827]">
-                      Curriculum module
-                    </div>
-                    {classModules.length > 0 ? (
-                      <select
-                        value={activeModule?.id || ''}
-                        onChange={e => handleChangeModuleForClass(activeClass.id, e.target.value)}
-                        className="px-2.5 py-1 text-xs border border-[#e5e7eb] rounded-sm bg-white"
-                      >
-                        <option value="">— Not set —</option>
-                        {classModules.map(m => (
-                          <option key={m.id} value={m.id}>
-                            {m.name}
-                            {m.extension ? ' (extension)' : ''}
-                          </option>
-                        ))}
-                      </select>
-                    ) : (
-                      <span className="text-xs text-[#6b7280]">
-                        No roadmap for {activeClass.track} yet
-                      </span>
-                    )}
-                  </div>
+                  {classIsCodeCombat ? (
+                    <>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-xs uppercase tracking-wider text-[#111827]">
+                          CodeCombat • CS &amp; Current Level (10 sessions/module)
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <select
+                            value={activeCcCourse?.id || 'CS1'}
+                            onChange={e =>
+                              handleChangeCodeCombatProgress(activeClass.id, e.target.value, null)
+                            }
+                            className="px-2.5 py-1 text-xs border border-[#e5e7eb] rounded-sm bg-white"
+                          >
+                            {CODECOMBAT_COURSES.map(c => (
+                              <option key={c.id} value={c.id}>
+                                {c.id} — {c.name}
+                              </option>
+                            ))}
+                          </select>
 
-                  {activeModule && (
-                    <div className="text-xs text-[#6b7280] space-y-1">
-                      {activeModule.games?.length > 0 && (
-                        <div>
-                          Games:{' '}
-                          <span className="text-[#111827]">{activeModule.games.join(', ')}</span>
+                          <select
+                            value={activeCcLevel?.key || ''}
+                            onChange={e =>
+                              handleChangeCodeCombatProgress(
+                                activeClass.id,
+                                activeCcCourse?.id || 'CS1',
+                                e.target.value
+                              )
+                            }
+                            className="max-w-[320px] px-2.5 py-1 text-xs border border-[#e5e7eb] rounded-sm bg-white"
+                          >
+                            {(activeCcCourse?.levels || []).map(lv => (
+                              <option key={lv.key} value={lv.key}>
+                                {lv.module} • {lv.title}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      </div>
+
+                      {activeCcLevel && (
+                        <div className="p-2.5 bg-[#f9fafb] border border-[#e5e7eb] rounded-sm text-xs space-y-1">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="font-medium text-[#111827]">
+                              {activeCcCourse?.id} • {activeCcLevel.module} — {activeCcLevel.title}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={handleInsertCodeCombatSummary}
+                              className="px-2 py-0.5 text-[11px] bg-[#111827] text-white rounded-sm hover:bg-[#1f2937] cursor-pointer"
+                            >
+                              + Tổng hợp vào bài học hôm nay
+                            </button>
+                          </div>
+                          <div className="text-[#4b5563]">{activeCcLevel.summary}</div>
                         </div>
                       )}
-                    </div>
+                    </>
+                  ) : (
+                    <>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-xs uppercase tracking-wider text-[#111827]">
+                          Curriculum module
+                        </div>
+                        {classModules.length > 0 ? (
+                          <select
+                            value={activeModule?.id || ''}
+                            onChange={e =>
+                              handleChangeModuleForClass(activeClass.id, e.target.value)
+                            }
+                            className="px-2.5 py-1 text-xs border border-[#e5e7eb] rounded-sm bg-white"
+                          >
+                            <option value="">— Not set —</option>
+                            {classModules.map(m => (
+                              <option key={m.id} value={m.id}>
+                                {m.name}
+                                {m.extension ? ' (extension)' : ''}
+                              </option>
+                            ))}
+                          </select>
+                        ) : (
+                          <span className="text-xs text-[#6b7280]">
+                            No roadmap for {activeClass.track} yet
+                          </span>
+                        )}
+                      </div>
+
+                      {activeModule && (
+                        <div className="text-xs text-[#6b7280] space-y-1">
+                          {activeModule.games?.length > 0 && (
+                            <div>
+                              Games:{' '}
+                              <span className="text-[#111827]">
+                                {activeModule.games.join(', ')}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </>
                   )}
 
                   {/* 10 Lesson Boxes Strip */}
                   <LessonProgressStrip
                     scheduledLessons={scheduledLessons}
-                    selectedLessonNumber={currentClassProgress.lessonNumber}
+                    selectedLessonNumber={selectedLessonNumber}
                     onSelectLesson={item => handleSelectLessonForActiveClass(item.lesson)}
                   />
                 </div>
 
+                {/* Schedule changes: skip a week, delay a lesson & following ones, edit module & schedule */}
+                {isCancelledClass(activeClass) ? (
+                  <div className="bg-[#fef2f2] border border-[#fca5a5] rounded-sm p-4 text-xs text-[#991b1b]">
+                    This class is cancelled and its students are back in the unassigned list.
+                    Restore it to bring them back, or delete it permanently.
+                  </div>
+                ) : (
+                  <div className="bg-white border border-[#e5e7eb] rounded-sm p-4 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="text-xs uppercase tracking-wider text-[#111827]">
+                        Schedule changes
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setClassForm({ mode: 'edit', cls: activeClass })}
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs border border-[#e5e7eb] rounded-sm hover:bg-[#f9fafb] cursor-pointer"
+                      >
+                        <CalendarClock className="w-3.5 h-3.5" />
+                        <span>Edit module & schedule</span>
+                      </button>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                      <div className="space-y-1.5">
+                        <div className="text-[11px] text-[#6b7280]">
+                          No class that week — later lessons shift forward by one week
+                        </div>
+                        <div className="flex gap-1.5">
+                          <select
+                            value={skipLesson}
+                            onChange={e => setSkipPick(e.target.value)}
+                            className="flex-1 min-w-0 px-2 py-1.5 border border-[#e5e7eb] rounded-sm bg-white"
+                          >
+                            {upcomingLessons.map(l => (
+                              <option key={l.lesson} value={l.lesson}>
+                                L{l.lesson} • {l.displayDate}
+                              </option>
+                            ))}
+                          </select>
+                          <button
+                            type="button"
+                            disabled={!skipLesson}
+                            onClick={() => handleSkipSession(Number(skipLesson))}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-[#e5e7eb] rounded-sm hover:bg-[#f9fafb] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                          >
+                            <CalendarX className="w-3.5 h-3.5" />
+                            <span>Skip</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <div className="text-[11px] text-[#6b7280]">
+                          Delay from this lesson — following lessons continue weekly from the new date
+                        </div>
+                        <div className="flex gap-1.5">
+                          <select
+                            value={moveLesson}
+                            onChange={e => setMovePick(e.target.value)}
+                            className="w-[84px] shrink-0 px-2 py-1.5 border border-[#e5e7eb] rounded-sm bg-white"
+                          >
+                            {upcomingLessons.map(l => (
+                              <option key={l.lesson} value={l.lesson}>
+                                L{l.lesson}
+                              </option>
+                            ))}
+                          </select>
+                          <input
+                            type="date"
+                            value={moveDate}
+                            onChange={e => setMoveDate(e.target.value)}
+                            className="flex-1 min-w-0 px-2 py-1.5 border border-[#e5e7eb] rounded-sm bg-white"
+                          />
+                          <button
+                            type="button"
+                            disabled={!moveDate || !moveLesson}
+                            onClick={() => {
+                              handleMoveSession(Number(moveLesson), moveDate);
+                              setMoveDate('');
+                            }}
+                            className="px-2.5 py-1.5 border border-[#e5e7eb] rounded-sm hover:bg-[#f9fafb] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                          >
+                            Move
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    {((activeClass.skippedDates || []).length > 0 ||
+                      Object.keys(activeClass.dateOverrides || {}).length > 0) && (
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {[...(activeClass.skippedDates || [])].sort().map(d => (
+                            <span
+                              key={d}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] bg-[#fef2f2] text-[#991b1b] border border-[#fca5a5] rounded-sm"
+                            >
+                              Off {fmtShortDate(d)}
+                              <button
+                                type="button"
+                                title="Restore this week"
+                                onClick={() => handleRestoreSkippedDate(d)}
+                                className="cursor-pointer"
+                              >
+                                <X className="w-3 h-3" />
+                              </button>
+                            </span>
+                          ))}
+                          {Object.entries(activeClass.dateOverrides || {}).map(([lessonNum, d]) => (
+                            <span
+                              key={lessonNum}
+                              className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] bg-[#fef9c3] text-[#854d0e] border border-[#fde047] rounded-sm"
+                            >
+                              L{lessonNum} delay → {fmtShortDate(d)}
+                              <button
+                                type="button"
+                                title="Remove delay anchor"
+                                onClick={() => handleResetMovedSession(Number(lessonNum))}
+                                className="cursor-pointer"
+                              >
+                                <X className="w-3 h-3" />
+                              </button>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                  </div>
+                )}
+
                 {/* Selected Lesson Detail & Lesson Log Form */}
                 <form onSubmit={handleSaveLesson} className="space-y-5">
                   <div className="bg-white border border-[#e5e7eb] rounded-sm p-4 space-y-2.5">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="text-xs uppercase tracking-wider text-[#111827]">
                         Lesson content
-                        {activeLessonObj
-                          ? ` • L${activeLessonObj.lesson}: ${activeLessonObj.title} (${activeLessonObj.project})`
-                          : ''}
+                        {classIsCodeCombat && activeCcCourse && activeCcLevel
+                          ? ` • L${selectedLessonNumber} (${activeCcCourse.id}: ${activeCcLevel.title})`
+                          : activeLessonObj
+                            ? ` • L${activeLessonObj.lesson}: ${activeLessonObj.title} (${activeLessonObj.project})`
+                            : ''}
                       </div>
-                      {activeLessonObj?.lessonUrl && (
+                      {!classIsCodeCombat && activeLessonObj?.lessonUrl && (
                         <a
                           href={activeLessonObj.lessonUrl}
                           target="_blank"
@@ -1113,7 +1885,7 @@ export default function App() {
                       )}
                     </div>
 
-                    {activeLessonObj?.concepts?.length > 0 && (
+                    {!classIsCodeCombat && activeLessonObj?.concepts?.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 pt-1">
                         {activeLessonObj.concepts.map((c, idx) => (
                           <span
@@ -1130,15 +1902,31 @@ export default function App() {
                       value={lessonDraft.content}
                       onChange={e => handleLessonContentChange(e.target.value)}
                       rows={4}
-                      placeholder="Write today's lesson summary..."
+                      placeholder={
+                        classIsCodeCombat
+                          ? 'Tổng hợp bài học hôm nay (CS mấy, làm tới bài nào, kiến thức đạt được)...'
+                          : "Write today's lesson summary..."
+                      }
                       className="w-full px-3 py-2 text-xs border border-[#e5e7eb] rounded-sm bg-white focus:outline-none focus:border-[#111827] resize-y"
                     />
                   </div>
 
                   {/* Students, each with an individual feedback */}
                   <div className="bg-white border border-[#e5e7eb] rounded-sm p-4 space-y-2.5">
-                    <div className="text-xs uppercase tracking-wider text-[#111827]">
-                      Students ({activeClassStudents.length})
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="text-xs uppercase tracking-wider text-[#111827]">
+                        Students ({activeClassStudents.length})
+                      </div>
+                      {!isCancelledClass(activeClass) && (
+                        <button
+                          type="button"
+                          onClick={() => setShowAddStudent(true)}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs border border-[#e5e7eb] rounded-sm hover:bg-[#f9fafb] cursor-pointer"
+                        >
+                          <UserPlus className="w-3.5 h-3.5" />
+                          <span>Add student</span>
+                        </button>
+                      )}
                     </div>
                     {activeClassStudents.length > 0 ? (
                       <div className="divide-y divide-[#f1f3f5] border border-[#e5e7eb] rounded-sm">
@@ -1148,7 +1936,7 @@ export default function App() {
                               <span className="w-5 text-[11px] text-[#6b7280] shrink-0">
                                 {idx + 1}
                               </span>
-                              <div className="min-w-0">
+                              <div className="min-w-0 flex-1">
                                 <div className="text-sm text-[#111827] truncate">{stu.name}</div>
                                 {!stu._missing && (
                                   <div className="text-[11px] text-[#6b7280] truncate">
@@ -1157,14 +1945,50 @@ export default function App() {
                                   </div>
                                 )}
                               </div>
+                              <button
+                                type="button"
+                                title="Remove from this class"
+                                onClick={() => handleRemoveStudentFromClass(activeClass, stu)}
+                                className="w-6 h-6 shrink-0 flex items-center justify-center border border-[#e5e7eb] rounded-sm text-[#6b7280] hover:text-[#991b1b] hover:border-[#fca5a5] cursor-pointer"
+                              >
+                                <X className="w-3.5 h-3.5" />
+                              </button>
                             </div>
                             {(() => {
-                              if (!activeModule || stu._missing) return null;
+                              if (classIsCodeCombat || !activeModule || stu._missing) return null;
                               const progress = stu.moduleProgress?.[activeModule.id] || {};
                               const total = activeModule.knowledge.length;
                               const doneCount = activeModule.knowledge.filter(k => progress[k]).length;
+                              const startIso = stu.moduleStarts?.[activeModule.id] || '';
+                              const today = todayLocalIso();
+                              const startSched = startIso
+                                ? buildLessonSchedule(activeModule.lessons || [], 1, startIso, {
+                                  skippedDates: activeClass.skippedDates
+                                })
+                                : [];
+                              const lessonsDone = startSched.filter(l => l.date < today).length;
+                              const nextLesson = startSched.find(l => l.date >= today);
                               return (
                                 <div className="pl-8 space-y-1.5">
+                                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#6b7280]">
+                                    <span>Started {activeModule.name.split(':')[0]}</span>
+                                    <input
+                                      type="date"
+                                      value={startIso}
+                                      onChange={e =>
+                                        handleSetModuleStart(stu.id, activeModule.id, e.target.value)
+                                      }
+                                      className="px-1.5 py-0.5 border border-[#e5e7eb] rounded-sm bg-white text-[#111827]"
+                                    />
+                                    {startIso && (
+                                      <span className="text-[#111827]">
+                                        {lessonsDone}/{startSched.length} lessons done
+                                        {nextLesson
+                                          ? ` • next L${nextLesson.lesson} (${nextLesson.displayDate})`
+                                          : ' • module finished'}
+                                      </span>
+                                    )}
+                                  </div>
                                   <div className="flex items-center justify-between text-[11px] text-[#6b7280]">
                                     <span>Checklist • {activeModule.name}</span>
                                     <span>
@@ -1239,7 +2063,17 @@ export default function App() {
                     <div className="divide-y divide-[#f1f3f5] border border-[#e5e7eb] rounded-sm">
                       {activeClass.lessonLog.map(entry => (
                         <div key={entry.id} className="px-3 py-2.5 space-y-1.5">
-                          <div className="text-[11px] text-[#6b7280]">{entry.date}</div>
+                          <div className="flex items-center justify-between gap-2 text-[11px] text-[#6b7280]">
+                            <span>
+                              {entry.date}
+                              {entry.sessionNumber ? ` • L${entry.sessionNumber}` : ''}
+                            </span>
+                            {entry.codecombat && (
+                              <span className="px-1.5 py-0.5 bg-[#f3f4f6] text-[#111827] rounded-sm">
+                                {entry.codecombat.cs} • {entry.codecombat.levelTitle}
+                              </span>
+                            )}
+                          </div>
                           {entry.content && (
                             <div className="text-xs text-[#111827] whitespace-pre-wrap">
                               {entry.content}
@@ -1324,7 +2158,7 @@ export default function App() {
 
                 <div className="pt-2 flex items-center justify-between gap-2 flex-wrap">
                   <a
-                    href={activeStudent.meetLink || 'https://classin.com'}
+                    href={activeStudent.meetLink || '[https://classin.com](https://classin.com)'}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-[#111827] text-white rounded-sm hover:bg-[#1f2937]"
@@ -1334,11 +2168,21 @@ export default function App() {
                     <ExternalLink className="w-3 h-3" />
                   </a>
 
-                  <span className="text-xs text-[#6b7280]">
-                    {activeStudent.assessment?.needMentor
-                      ? 'Mentor support required'
-                      : 'Standard pacing'}
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <span className="text-xs text-[#6b7280]">
+                      {activeStudent.assessment?.needMentor
+                        ? 'Mentor support required'
+                        : 'Standard pacing'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteStudent(activeStudent)}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs border border-[#fca5a5] text-[#991b1b] rounded-sm hover:bg-[#fef2f2] cursor-pointer"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Delete student</span>
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -1448,9 +2292,12 @@ export default function App() {
                   </div>
 
                   {(() => {
-                    const trackModules = MODULES.filter(
-                      m => normalizeTrack(m.track) === normalizeTrack(activeStudent.track)
-                    );
+                    const studentIsCc = isCodeCombatTrack(activeStudent.track);
+                    const trackModules = studentIsCc
+                      ? CODECOMBAT_COURSES.map(c => ({ id: c.id, name: `${c.id}: ${c.name}` }))
+                      : MODULES.filter(
+                        m => normalizeTrack(m.track) === normalizeTrack(activeStudent.track)
+                      );
                     const type = activeStudent.studentType || 'Type 1';
                     const suggestedId = suggestedModuleId(activeStudent);
                     const effectiveId = activeStudent.placementModuleId || suggestedId || '';
@@ -1458,7 +2305,7 @@ export default function App() {
                     return (
                       <div className="bg-white border border-[#e5e7eb] rounded-sm p-4 space-y-2.5">
                         <div className="text-xs uppercase tracking-wider text-[#111827]">
-                          03. Starting Module
+                          03. {studentIsCc ? 'Starting CS Course' : 'Starting Module'}
                         </div>
                         {trackModules.length > 0 ? (
                           <>
@@ -1468,7 +2315,9 @@ export default function App() {
                               </p>
                             )}
                             <div className="flex flex-wrap items-center gap-2">
-                              <label className="text-xs text-[#374151]">Module:</label>
+                              <label className="text-xs text-[#374151]">
+                                {studentIsCc ? 'Course:' : 'Module:'}
+                              </label>
                               <select
                                 value={effectiveId}
                                 onChange={e =>
@@ -1800,6 +2649,31 @@ export default function App() {
         </main>
       </div>
 
+      {/* Class add / edit */}
+      {classForm && (
+        <ClassFormModal
+          key={classForm.cls?.id || 'new-class'}
+          mode={classForm.mode}
+          initial={classForm.mode === 'edit' ? classForm.cls : { track: activeTrack }}
+          tracks={formTracks}
+          modules={MODULES}
+          dayOfSchedule={str => parseSchedule(str).day}
+          onSubmit={handleSubmitClassForm}
+          onClose={() => setClassForm(null)}
+        />
+      )}
+
+      {/* Add students to the active class */}
+      {showAddStudent && activeClass && (
+        <AddStudentModal
+          cls={activeClass}
+          candidates={enrollCandidates}
+          onAddExisting={id => handleEnrollStudent(activeClass, id)}
+          onCreateNew={values => handleCreateStudentInClass(activeClass, values)}
+          onClose={() => setShowAddStudent(false)}
+        />
+      )}
+
       {/* Workflow Modal */}
       {showHelpModal && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
@@ -1885,6 +2759,74 @@ export default function App() {
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset to file data</span>
               </button>
+            </div>
+
+            <div className="p-3 border border-[#e5e7eb] rounded-sm bg-[#f9fafb] text-xs space-y-2">
+              <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[#111827]">
+                <FolderOpen className="w-3.5 h-3.5" />
+                <span>Auto-save to JSON files</span>
+              </div>
+
+              {!fsSupported() ? (
+                <p className="text-[#6b7280] leading-relaxed">
+                  This browser can't write to local folders. Open the dashboard in Chrome or Edge
+                  to switch this on. Until then edits are kept in this browser, and Download .JSON
+                  exports them.
+                </p>
+              ) : !dataDir.handle ? (
+                <>
+                  <p className="text-[#6b7280] leading-relaxed">
+                    Pick your project's <code>src/data</code> folder once. After that every edit
+                    rewrites <code>classes.json</code>, <code>students.json</code> and{' '}
+                    <code>trial_students.json</code> there by itself.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleLinkFolder}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#111827] text-white rounded-sm cursor-pointer hover:bg-[#1f2937]"
+                  >
+                    <FolderOpen className="w-3.5 h-3.5" />
+                    <span>Link data folder</span>
+                  </button>
+                </>
+              ) : (
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className={syncLabel.tone}>
+                    “{dataDir.handle.name}” • {syncLabel.text}
+                  </span>
+                  <div className="flex gap-1.5">
+                    {dataDir.granted ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          flushToFolder(dataDir.handle, { classes, students, trialStudents })
+                        }
+                        className="px-2.5 py-1 border border-[#e5e7eb] rounded-sm bg-white hover:bg-[#f3f4f6] cursor-pointer"
+                      >
+                        Save now
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={handleReconnectFolder}
+                        className="px-2.5 py-1 bg-[#111827] text-white rounded-sm cursor-pointer hover:bg-[#1f2937]"
+                      >
+                        Reconnect
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleUnlinkFolder}
+                      className="px-2.5 py-1 border border-[#e5e7eb] rounded-sm bg-white hover:bg-[#f3f4f6] cursor-pointer"
+                    >
+                      Unlink
+                    </button>
+                  </div>
+                </div>
+              )}
+              {syncState.status === 'error' && (
+                <div className="text-[#991b1b]">{syncState.error}</div>
+              )}
             </div>
 
             <pre className="text-xs bg-[#f9fafb] p-3 border border-[#e5e7eb] rounded-sm overflow-auto max-h-[55vh]">
