@@ -1,0 +1,212 @@
+[
+  {
+    "id": "ZTHPYA26.29",
+    "name": "Python - 1:1 (ZTHPYA26.29)",
+    "track": "PYTHON",
+    "level": "Type 1",
+    "schedule": "T2 (7:00-9:00PM)",
+    "studyingApp": "Classin",
+    "capacity": 1,
+    "enrolledIds": [
+      "DUJR070926001"
+    ],
+    "moduleId": "python-m2",
+    "currentLesson": 1,
+    "nextSessionDate": "2026-12-21",
+    "lessonLog": []
+  },
+  {
+    "id": "TPCCB26.9",
+    "name": "CC 1:1 (TPCCB26.9)",
+    "track": "CODECOMBAT",
+    "level": "Type 1",
+    "schedule": "T2 (7-8AM)",
+    "studyingApp": "Classin",
+    "capacity": 1,
+    "enrolledIds": [
+      "DUJR241025002"
+    ]
+  },
+  {
+    "id": "ZTHPYA26.15",
+    "name": "Python Year 1 (1:1) (ZTHPYA26.15)",
+    "track": "PYTHON",
+    "level": "Type 2",
+    "schedule": "T3 (7-8PM)",
+    "studyingApp": "Classin",
+    "capacity": 1,
+    "enrolledIds": [
+      "DUJR070626001"
+    ]
+  },
+  {
+    "id": "TPSCRA26.13",
+    "name": "Scratch (TPSCRA26.13)",
+    "track": "SCRATCH",
+    "level": "Type 1",
+    "schedule": "T4 (7-9PM)",
+    "studyingApp": "Classin",
+    "capacity": 6,
+    "enrolledIds": [
+      "DUJR280726002",
+      "DUJR140626005",
+      "DUJR040926001",
+      "DUJR040926002"
+    ],
+    "moduleId": "scratch-m3",
+    "currentLesson": 7,
+    "nextSessionDate": "2026-12-16",
+    "lessonLog": []
+  },
+  {
+    "id": "TPCCB25.6-C",
+    "name": "Python (TPCCB25.6-C)",
+    "track": "PYTHON",
+    "level": "Type 1",
+    "schedule": "T7 (8-9:30PM)",
+    "studyingApp": "Classin",
+    "capacity": 6,
+    "enrolledIds": [
+      "DUJR141125001"
+    ]
+  },
+  {
+    "id": "THTSCRA26.1",
+    "name": "THT bảng A/D (THTSCRA26.1)",
+    "track": "THT",
+    "level": "Type 2",
+    "schedule": "SAT (10AM-12PM)",
+    "studyingApp": "Classin",
+    "capacity": 6,
+    "enrolledIds": [
+      "DUJR170726003"
+    ]
+  },
+  {
+    "id": "ZTHPYA26.30",
+    "name": "Python - 1:1 (ZTHPYA26.30)",
+    "track": "PYTHON",
+    "level": "Type 1",
+    "schedule": "SAT (3-5PM)",
+    "studyingApp": "Classin",
+    "capacity": 1,
+    "enrolledIds": [
+      "DUJR190926001"
+    ],
+    "moduleId": "python-m2",
+    "currentLesson": 1,
+    "nextSessionDate": "2026-12-19",
+    "lessonLog": []
+  },
+  {
+    "id": "TPCCB26.10",
+    "name": "CC (TPCCB26.10)",
+    "track": "CODECOMBAT",
+    "level": "Type 1",
+    "schedule": "SUN (10AM-12PM)",
+    "studyingApp": "Classin",
+    "capacity": 6,
+    "enrolledIds": [
+      "DUJR300926001"
+    ]
+  },
+  {
+    "id": "THT Bảng A/D1",
+    "name": "THT Bảng A/D1",
+    "track": "THT",
+    "level": "Type 2",
+    "schedule": "SUN (6-8PM)",
+    "studyingApp": "Classin",
+    "capacity": 6,
+    "enrolledIds": [
+      "DUJR100525002",
+      "DUJR250526002"
+    ]
+  },
+  {
+    "id": "ZTHPYA26.34",
+    "name": "Python (ZTHPYA26.34)",
+    "track": "PYTHON",
+    "level": "Type 1",
+    "schedule": "SUN (2-4PM)",
+    "studyingApp": "Classin",
+    "capacity": 6,
+    "enrolledIds": [
+      "DUJR230926001",
+      "DUJR140925001",
+      "DUJR150926002",
+      "DUJR240726001",
+      "DUJR011126002",
+      "DUJR211026006"
+    ],
+    "moduleId": "python-m2",
+    "currentLesson": 1,
+    "nextSessionDate": "2026-12-20",
+    "lessonLog": []
+  },
+  {
+    "id": "CLS-BLO-17",
+    "name": "Makers Empire",
+    "track": "MAKERS EMPIRE",
+    "level": "Type 1",
+    "schedule": "SAT (7-9PM)",
+    "studyingApp": "Classin",
+    "capacity": 6,
+    "enrolledIds": [
+      "DUJR-GEN-060"
+    ]
+  },
+  {
+    "id": "CLS-BLO-18",
+    "name": "HKICO/SCRATCH",
+    "track": "HKICO",
+    "level": "Type 2",
+    "schedule": "SAT (5-7)",
+    "studyingApp": "Classin",
+    "capacity": 6,
+    "enrolledIds": [
+      "DUJR290626001-61",
+      "DUJR090626001",
+      "DUJR040926001-63",
+      "DUJR271225001"
+    ]
+  },
+  {
+    "id": "CLS-BLO-20",
+    "name": "HKICO/BLOCKY",
+    "track": "HKICO",
+    "level": "Type 2",
+    "schedule": "SAT (8-10AM)",
+    "studyingApp": "Classin",
+    "capacity": 6,
+    "enrolledIds": [
+      "DUJR301225001",
+      "DUJR130326001"
+    ]
+  },
+  {
+    "id": "CLS-BLO-19",
+    "name": "HKICO (T7 7-9PM)",
+    "track": "HKICO",
+    "level": "Type 2",
+    "schedule": "T7 (7-9PM)",
+    "studyingApp": "Classin",
+    "capacity": 6,
+    "enrolledIds": [
+      "UJR060826001",
+      "DUJR110226002",
+      "DUJR211026005",
+      "DUJR070426002"
+    ]
+  },
+  {
+    "id": "CLS-PH-01",
+    "name": "Photoshop",
+    "track": "PHOTOSHOP",
+    "level": "Type 1",
+    "schedule": "Chưa xếp lịch",
+    "studyingApp": "Classin",
+    "capacity": 6,
+    "enrolledIds": []
+  }
+]

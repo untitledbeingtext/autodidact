@@ -1,0 +1,1060 @@
+[
+  {
+    "id": "scratch-m1",
+    "track": "Scratch",
+    "order": 1,
+    "name": "Mod 1: Scratch Basics",
+    "extension": false,
+    "trialGame": "Cat and Mouse",
+    "knowledge": [
+      "Know the Scratch interface (UI)",
+      "Shapes (costumes, sprites)",
+      "Motion",
+      "Repeat loop",
+      "Forever loop",
+      "If-then condition",
+      "If-then-else condition"
+    ],
+    "lessons": [
+      {
+        "lesson": 1,
+        "title": "XY Coordinates",
+        "concepts": [
+          "Scratch UI (Stage, Sprite, Backdrop) & X/Y coordinates",
+          "when [key] pressed event",
+          "change x by ( ) and change y by ( )"
+        ],
+        "project": "Move up, down, left, right by changing",
+        "lessonUrl": "https://classin.com/lesson/scratch-m1-l1"
+      },
+      {
+        "lesson": 2,
+        "title": "Costumes, Backdrops & Shapes",
+        "concepts": [
+          "next costume and switch costume to",
+          "switch backdrop to",
+          "play sound blocks"
+        ],
+        "project": "Animated Dance Party",
+        "lessonUrl": "https://classin.com/lesson/scratch-m1-l2"
+      },
+      {
+        "lesson": 3,
+        "title": "Coordinates & Motion Blocks",
+        "concepts": [
+          "go to x: y:, set x to, and set y to",
+          "move (steps) and say / think blocks"
+        ],
+        "project": "Space Rocket Launch",
+        "lessonUrl": "https://classin.com/lesson/scratch-m1-l3"
+      },
+      {
+        "lesson": 4,
+        "title": "Glide, Direction & Rotation",
+        "concepts": [
+          "glide to and glide to x: y:",
+          "point in direction and turn degrees",
+          "set rotation style"
+        ],
+        "project": "Underwater Aquarium",
+        "lessonUrl": "https://classin.com/lesson/scratch-m1-l4"
+      },
+      {
+        "lesson": 5,
+        "title": "Repeat Loops & Patterns",
+        "concepts": [
+          "repeat (n) loop",
+          "Looping motion and costume changes"
+        ],
+        "project": "Spiral Star Animator",
+        "lessonUrl": "https://classin.com/lesson/scratch-m1-l5"
+      },
+      {
+        "lesson": 6,
+        "title": "Forever Loops & Edge Bouncing",
+        "concepts": [
+          "forever loop",
+          "if on edge, bounce"
+        ],
+        "project": "Bouncing Soccer Ball",
+        "lessonUrl": "https://classin.com/lesson/scratch-m1-l6"
+      },
+      {
+        "lesson": 7,
+        "title": "If-Then Conditions & Sensing",
+        "concepts": [
+          "if < > then",
+          "touching [ ]? and key [ ] pressed?"
+        ],
+        "project": "Maze Runner",
+        "lessonUrl": "https://classin.com/lesson/scratch-m1-l7"
+      },
+      {
+        "lesson": 8,
+        "title": "If-Then-Else Decision Logic",
+        "concepts": [
+          "if < > then / else",
+          "Branching reactions and state checks"
+        ],
+        "project": "Traffic Light Simulator",
+        "lessonUrl": "https://classin.com/lesson/scratch-m1-l8"
+      },
+      {
+        "lesson": 9,
+        "title": "Combining Loops & Conditionals",
+        "concepts": [
+          "Nested if inside forever loop",
+          "Sprite-to-sprite collision and reset"
+        ],
+        "project": "Apple Catcher",
+        "lessonUrl": "https://classin.com/lesson/scratch-m1-l9"
+      },
+      {
+        "lesson": 10,
+        "title": "Mod 1 Capstone Game",
+        "concepts": [
+          "point towards [mouse-pointer / sprite]",
+          "stop [all / this script] on touch"
+        ],
+        "project": "Cat and Mouse Chase",
+        "lessonUrl": "https://classin.com/lesson/scratch-m1-l10"
+      }
+    ],
+    "games": [
+      "Move up, down, left, right by changing",
+      "Animated Dance Party",
+      "Space Rocket Launch",
+      "Underwater Aquarium",
+      "Spiral Star Animator",
+      "Bouncing Soccer Ball",
+      "Maze Runner",
+      "Traffic Light Simulator",
+      "Apple Catcher",
+      "Cat and Mouse Chase"
+    ],
+    "checkUps": [
+      "Lesson 5 Check-Up",
+      "Lesson 10 Final Check-Up"
+    ],
+    "finalProject": "Cat and Mouse Chase"
+  },
+  {
+    "id": "scratch-m2",
+    "track": "Scratch",
+    "order": 2,
+    "name": "Mod 2: Loops, Variables, Clones, Broadcast",
+    "extension": false,
+    "knowledge": [
+      "Loops",
+      "Pen extension",
+      "Operators",
+      "Declaring variables",
+      "Create clone of myself",
+      "Broadcast"
+    ],
+    "lessons": [
+      {
+        "lesson": 1,
+        "title": "Nested Loops & Pen Extension",
+        "concepts": [
+          "Pen extension (pen down, pen up, erase all)",
+          "Nested repeat loops"
+        ],
+        "project": "Geometric Mandala Drawer",
+        "lessonUrl": "https://classin.com/lesson/scratch-m2-l1"
+      },
+      {
+        "lesson": 2,
+        "title": "Pen Art & Custom Stamp Trails",
+        "concepts": [
+          "set pen color to and change pen color by",
+          "set pen size to and stamp"
+        ],
+        "project": "Rainbow Paint Studio",
+        "lessonUrl": "https://classin.com/lesson/scratch-m2-l2"
+      },
+      {
+        "lesson": 3,
+        "title": "Math & Comparison Operators",
+        "concepts": [
+          "Arithmetic (+, -, *, /)",
+          "Comparison (<, =, >) and pick random"
+        ],
+        "project": "Quick Math Quiz Show",
+        "lessonUrl": "https://classin.com/lesson/scratch-m2-l3"
+      },
+      {
+        "lesson": 4,
+        "title": "Declaring & Updating Variables",
+        "concepts": [
+          "Create variable (For all sprites / For this sprite only)",
+          "set [var] to and change [var] by"
+        ],
+        "project": "Click Speed & Score Counter",
+        "lessonUrl": "https://classin.com/lesson/scratch-m2-l4"
+      },
+      {
+        "lesson": 5,
+        "title": "Timers & Speed-Up Mechanics",
+        "concepts": [
+          "Dynamic speed variable",
+          "reset timer and timer sensing block"
+        ],
+        "project": "Turbo Cat and Mouse",
+        "lessonUrl": "https://classin.com/lesson/scratch-m2-l5"
+      },
+      {
+        "lesson": 6,
+        "title": "Creating & Controlling Clones",
+        "concepts": [
+          "create clone of [myself / sprite]",
+          "when I start as a clone and delete this clone"
+        ],
+        "project": "Meteor Shower Dodger",
+        "lessonUrl": "https://classin.com/lesson/scratch-m2-l6"
+      },
+      {
+        "lesson": 7,
+        "title": "Clone Properties & Projectile Firing",
+        "concepts": [
+          "Local (this sprite only) clone variables",
+          "Spawning and moving projectiles"
+        ],
+        "project": "Space Laser Shooter",
+        "lessonUrl": "https://classin.com/lesson/scratch-m2-l7"
+      },
+      {
+        "lesson": 8,
+        "title": "Broadcast Messages & Scene Switching",
+        "concepts": [
+          "broadcast [message]",
+          "when I receive [message]"
+        ],
+        "project": "Multi-Level Adventure Story",
+        "lessonUrl": "https://classin.com/lesson/scratch-m2-l8"
+      },
+      {
+        "lesson": 9,
+        "title": "Broadcast Synchronization & Boss States",
+        "concepts": [
+          "broadcast [message] and wait",
+          "Coordinating multiple sprites via broadcasts"
+        ],
+        "project": "Castle Defense",
+        "lessonUrl": "https://classin.com/lesson/scratch-m2-l9"
+      },
+      {
+        "lesson": 10,
+        "title": "Mod 2 Capstone Game",
+        "concepts": [
+          "Combining variables, clones, and broadcasts",
+          "Wave progression and win/lose states"
+        ],
+        "project": "Galactic Defender",
+        "lessonUrl": "https://classin.com/lesson/scratch-m2-l10"
+      }
+    ],
+    "games": [
+      "Geometric Mandala Drawer",
+      "Rainbow Paint Studio",
+      "Quick Math Quiz Show",
+      "Click Speed & Score Counter",
+      "Turbo Cat and Mouse",
+      "Meteor Shower Dodger",
+      "Space Laser Shooter",
+      "Multi-Level Adventure Story",
+      "Castle Defense",
+      "Galactic Defender"
+    ],
+    "checkUps": [
+      "Lesson 5 Check-Up",
+      "Lesson 10 Final Check-Up"
+    ],
+    "finalProject": "Galactic Defender"
+  },
+  {
+    "id": "scratch-m3",
+    "track": "Scratch",
+    "order": 3,
+    "name": "Mod 3: Logic and Lists",
+    "extension": false,
+    "knowledge": [
+      "Logic",
+      "Lists",
+      "Declaring variables"
+    ],
+    "lessons": [
+      {
+        "lesson": 1,
+        "title": "Boolean Logic (AND, OR, NOT)",
+        "concepts": [
+          "< > and < >",
+          "< > or < > and not < >"
+        ],
+        "project": "Secret Vault Lock",
+        "lessonUrl": "https://classin.com/lesson/scratch-m3-l1"
+      },
+      {
+        "lesson": 2,
+        "title": "State Machines & Game Flags",
+        "concepts": [
+          "Compound conditions for ground/air states",
+          "Gravity and velocity variables"
+        ],
+        "project": "Platformer Jump & Gravity",
+        "lessonUrl": "https://classin.com/lesson/scratch-m3-l2"
+      },
+      {
+        "lesson": 3,
+        "title": "Creating & Modifying Lists",
+        "concepts": [
+          "Create list",
+          "add [item] to [list], delete [n] of [list], and delete all of [list]"
+        ],
+        "project": "Backpack Inventory System",
+        "lessonUrl": "https://classin.com/lesson/scratch-m3-l3"
+      },
+      {
+        "lesson": 4,
+        "title": "Iterating Through Lists with Index",
+        "concepts": [
+          "item [index] of [list] and length of [list]",
+          "Index counter variable"
+        ],
+        "project": "Simon Says Memory Sequence",
+        "lessonUrl": "https://classin.com/lesson/scratch-m3-l4"
+      },
+      {
+        "lesson": 5,
+        "title": "Random Selection from Lists",
+        "concepts": [
+          "item (pick random 1 to (length of [list])) of [list]",
+          "[list] contains [item]?"
+        ],
+        "project": "Fortune Teller & Joke Generator",
+        "lessonUrl": "https://classin.com/lesson/scratch-m3-l5"
+      },
+      {
+        "lesson": 6,
+        "title": "Parallel Lists (Questions & Answers)",
+        "concepts": [
+          "item # of [item] in [list]",
+          "Synchronized index across two lists"
+        ],
+        "project": "Trivia Championship",
+        "lessonUrl": "https://classin.com/lesson/scratch-m3-l6"
+      },
+      {
+        "lesson": 7,
+        "title": "Coordinate Lists & Path Recording",
+        "concepts": [
+          "insert [item] at [n] of [list]",
+          "replace item [n] of [list] with [item]"
+        ],
+        "project": "Ghost Trail Recorder",
+        "lessonUrl": "https://classin.com/lesson/scratch-m3-l7"
+      },
+      {
+        "lesson": 8,
+        "title": "Leaderboard Sorting with Lists",
+        "concepts": [
+          "Comparing list values",
+          "Inserting sorted scores into ranked list"
+        ],
+        "project": "High-Score Arcade Runner",
+        "lessonUrl": "https://classin.com/lesson/scratch-m3-l8"
+      },
+      {
+        "lesson": 9,
+        "title": "Grid & Tile Logic Using Lists",
+        "concepts": [
+          "Mapping 2D grid cells to 1D list indices",
+          "Win-line condition checks"
+        ],
+        "project": "Tic-Tac-Toe AI",
+        "lessonUrl": "https://classin.com/lesson/scratch-m3-l9"
+      },
+      {
+        "lesson": 10,
+        "title": "Mod 3 Capstone Game",
+        "concepts": [
+          "Combining boolean logic, inventory/skill lists, and turn state"
+        ],
+        "project": "RPG Monster Battle Arena",
+        "lessonUrl": "https://classin.com/lesson/scratch-m3-l10"
+      }
+    ],
+    "games": [
+      "Secret Vault Lock",
+      "Platformer Jump & Gravity",
+      "Backpack Inventory System",
+      "Simon Says Memory Sequence",
+      "Fortune Teller & Joke Generator",
+      "Trivia Championship",
+      "Ghost Trail Recorder",
+      "High-Score Arcade Runner",
+      "Tic-Tac-Toe AI",
+      "RPG Monster Battle Arena"
+    ],
+    "checkUps": [
+      "Lesson 5 Check-Up",
+      "Lesson 10 Final Check-Up"
+    ],
+    "finalProject": "RPG Monster Battle Arena"
+  },
+  {
+    "id": "scratch-m4",
+    "track": "Scratch",
+    "order": 4,
+    "name": "Mod 4: Define and String/List Processing",
+    "extension": false,
+    "knowledge": [
+      "Define (custom blocks)",
+      "Splitting strings",
+      "Splitting lists"
+    ],
+    "lessons": [
+      {
+        "lesson": 1,
+        "title": "Custom Blocks (Define) Basics",
+        "concepts": [
+          "My Blocks -> Make a Block and define [block name]",
+          "Calling reusable procedures"
+        ],
+        "project": "Modular House Builder",
+        "lessonUrl": "https://classin.com/lesson/scratch-m4-l1"
+      },
+      {
+        "lesson": 2,
+        "title": "Define Blocks with Parameters",
+        "concepts": [
+          "Number/text and boolean inputs in custom blocks",
+          "Scaled/recursive drawing"
+        ],
+        "project": "Fractal Tree Generator",
+        "lessonUrl": "https://classin.com/lesson/scratch-m4-l2"
+      },
+      {
+        "lesson": 3,
+        "title": "Run Without Screen Refresh",
+        "concepts": [
+          "Run without screen refresh option",
+          "Fast loop execution per frame"
+        ],
+        "project": "Real-Time Raycaster Maze",
+        "lessonUrl": "https://classin.com/lesson/scratch-m4-l3"
+      },
+      {
+        "lesson": 4,
+        "title": "String Indexing & Letter Iteration",
+        "concepts": [
+          "letter (i) of [string] and length of [string]",
+          "join [a] [b]"
+        ],
+        "project": "Secret Caesar Cipher",
+        "lessonUrl": "https://classin.com/lesson/scratch-m4-l4"
+      },
+      {
+        "lesson": 5,
+        "title": "Splitting Strings by Delimiter",
+        "concepts": [
+          "Scanning characters to split string into tokens",
+          "Parsing commands and parameters"
+        ],
+        "project": "Chatbot Command Parser",
+        "lessonUrl": "https://classin.com/lesson/scratch-m4-l5"
+      },
+      {
+        "lesson": 6,
+        "title": "Word & Sentence Validation",
+        "concepts": [
+          "String matching and character replacement",
+          "Checking guess history and win/loss rules"
+        ],
+        "project": "Hangman Word Guesser",
+        "lessonUrl": "https://classin.com/lesson/scratch-m4-l6"
+      },
+      {
+        "lesson": 7,
+        "title": "Splitting & Filtering Lists",
+        "concepts": [
+          "Partitioning a list into sub-lists by criteria",
+          "Encoding and decoding level data"
+        ],
+        "project": "Save-Code Level Exporter",
+        "lessonUrl": "https://classin.com/lesson/scratch-m4-l7"
+      },
+      {
+        "lesson": 8,
+        "title": "Merging & Transforming Sub-Lists",
+        "concepts": [
+          "Combining lists and shuffling indices",
+          "Dealing sub-lists to players or hands"
+        ],
+        "project": "Card Deck Shuffler & Dealer",
+        "lessonUrl": "https://classin.com/lesson/scratch-m4-l8"
+      },
+      {
+        "lesson": 9,
+        "title": "Custom Engine Architecture",
+        "concepts": [
+          "Decoupling editor data from gameplay runner",
+          "Custom blocks for level loading"
+        ],
+        "project": "Custom Level Editor",
+        "lessonUrl": "https://classin.com/lesson/scratch-m4-l9"
+      },
+      {
+        "lesson": 10,
+        "title": "Mod 4 Capstone Game",
+        "concepts": [
+          "Full integration: custom blocks, string/list serialization, and gameplay"
+        ],
+        "project": "Save-Code Platformer Studio",
+        "lessonUrl": "https://classin.com/lesson/scratch-m4-l10"
+      }
+    ],
+    "games": [
+      "Modular House Builder",
+      "Fractal Tree Generator",
+      "Real-Time Raycaster Maze",
+      "Secret Caesar Cipher",
+      "Chatbot Command Parser",
+      "Hangman Word Guesser",
+      "Save-Code Level Exporter",
+      "Card Deck Shuffler & Dealer",
+      "Custom Level Editor",
+      "Save-Code Platformer Studio"
+    ],
+    "checkUps": [
+      "Lesson 5 Check-Up",
+      "Lesson 10 Final Check-Up"
+    ],
+    "finalProject": "Save-Code Platformer Studio"
+  },
+  {
+    "id": "python-m1",
+    "track": "Python",
+    "order": 1,
+    "name": "Mod 1: Python Basics",
+    "extension": false,
+    "knowledge": [
+      "Variables and value types",
+      "Loops",
+      "Conditionals",
+      "Logic",
+      "Dictionaries",
+      "Tuples",
+      "Lists"
+    ],
+    "lessons": [
+      {
+        "lesson": 1,
+        "title": "Variables, Input & Value Types",
+        "concepts": [
+          "Variables and assignment (=)",
+          "input(), print(), and f-strings",
+          "str, int, float, bool, and type()"
+        ],
+        "project": "Mad Libs Story Generator",
+        "lessonUrl": "https://classin.com/lesson/python-m1-l1"
+      },
+      {
+        "lesson": 2,
+        "title": "Numbers, Strings & Type Casting",
+        "concepts": [
+          "int(), float(), and str() casting with math operators",
+          "String methods (.upper(), .lower(), .strip())"
+        ],
+        "project": "Tip & Currency Converter",
+        "lessonUrl": "https://classin.com/lesson/python-m1-l2"
+      },
+      {
+        "lesson": 3,
+        "title": "Conditionals (if / elif / else)",
+        "concepts": [
+          "if, elif, else, and indentation",
+          "Comparison operators (==, !=, <, >, <=, >=)"
+        ],
+        "project": "Text Adventure Dungeon",
+        "lessonUrl": "https://classin.com/lesson/python-m1-l3"
+      },
+      {
+        "lesson": 4,
+        "title": "Boolean Logic & Compound Conditions",
+        "concepts": [
+          "Logical operators: and, or, not",
+          "Evaluating all outcome branches cleanly"
+        ],
+        "project": "Rock Paper Scissors (9 Cases)",
+        "lessonUrl": "https://classin.com/lesson/python-m1-l4"
+      },
+      {
+        "lesson": 5,
+        "title": "While Loops & Random Numbers",
+        "concepts": [
+          "while condition loops, break, and continue",
+          "import random (randint, choice)"
+        ],
+        "project": "Number Guessing & Bomb Defusal",
+        "lessonUrl": "https://classin.com/lesson/python-m1-l5"
+      },
+      {
+        "lesson": 6,
+        "title": "For Loops & Range Patterns",
+        "concepts": [
+          "for x in range(...)",
+          "Loop accumulators and pattern generation"
+        ],
+        "project": "ASCII Pyramid & Password Generator",
+        "lessonUrl": "https://classin.com/lesson/python-m1-l6"
+      },
+      {
+        "lesson": 7,
+        "title": "Lists & List Methods",
+        "concepts": [
+          "List literals [...], indexing, and slicing",
+          ".append(), .remove(), .pop(), len(), and in"
+        ],
+        "project": "Shopping Cart & To-Do Manager",
+        "lessonUrl": "https://classin.com/lesson/python-m1-l7"
+      },
+      {
+        "lesson": 8,
+        "title": "Tuples & Coordinate Pairs",
+        "concepts": [
+          "Tuple literals (...), immutability, and unpacking",
+          "Storing fixed (x, y) coordinates or RGB values"
+        ],
+        "project": "Treasure Map Grid Finder",
+        "lessonUrl": "https://classin.com/lesson/python-m1-l8"
+      },
+      {
+        "lesson": 9,
+        "title": "Dictionaries & Key-Value Lookups",
+        "concepts": [
+          "Dict literals {key: value}, .get(), keys/values/items",
+          "Updating and deleting dictionary entries"
+        ],
+        "project": "Emoji Translator & Contact Book",
+        "lessonUrl": "https://classin.com/lesson/python-m1-l9"
+      },
+      {
+        "lesson": 10,
+        "title": "Mod 1 Capstone Game",
+        "concepts": [
+          "Turtle module (import turtle)",
+          "Combining loops, conditionals, and collections"
+        ],
+        "project": "Turtle Racing Championship",
+        "lessonUrl": "https://classin.com/lesson/python-m1-l10"
+      }
+    ],
+    "games": [
+      "Mad Libs Story Generator",
+      "Tip & Currency Converter",
+      "Text Adventure Dungeon",
+      "Rock Paper Scissors (9 Cases)",
+      "Number Guessing & Bomb Defusal",
+      "ASCII Pyramid & Password Generator",
+      "Shopping Cart & To-Do Manager",
+      "Treasure Map Grid Finder",
+      "Emoji Translator & Contact Book",
+      "Turtle Racing Championship"
+    ],
+    "checkUps": [
+      "Lesson 5 Check-Up",
+      "Lesson 10 Final Check-Up"
+    ],
+    "finalProject": "Turtle Racing Championship"
+  },
+  {
+    "id": "python-m2",
+    "track": "Python",
+    "order": 2,
+    "name": "Mod 2: Functions, Classes, Files",
+    "extension": false,
+    "knowledge": [
+      "Define",
+      "Functions",
+      "Classes",
+      "Working with files"
+    ],
+    "lessons": [
+      {
+        "lesson": 1,
+        "title": "Defining Functions & Parameters",
+        "concepts": [
+          "def func_name(params):",
+          "Positional arguments and calling functions"
+        ],
+        "project": "Modular Calculator",
+        "lessonUrl": "https://classin.com/lesson/python-m2-l1"
+      },
+      {
+        "lesson": 2,
+        "title": "Return Values & Game Loop Refactoring",
+        "concepts": [
+          "return statement",
+          "Boolean loop flag (game_on / gameOn) and helper functions"
+        ],
+        "project": "Rock Paper Scissors (While gameOn)",
+        "lessonUrl": "https://classin.com/lesson/python-m2-l2"
+      },
+      {
+        "lesson": 3,
+        "title": "Scope, Default Args & Helper Functions",
+        "concepts": [
+          "Local vs global scope",
+          "Default parameter values and modular decomposition"
+        ],
+        "project": "Blackjack Card Dealer",
+        "lessonUrl": "https://classin.com/lesson/python-m2-l3"
+      },
+      {
+        "lesson": 4,
+        "title": "Reading & Writing Text Files",
+        "concepts": [
+          "open(..., 'r' / 'w' / 'a') and with open(...) as f:",
+          ".read(), .write(), and .readlines()"
+        ],
+        "project": "Personal Journal & Note Saver",
+        "lessonUrl": "https://classin.com/lesson/python-m2-l4"
+      },
+      {
+        "lesson": 5,
+        "title": "Persistent High Scores with Files",
+        "concepts": [
+          "Parsing and formatting file records",
+          "Reading previous state and saving updates"
+        ],
+        "project": "Word Scramble with Saved Leaderboard",
+        "lessonUrl": "https://classin.com/lesson/python-m2-l5"
+      },
+      {
+        "lesson": 6,
+        "title": "Intro to Classes & __init__",
+        "concepts": [
+          "class ClassName:",
+          "def __init__(self, ...): and instance attributes"
+        ],
+        "project": "Virtual Pet Simulator",
+        "lessonUrl": "https://classin.com/lesson/python-m2-l6"
+      },
+      {
+        "lesson": 7,
+        "title": "Class Methods & Object State",
+        "concepts": [
+          "Instance methods taking self",
+          "Encapsulating state transitions and validation"
+        ],
+        "project": "Bank ATM Account System",
+        "lessonUrl": "https://classin.com/lesson/python-m2-l7"
+      },
+      {
+        "lesson": 8,
+        "title": "Multiple Objects & Interactions",
+        "concepts": [
+          "Instantiating multiple objects",
+          "Passing objects into methods and interacting states"
+        ],
+        "project": "Turn-Based Hero vs Monster Duel",
+        "lessonUrl": "https://classin.com/lesson/python-m2-l8"
+      },
+      {
+        "lesson": 9,
+        "title": "Combining Classes & File Storage",
+        "concepts": [
+          "Serializing/deserializing objects to/from files",
+          "Managing collections of class instances"
+        ],
+        "project": "Student Gradebook Manager",
+        "lessonUrl": "https://classin.com/lesson/python-m2-l9"
+      },
+      {
+        "lesson": 10,
+        "title": "Mod 2 Capstone Game",
+        "concepts": [
+          "Structuring game entities, loop state, and score persistence"
+        ],
+        "project": "Snake Game",
+        "lessonUrl": "https://classin.com/lesson/python-m2-l10"
+      }
+    ],
+    "games": [
+      "Modular Calculator",
+      "Rock Paper Scissors (While gameOn)",
+      "Blackjack Card Dealer",
+      "Personal Journal & Note Saver",
+      "Word Scramble with Saved Leaderboard",
+      "Virtual Pet Simulator",
+      "Bank ATM Account System",
+      "Turn-Based Hero vs Monster Duel",
+      "Student Gradebook Manager",
+      "Snake Game"
+    ],
+    "checkUps": [
+      "Lesson 5 Check-Up",
+      "Lesson 10 Final Check-Up"
+    ],
+    "finalProject": "Snake Game"
+  },
+  {
+    "id": "python-m3",
+    "track": "Python",
+    "order": 3,
+    "name": "Mod 3: Review and Advanced Games",
+    "extension": false,
+    "newConcepts": false,
+    "knowledge": [
+      "Lists",
+      "Working with files",
+      "Classes"
+    ],
+    "lessons": [
+      {
+        "lesson": 1,
+        "title": "2D Lists & Grid Navigation",
+        "concepts": [
+          "Nested lists grid[row][col]",
+          "Neighbor and boundary checks (reviewing Lists)"
+        ],
+        "project": "Minesweeper Board Generator",
+        "lessonUrl": "https://classin.com/lesson/python-m3-l1"
+      },
+      {
+        "lesson": 2,
+        "title": "Object Lists & Collision Detection",
+        "concepts": [
+          "List of class instances",
+          "Bounding/distance collision checks (reviewing Lists & Classes)"
+        ],
+        "project": "Asteroid Dodger",
+        "lessonUrl": "https://classin.com/lesson/python-m3-l2"
+      },
+      {
+        "lesson": 3,
+        "title": "Timers, Cooldowns & Growth States",
+        "concepts": [
+          "State and timer attributes inside classes",
+          "Dynamic difficulty scaling"
+        ],
+        "project": "Coin Collector Sprint",
+        "lessonUrl": "https://classin.com/lesson/python-m3-l3"
+      },
+      {
+        "lesson": 4,
+        "title": "File-Backed Game Configs & Maps",
+        "concepts": [
+          "Loading level layouts and settings from files (reviewing Files)"
+        ],
+        "project": "Custom Map Maze Explorer",
+        "lessonUrl": "https://classin.com/lesson/python-m3-l4"
+      },
+      {
+        "lesson": 5,
+        "title": "Multi-Entity OOP Architecture",
+        "concepts": [
+          "Player, enemy, and projectile classes",
+          "Updating and pruning active object lists"
+        ],
+        "project": "Space Invaders Fleet",
+        "lessonUrl": "https://classin.com/lesson/python-m3-l5"
+      },
+      {
+        "lesson": 6,
+        "title": "Resource Management & Upgrades",
+        "concepts": [
+          "Economy/inventory tracking with dicts and lists",
+          "Upgrade state transitions"
+        ],
+        "project": "Lemonade Stand Tycoon",
+        "lessonUrl": "https://classin.com/lesson/python-m3-l6"
+      },
+      {
+        "lesson": 7,
+        "title": "Enemy AI Patterns & Pathing",
+        "concepts": [
+          "Direction/mode states per entity",
+          "Grid and waypoint navigation"
+        ],
+        "project": "Pac-Maze Ghost Chase",
+        "lessonUrl": "https://classin.com/lesson/python-m3-l7"
+      },
+      {
+        "lesson": 8,
+        "title": "Save/Load Game State Serialization",
+        "concepts": [
+          "Exporting and restoring player/world state to file",
+          "Missing-file handling"
+        ],
+        "project": "Dungeon Crawler with Save Slot",
+        "lessonUrl": "https://classin.com/lesson/python-m3-l8"
+      },
+      {
+        "lesson": 9,
+        "title": "Event-Driven Game Polish & Audio/UI",
+        "concepts": [
+          "Input handling, HUD/score display, and polish",
+          "Refactoring repeated logic into methods"
+        ],
+        "project": "Brick Breaker Deluxe",
+        "lessonUrl": "https://classin.com/lesson/python-m3-l9"
+      },
+      {
+        "lesson": 10,
+        "title": "Mod 3 Capstone Game",
+        "concepts": [
+          "Full integration of Lists, Files, and Classes in a complete game"
+        ],
+        "project": "Happy Garden",
+        "lessonUrl": "https://classin.com/lesson/python-m3-l10"
+      }
+    ],
+    "games": [
+      "Minesweeper Board Generator",
+      "Asteroid Dodger",
+      "Coin Collector Sprint",
+      "Custom Map Maze Explorer",
+      "Space Invaders Fleet",
+      "Lemonade Stand Tycoon",
+      "Pac-Maze Ghost Chase",
+      "Dungeon Crawler with Save Slot",
+      "Brick Breaker Deluxe",
+      "Happy Garden"
+    ],
+    "checkUps": [
+      "Lesson 5 Check-Up",
+      "Lesson 10 Final Check-Up"
+    ],
+    "finalProject": "Happy Garden"
+  },
+  {
+    "id": "python-m4",
+    "track": "Python",
+    "order": 4,
+    "name": "Mod 4: Review and Advanced Games",
+    "extension": false,
+    "newConcepts": false,
+    "knowledge": [
+      "Lists",
+      "Working with files",
+      "Classes"
+    ],
+    "lessons": [
+      {
+        "lesson": 1,
+        "title": "Sequence Lists & Rhythm Timing",
+        "concepts": [
+          "Pattern/sequence lists and timing checks (reviewing Lists)"
+        ],
+        "project": "Arrow Key Rhythm Trainer",
+        "lessonUrl": "https://classin.com/lesson/python-m4-l1"
+      },
+      {
+        "lesson": 2,
+        "title": "Combo Multipliers & File High Scores",
+        "concepts": [
+          "Score/combo tracking and persistent leaderboard file (reviewing Files)"
+        ],
+        "project": "Dancing Challenge",
+        "lessonUrl": "https://classin.com/lesson/python-m4-l2"
+      },
+      {
+        "lesson": 3,
+        "title": "Physics & Gravity Simulation with Classes",
+        "concepts": [
+          "Velocity and gravity update methods on entities (reviewing Classes)"
+        ],
+        "project": "Flappy Bird Clone",
+        "lessonUrl": "https://classin.com/lesson/python-m4-l3"
+      },
+      {
+        "lesson": 4,
+        "title": "Wave Spawning & List Management",
+        "concepts": [
+          "Wave difficulty scaling and spawning queues",
+          "Cleanup of defeated or off-screen objects"
+        ],
+        "project": "Zombie Survival Arena",
+        "lessonUrl": "https://classin.com/lesson/python-m4-l4"
+      },
+      {
+        "lesson": 5,
+        "title": "Stealth States & Line-of-Sight Logic",
+        "concepts": [
+          "Alert/patrol state machines and detection rules",
+          "Boolean and coordinate conditions"
+        ],
+        "project": "Castle Guard Sneak",
+        "lessonUrl": "https://classin.com/lesson/python-m4-l5"
+      },
+      {
+        "lesson": 6,
+        "title": "Multi-Stage Boss Encounters",
+        "concepts": [
+          "Boss phase transitions and attack patterns",
+          "Coordinating player and boss classes"
+        ],
+        "project": "Sleeping Dragon",
+        "lessonUrl": "https://classin.com/lesson/python-m4-l6"
+      },
+      {
+        "lesson": 7,
+        "title": "Inventory, Crafting & File Persistence",
+        "concepts": [
+          "Recipe/item rules and saving/loading inventory state",
+          "Combining dicts/lists with files"
+        ],
+        "project": "Island Survival Crafter",
+        "lessonUrl": "https://classin.com/lesson/python-m4-l7"
+      },
+      {
+        "lesson": 8,
+        "title": "Tower Placement & Projectile OOP",
+        "concepts": [
+          "Grid/slot state, range targeting, and projectile classes",
+          "Managing multiple towers and waves"
+        ],
+        "project": "Path Defense Tactics",
+        "lessonUrl": "https://classin.com/lesson/python-m4-l8"
+      },
+      {
+        "lesson": 9,
+        "title": "Full Game Architecture & Playtesting",
+        "concepts": [
+          "Designing game loop, states, and clean modules",
+          "Debugging and balancing gameplay"
+        ],
+        "project": "Original Capstone Prototype",
+        "lessonUrl": "https://classin.com/lesson/python-m4-l9"
+      },
+      {
+        "lesson": 10,
+        "title": "Mod 4 Final Showcase Game",
+        "concepts": [
+          "End-to-end capstone build and presentation readiness"
+        ],
+        "project": "Custom Arcade Capstone",
+        "lessonUrl": "https://classin.com/lesson/python-m4-l10"
+      }
+    ],
+    "games": [
+      "Arrow Key Rhythm Trainer",
+      "Dancing Challenge",
+      "Flappy Bird Clone",
+      "Zombie Survival Arena",
+      "Castle Guard Sneak",
+      "Sleeping Dragon",
+      "Island Survival Crafter",
+      "Path Defense Tactics",
+      "Original Capstone Prototype",
+      "Custom Arcade Capstone"
+    ],
+    "checkUps": [
+      "Lesson 5 Check-Up",
+      "Lesson 10 Final Check-Up"
+    ],
+    "finalProject": "Sleeping Dragon & Custom Arcade Capstone"
+  }
+]

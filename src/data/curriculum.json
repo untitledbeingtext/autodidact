@@ -1,0 +1,175 @@
+{
+  "phases": [
+    {
+      "id": "phase_1",
+      "title": "1. Game in General",
+      "desc": "Tư duy tổng quan về game, luật chơi & mục tiêu"
+    },
+    {
+      "id": "phase_2",
+      "title": "2. UI Introduction",
+      "desc": "Làm quen giao diện phần mềm, sân khấu & thanh công cụ"
+    },
+    {
+      "id": "phase_3",
+      "title": "3. Create Object / Character",
+      "desc": "Tạo nhân vật (Sprite), phông nền & thuộc tính cơ bản"
+    },
+    {
+      "id": "phase_4",
+      "title": "4. Some Simple Function",
+      "desc": "Lập trình di chuyển, sự kiện, vòng lặp & điều kiện đơn giản"
+    },
+    {
+      "id": "phase_5",
+      "title": "5. Develop Game Using Functions",
+      "desc": "Kết hợp các hàm hoàn thiện điểm số, va chạm, âm thanh"
+    },
+    {
+      "id": "phase_6",
+      "title": "6. Challenge: Solve Problems",
+      "desc": "Vận dụng kiến thức cũ để tự giải quyết thử thách mở"
+    }
+  ],
+  "type1Criteria": [
+    {
+      "id": "c1",
+      "label": "1. Recognise UI of software / website",
+      "desc": "Nhận diện được vùng sân khấu, khu vực kéo thả lệnh & nhân vật"
+    },
+    {
+      "id": "c2",
+      "label": "2. Remember blocks",
+      "desc": "Ghi nhớ chức năng các nhóm khối lệnh cơ bản"
+    },
+    {
+      "id": "c3",
+      "label": "3. Adapt blocks when upgrading game",
+      "desc": "Biết tùy biến thông số/khối lệnh khi nâng cấp tính năng game"
+    },
+    {
+      "id": "c4",
+      "label": "4. Understand & creative",
+      "desc": "Hiểu bản chất luồng chạy và có ý tưởng sáng tạo riêng"
+    }
+  ],
+  "type2Criteria": [
+    {
+      "id": "c1",
+      "label": "1. What they know / do not know",
+      "desc": "Xác định rõ vùng kiến thức đã nắm vững và lỗ hổng nền tảng"
+    },
+    {
+      "id": "c2",
+      "label": "2. Ability to dig deeper into problems",
+      "desc": "Khả năng phân tích nguyên nhân lỗi (debug) và đào sâu logic"
+    },
+    {
+      "id": "c3",
+      "label": "3. Ability to solve problems on their own",
+      "desc": "Tự lập giải quyết yêu cầu mới mà không cần cầm tay chỉ việc"
+    }
+  ],
+  "quickIssues": [
+    "Mất tập trung khi đọc đề dài",
+    "Chưa vững tọa độ X/Y",
+    "Quên gắn khối sự kiện (When flag clicked)",
+    "Tư duy vòng lặp còn lúng túng",
+    "Cần Mentor kèm sát 2 buổi đầu"
+  ],
+  "modules": [
+    {
+      "id": "mod_sc_01",
+      "track": "Scratch",
+      "name": "M1: Visual Logic & Motion",
+      "prerequisites": [
+        "Tư duy không gian 2D"
+      ]
+    },
+    {
+      "id": "mod_sc_02",
+      "track": "Scratch",
+      "name": "M2: Events, Loops & Cloning",
+      "prerequisites": [
+        "M1: Visual Logic & Motion"
+      ]
+    },
+    {
+      "id": "mod_bl_01",
+      "track": "Blocky",
+      "name": "M1: Puzzle Sequencing & Conditions",
+      "prerequisites": [
+        "Nhận diện giao diện khối"
+      ]
+    },
+    {
+      "id": "mod_py_01",
+      "track": "Python",
+      "name": "M1: Syntax, Variables & I/O",
+      "prerequisites": [
+        "Gõ phím cơ bản"
+      ]
+    },
+    {
+      "id": "mod_py_02",
+      "track": "Python",
+      "name": "M2: Functions & Pygame Loops",
+      "prerequisites": [
+        "M1: Syntax, Variables"
+      ]
+    }
+  ],
+  "instructorSchedule": [
+    "CN (10AM-12PM)",
+    "CN (2-4PM)",
+    "CN (4:30-6:30PM)",
+    "CN (6-8PM)",
+    "CN (8-10AM)",
+    "T2 (7-8AM)",
+    "T2 (7:00-9:00PM)",
+    "T3 (7-8PM)",
+    "T4 (7-9PM)",
+    "T5 (5-7PM)",
+    "T7 (10AM-12PM)",
+    "T7 (3-5PM)",
+    "T7 (5-7)",
+    "T7 (7-9)",
+    "T7 (7-9PM)",
+    "T7 (8-10)",
+    "T7 (8-9:30PM)"
+  ],
+  "folderTabs": [
+    {
+      "id": "trial",
+      "label": "Trial Class",
+      "shortLabel": "Trial Class",
+      "colorHex": "#1B3B82",
+      "textClass": "text-white",
+      "badgeText": "INK BLUE // TRIAL"
+    },
+    {
+      "id": "classes",
+      "label": "Classes",
+      "shortLabel": "Classes",
+      "colorHex": "#D99B16",
+      "textClass": "text-slate-950",
+      "badgeText": "OCHRE // CLASSES"
+    },
+    {
+      "id": "progression",
+      "label": "Student's Progression",
+      "shortLabel": "Student's Progression",
+      "colorHex": "#B92B27",
+      "textClass": "text-white",
+      "badgeText": "CRIMSON // PROGRESSION"
+    },
+    {
+      "id": "feedback",
+      "label": "Form and Feedback",
+      "shortLabel": "Form and Feedback",
+      "colorHex": "#1E6B43",
+      "textClass": "text-white",
+      "badgeText": "FOREST // FEEDBACK"
+    }
+  ]
+}

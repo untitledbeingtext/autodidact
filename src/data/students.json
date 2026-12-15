@@ -1,0 +1,761 @@
+[
+  {
+    "id": "DUJR070926001",
+    "fileCode": "File #01",
+    "name": "Hoàng Anh",
+    "age": 11,
+    "sessionType": "Python - 1:1 (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T2 (7:00-9:00PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "T2 (7:00-9:00PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.29",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR241025002",
+    "fileCode": "File #02",
+    "name": "Benjamin",
+    "age": 9,
+    "sessionType": "CC 1:1 (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T2 (7-8AM)",
+    "track": "CODECOMBAT",
+    "scheduleSlots": [
+      "T2 (7-8AM)"
+    ],
+    "assignedClassId": "TPCCB26.9",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR070626001",
+    "fileCode": "File #03",
+    "name": "Vũ Quốc Việt",
+    "age": 11,
+    "sessionType": "Python Year 1 (1:1) (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T3 (7-8PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "T3 (7-8PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.15",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR280726002",
+    "fileCode": "File #04",
+    "name": "Hùng Lâm",
+    "age": 9,
+    "sessionType": "Scratch (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T4 (7-9PM)",
+    "track": "SCRATCH",
+    "scheduleSlots": [
+      "T4 (7-9PM)"
+    ],
+    "assignedClassId": "TPSCRA26.13",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR140626005",
+    "fileCode": "File #05",
+    "name": "Minh Đức",
+    "age": 9,
+    "sessionType": "Scratch (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T4 (7-9PM)",
+    "track": "SCRATCH",
+    "scheduleSlots": [
+      "T4 (7-9PM)"
+    ],
+    "assignedClassId": "TPSCRA26.13",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR040926001",
+    "fileCode": "File #06",
+    "name": "Thiên Ngân",
+    "age": 9,
+    "sessionType": "Scratch (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T4 (7-9PM)",
+    "track": "SCRATCH",
+    "scheduleSlots": [
+      "T4 (7-9PM)"
+    ],
+    "assignedClassId": "TPSCRA26.13",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR040926002",
+    "fileCode": "File #07",
+    "name": "Quang Minh",
+    "age": 9,
+    "sessionType": "Scratch (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T4 (7-9PM)",
+    "track": "SCRATCH",
+    "scheduleSlots": [
+      "T4 (7-9PM)"
+    ],
+    "assignedClassId": "TPSCRA26.13",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR141125001",
+    "fileCode": "File #08",
+    "name": "Gia Uy",
+    "age": 11,
+    "sessionType": "Python (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (8-9:30PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "T7 (8-9:30PM)"
+    ],
+    "assignedClassId": "TPCCB25.6-C",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR170726003",
+    "fileCode": "File #09",
+    "name": "Quý Vương",
+    "age": 9,
+    "sessionType": "THT bảng A/D (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (10AM-12PM)",
+    "track": "THT",
+    "scheduleSlots": [
+      "T7 (10AM-12PM)"
+    ],
+    "assignedClassId": "THTSCRA26.1",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR090826001",
+    "fileCode": "File #10",
+    "name": "Anh Khoa",
+    "age": 11,
+    "sessionType": "Python (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (10AM-12PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "T7 (10AM-12PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.24",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR290626003",
+    "fileCode": "File #11",
+    "name": "Đăng Khôi",
+    "age": 11,
+    "sessionType": "Python (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (10AM-12PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "T7 (10AM-12PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.24",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR240525001",
+    "fileCode": "File #12",
+    "name": "Thanh Hoàng",
+    "age": 11,
+    "sessionType": "Python (Offline)",
+    "meetLink": "https://meet.google.com",
+    "classtime": "T7 (10AM-12PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "T7 (10AM-12PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.24",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR100726002",
+    "fileCode": "File #13",
+    "name": "Thiên Kim",
+    "age": 11,
+    "sessionType": "Python (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (10AM-12PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "T7 (10AM-12PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.24",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR190726002",
+    "fileCode": "File #14",
+    "name": "Vĩnh Tường",
+    "age": 11,
+    "sessionType": "Python (Offline)",
+    "meetLink": "https://meet.google.com",
+    "classtime": "T7 (10AM-12PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "T7 (10AM-12PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.24",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR190926001",
+    "fileCode": "File #15",
+    "name": "Hà Anh",
+    "age": 11,
+    "sessionType": "Python - 1:1 (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (3-5PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "T7 (3-5PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.30",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR300926001",
+    "fileCode": "File #16",
+    "name": "Quang Anh",
+    "age": 9,
+    "sessionType": "CC (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (10AM-12PM)",
+    "track": "CODECOMBAT",
+    "scheduleSlots": [
+      "CN (10AM-12PM)"
+    ],
+    "assignedClassId": "TPCCB26.10",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR250326001",
+    "fileCode": "File #17",
+    "name": "Lê Vân Bảo Nam",
+    "age": 9,
+    "sessionType": "TP Scratch (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (8-10AM)",
+    "track": "SCRATCH",
+    "scheduleSlots": [
+      "CN (8-10AM)"
+    ],
+    "assignedClassId": "TPSCRA26.4",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR290826002",
+    "fileCode": "File #18",
+    "name": "Lưu Quang Thiện",
+    "age": 9,
+    "sessionType": "TP Scratch (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (8-10AM)",
+    "track": "SCRATCH",
+    "scheduleSlots": [
+      "CN (8-10AM)"
+    ],
+    "assignedClassId": "TPSCRA26.4",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR241025001",
+    "fileCode": "File #19",
+    "name": "Na Tiên",
+    "age": 9,
+    "sessionType": "TP Scratch (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (8-10AM)",
+    "track": "SCRATCH",
+    "scheduleSlots": [
+      "CN (8-10AM)"
+    ],
+    "assignedClassId": "TPSCRA26.4",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR220326002",
+    "fileCode": "File #20",
+    "name": "Thái An",
+    "age": 9,
+    "sessionType": "TP Scratch (Offline)",
+    "meetLink": "https://meet.google.com",
+    "classtime": "CN (8-10AM)",
+    "track": "SCRATCH",
+    "scheduleSlots": [
+      "CN (8-10AM)"
+    ],
+    "assignedClassId": "TPSCRA26.4",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR090626002",
+    "fileCode": "File #21",
+    "name": "Trần Gia Ngọc Doanh",
+    "age": 9,
+    "sessionType": "TP Scratch (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (8-10AM)",
+    "track": "SCRATCH",
+    "scheduleSlots": [
+      "CN (8-10AM)"
+    ],
+    "assignedClassId": "TPSCRA26.4",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR070923001",
+    "fileCode": "File #22",
+    "name": "Nick",
+    "age": 9,
+    "sessionType": "BE - HCM (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (10AM-12PM)",
+    "track": "CODECOMBAT",
+    "scheduleSlots": [
+      "CN (10AM-12PM)"
+    ],
+    "assignedClassId": "BEA23.5",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR-GEN-039",
+    "fileCode": "File #23",
+    "name": "Robert",
+    "age": 9,
+    "sessionType": "BE - HCM (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (10AM-12PM)",
+    "track": "CODECOMBAT",
+    "scheduleSlots": [
+      "CN (10AM-12PM)"
+    ],
+    "assignedClassId": "BEA23.5",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR-GEN-040",
+    "fileCode": "File #24",
+    "name": "Monica",
+    "age": 9,
+    "sessionType": "BE - HCM (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (10AM-12PM)",
+    "track": "CODECOMBAT",
+    "scheduleSlots": [
+      "CN (10AM-12PM)"
+    ],
+    "assignedClassId": "BEA23.5",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR270426001",
+    "fileCode": "File #25",
+    "name": "Xuân Phúc",
+    "age": 9,
+    "sessionType": "BE - HCM (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (10AM-12PM)",
+    "track": "CODECOMBAT",
+    "scheduleSlots": [
+      "CN (10AM-12PM)"
+    ],
+    "assignedClassId": "BEA23.5",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR220326004",
+    "fileCode": "File #26",
+    "name": "Lim Kính Nguyên",
+    "age": 11,
+    "sessionType": "Python English Year 1 (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (4:30-6:30PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "CN (4:30-6:30PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.9",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR200426001",
+    "fileCode": "File #27",
+    "name": "Ngô Gia Cát Blake",
+    "age": 11,
+    "sessionType": "Python English Year 1 (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (4:30-6:30PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "CN (4:30-6:30PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.9",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR140526001",
+    "fileCode": "File #28",
+    "name": "Bùi Trọng Đức",
+    "age": 11,
+    "sessionType": "Python English Year 1 (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (4:30-6:30PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "CN (4:30-6:30PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.9",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR210126001",
+    "fileCode": "File #29",
+    "name": "Nguyễn Mạnh Dũng",
+    "age": 11,
+    "sessionType": "Python English Year 1 (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (4:30-6:30PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "CN (4:30-6:30PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.9",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR100525002",
+    "fileCode": "File #30",
+    "name": "Nam Phong",
+    "age": 9,
+    "sessionType": "THT Bảng A/D1 (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (6-8PM)",
+    "track": "THT",
+    "scheduleSlots": [
+      "CN (6-8PM)"
+    ],
+    "assignedClassId": "THT Bảng A/D1",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR250526002",
+    "fileCode": "File #31",
+    "name": "Tuấn Ngọc",
+    "age": 9,
+    "sessionType": "THT Bảng A/D1 (GG meet)",
+    "meetLink": "https://meet.google.com",
+    "classtime": "CN (6-8PM)",
+    "track": "THT",
+    "scheduleSlots": [
+      "CN (6-8PM)"
+    ],
+    "assignedClassId": "THT Bảng A/D1",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR230926001",
+    "fileCode": "File #32",
+    "name": "Minh Vũ",
+    "age": 11,
+    "sessionType": "Python (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (2-4PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "CN (2-4PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.34",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR140925001",
+    "fileCode": "File #33",
+    "name": "Minh Thành",
+    "age": 11,
+    "sessionType": "Python (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (2-4PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "CN (2-4PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.34",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR150926002",
+    "fileCode": "File #34",
+    "name": "Quang Minh",
+    "age": 11,
+    "sessionType": "Python (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (2-4PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "CN (2-4PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.34",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR240726001",
+    "fileCode": "File #35",
+    "name": "Gia Khang",
+    "age": 11,
+    "sessionType": "Python (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (2-4PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "CN (2-4PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.34",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR011126002",
+    "fileCode": "File #36",
+    "name": "Minh Đức",
+    "age": 11,
+    "sessionType": "Python (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (2-4PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "CN (2-4PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.34",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR211026006",
+    "fileCode": "File #37",
+    "name": "Đức Phú",
+    "age": 11,
+    "sessionType": "Python (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "CN (2-4PM)",
+    "track": "PYTHON",
+    "scheduleSlots": [
+      "CN (2-4PM)"
+    ],
+    "assignedClassId": "ZTHPYA26.34",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR250426003",
+    "fileCode": "File #38",
+    "name": "Bảo Anh",
+    "age": 9,
+    "sessionType": "Scratch (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "Chưa xếp lịch",
+    "track": "SCRATCH",
+    "scheduleSlots": [],
+    "assignedClassId": null,
+    "waitlistStatus": "Chờ xếp lịch"
+  },
+  {
+    "id": "DUJR170526001",
+    "fileCode": "File #39",
+    "name": "Anh Khôi",
+    "age": 9,
+    "sessionType": "Scratch (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "Chưa xếp lịch",
+    "track": "SCRATCH",
+    "scheduleSlots": [],
+    "assignedClassId": null,
+    "waitlistStatus": "Chờ xếp lịch"
+  },
+  {
+    "id": "DUJR290626001",
+    "fileCode": "File #40",
+    "name": "Yang An Na",
+    "age": 9,
+    "sessionType": "Scratch (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "Chưa xếp lịch",
+    "track": "SCRATCH",
+    "scheduleSlots": [],
+    "assignedClassId": null,
+    "waitlistStatus": "Chờ xếp lịch"
+  },
+  {
+    "id": "DUJR-GEN-060",
+    "fileCode": "File #41",
+    "name": "Phương Ý",
+    "age": 9,
+    "sessionType": "Makers Empire (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (7-9PM)",
+    "track": "MAKERS EMPIRE",
+    "scheduleSlots": [
+      "T7 (7-9PM)"
+    ],
+    "assignedClassId": "CLS-BLO-17",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR290626001-61",
+    "fileCode": "File #42",
+    "name": "Yang An Na",
+    "age": 9,
+    "sessionType": "HKICO (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (5-7)",
+    "track": "HKICO",
+    "scheduleSlots": [
+      "T7 (5-7)"
+    ],
+    "assignedClassId": "CLS-BLO-18",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR090626001",
+    "fileCode": "File #43",
+    "name": "Ngọc Doanh",
+    "age": 9,
+    "sessionType": "HKICO (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (5-7)",
+    "track": "HKICO",
+    "scheduleSlots": [
+      "T7 (5-7)"
+    ],
+    "assignedClassId": "CLS-BLO-18",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR040926001-63",
+    "fileCode": "File #44",
+    "name": "Thiên Ngân",
+    "age": 9,
+    "sessionType": "HKICO (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (5-7)",
+    "track": "HKICO",
+    "scheduleSlots": [
+      "T7 (5-7)"
+    ],
+    "assignedClassId": "CLS-BLO-18",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR271225001",
+    "fileCode": "File #45",
+    "name": "Anh Khoa",
+    "age": 9,
+    "sessionType": "HKICO (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (5-7)",
+    "track": "HKICO",
+    "scheduleSlots": [
+      "T7 (5-7)"
+    ],
+    "assignedClassId": "CLS-BLO-18",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "UJR060826001",
+    "fileCode": "File #46",
+    "name": "Nguyễn Hoàng Nhật Nam",
+    "age": 9,
+    "sessionType": "HKICO (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (7-9)",
+    "track": "HKICO",
+    "scheduleSlots": [
+      "T7 (7-9)"
+    ],
+    "assignedClassId": "CLS-BLO-19",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR110226002",
+    "fileCode": "File #47",
+    "name": "Tien Dat",
+    "age": 9,
+    "sessionType": "HKICO (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (7-9)",
+    "track": "HKICO",
+    "scheduleSlots": [
+      "T7 (7-9)"
+    ],
+    "assignedClassId": "CLS-BLO-19",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR211026005",
+    "fileCode": "File #48",
+    "name": "Nguyễn Sỹ Phúc",
+    "age": 9,
+    "sessionType": "HKICO (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (7-9)",
+    "track": "HKICO",
+    "scheduleSlots": [
+      "T7 (7-9)"
+    ],
+    "assignedClassId": "CLS-BLO-19",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR070426002",
+    "fileCode": "File #49",
+    "name": "Bùi Minh Đăng",
+    "age": 9,
+    "sessionType": "HKICO (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (7-9)",
+    "track": "HKICO",
+    "scheduleSlots": [
+      "T7 (7-9)"
+    ],
+    "assignedClassId": "CLS-BLO-19",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR301225001",
+    "fileCode": "File #50",
+    "name": "Bùi Đăng Khoa",
+    "age": 9,
+    "sessionType": "HKICO/BLOCKY (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (8-10)",
+    "track": "HKICO",
+    "scheduleSlots": [
+      "T7 (8-10)"
+    ],
+    "assignedClassId": "CLS-BLO-20",
+    "waitlistStatus": "Đang học"
+  },
+  {
+    "id": "DUJR130326001",
+    "fileCode": "File #51",
+    "name": "Khắc Lâm",
+    "age": 9,
+    "sessionType": "HKICO/BLOCKY (Classin)",
+    "meetLink": "https://classin.com",
+    "classtime": "T7 (8-10)",
+    "track": "HKICO",
+    "scheduleSlots": [
+      "T7 (8-10)"
+    ],
+    "assignedClassId": "CLS-BLO-20",
+    "waitlistStatus": "Đang học"
+  }
+]

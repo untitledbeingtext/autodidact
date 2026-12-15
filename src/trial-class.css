@@ -1,0 +1,520 @@
+/* ==========================================================================
+   TRIAL CLASS LAYOUT — ADAPT NAVIGATION STYLE (0.75px solid #4e4035)
+   ========================================================================== */
+
+.trial-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(360px, 440px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+  background-image:
+    linear-gradient(to right, rgba(77, 48, 7, 0.1) 0.5px, transparent 1px),
+    linear-gradient(to bottom, rgba(77, 48, 7, 0.1) 0.5px, transparent 1px);
+  background-size: 8px 8px;
+  background-color: rgb(255, 255, 242);
+}
+
+/* Base sheet style kế thừa từ .note.nav-pane */
+.nav-sheet {
+  --nav-bg: #e6f2daf8;
+  --nav-th-bg: #d7e8c2;
+
+  color: #4e4035;
+  background-color: var(--nav-bg);
+  padding: 18px 20px 20px;
+  font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+  font-size: 12px;
+  line-height: 1.35;
+  border: 0.75px solid #4e4035;
+  box-sizing: border-box;
+  filter: drop-shadow(0 5px 2px rgba(0, 0, 0, 0.15));
+  transition: filter 0.3s ease, background-color 0.28s ease;
+}
+
+.nav-sheet:hover {
+  filter: drop-shadow(0 7px 3px rgba(0, 0, 0, 0.24));
+}
+
+/* Top bar path */
+.nav-top-bar {
+  width: 100%;
+  padding: 7px 9px;
+  border: 0.75px solid #4e4035;
+  color: #4e4035;
+  font-size: 12px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+  box-sizing: border-box;
+  word-break: break-word;
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Hàng ô năm chia đều */
+.nav-years-bar {
+  width: 100%;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border: 0.75px solid #4e4035;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+  background-color: var(--nav-th-bg);
+}
+
+.nav-year-cell {
+  padding: 6px 7px;
+  text-align: center;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  color: #4e4035;
+  background: transparent;
+  border: none;
+  border-right: 0.75px solid #4e4035;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.nav-year-cell:last-child {
+  border-right: none;
+}
+
+.nav-year-cell:hover {
+  background-color: rgba(231, 247, 14, 0.55);
+}
+
+.nav-year-cell.is-active {
+  background-color: #e7f70e;
+}
+
+/* Bảng danh sách học sinh bên trái */
+.nav-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.nav-archive-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+  color: #4e4035;
+}
+
+.nav-archive-table th,
+.nav-archive-table td {
+  border: 0.75px solid #4e4035;
+  padding: 8px 7px;
+  text-align: left;
+  vertical-align: middle;
+  font-size: 12px;
+}
+
+.nav-archive-table th {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  background-color: var(--nav-th-bg);
+}
+
+.nav-archive-table .col-done {
+  width: 48px;
+  text-align: center;
+}
+
+.nav-archive-table .col-title {
+  width: 125px;
+  word-break: break-word;
+}
+
+.nav-archive-table .col-date {
+  width: 54px;
+  white-space: nowrap;
+}
+
+.nav-archive-table .col-info {
+  width: auto;
+  word-break: break-word;
+}
+
+.nav-archive-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.nav-archive-table tbody tr:hover,
+.nav-archive-table tbody tr.is-active {
+  background-color: #e7f70e;
+}
+
+.title-trigger.is-active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* Nút tròn trạng thái Done */
+.status-dot-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.25px solid #4e4035;
+  background-color: transparent;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease;
+}
+
+.status-dot-btn.is-done .status-dot,
+.trial-status-pill.is-done .status-dot {
+  background-color: #4e4035;
+}
+
+.empty-row {
+  text-align: center !important;
+  padding: 16px !important;
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   CỘT PHẢI: PHIẾU TRIAL CLASS ADAPT STYLE NAVIGATION
+   ========================================================================== */
+
+.trial-right-sheet {
+  --nav-bg: #fffbe0;
+  --nav-th-bg: #f4eed0;
+  background-color: var(--nav-bg);
+}
+
+.trial-sheet-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--nav-th-bg);
+  font-weight: bold;
+}
+
+.trial-id-badge {
+  font-size: 11px;
+  padding: 1px 6px;
+  border: 0.75px solid #4e4035;
+  background-color: #fffbe0;
+}
+
+/* Phần trên: Thông tin học viên */
+.trial-student-header-box {
+  border: 0.75px solid #4e4035;
+  background-color: rgba(255, 255, 255, 0.55);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.trial-header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.trial-kicker {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+  margin-bottom: 4px;
+}
+
+.trial-student-name {
+  margin: 0;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.15;
+  color: #2b211a;
+}
+
+.trial-header-right-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.trial-pill-tag,
+.trial-file-tag {
+  border: 0.75px solid #4e4035;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: bold;
+  background-color: var(--nav-th-bg);
+}
+
+.trial-info-grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+
+.trial-info-grid-table th,
+.trial-info-grid-table td {
+  border: 0.75px solid #4e4035;
+  padding: 6px 8px;
+  font-size: 12px;
+  text-align: left;
+}
+
+.trial-info-grid-table th {
+  width: 18%;
+  background-color: var(--nav-th-bg);
+  font-weight: bold;
+}
+
+.trial-info-grid-table td {
+  width: 32%;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.trial-header-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.trial-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background-color: #2b211a;
+  color: #fffbe0;
+  border: 0.75px solid #2b211a;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.trial-btn-dark:hover {
+  opacity: 0.88;
+}
+
+.trial-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border: 0.75px solid #4e4035;
+  background-color: transparent;
+  color: #4e4035;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.trial-status-pill.is-done {
+  background-color: #e7f70e;
+}
+
+/* Phần dưới: 01, 02, 03 */
+.trial-evaluation-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trial-section-heading {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
+  margin-bottom: 8px;
+  color: #2b211a;
+}
+
+/* 01. Phân loại học sinh */
+.trial-type-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 0.75px solid #4e4035;
+}
+
+.trial-type-btn {
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  color: #4e4035;
+  background-color: rgba(255, 255, 255, 0.65);
+  border: none;
+  border-right: 0.75px solid #4e4035;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.trial-type-btn:last-child {
+  border-right: none;
+}
+
+.trial-type-btn.is-selected {
+  background-color: #2b211a;
+  color: #fffbe0;
+}
+
+/* 02. Bảng tick tiêu chí */
+.trial-criteria-box {
+  border: 0.75px solid #4e4035;
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+.trial-criteria-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 12px;
+  border-bottom: 0.75px solid #4e4035;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.trial-criteria-row:last-child {
+  border-bottom: none;
+}
+
+.trial-criteria-row:hover {
+  background-color: rgba(231, 247, 14, 0.32);
+}
+
+.trial-criteria-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.trial-checkbox {
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+  border: 1px solid #4e4035;
+  background-color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.trial-checkbox.is-checked {
+  background-color: #2b211a;
+  color: #fffbe0;
+}
+
+.trial-criteria-title {
+  font-weight: bold;
+  font-size: 12.5px;
+  color: #2b211a;
+  margin-bottom: 2px;
+}
+
+.trial-criteria-desc {
+  font-size: 11.5px;
+  opacity: 0.85;
+}
+
+.trial-verdict-badge {
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: bold;
+  border: 0.75px solid #4e4035;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.trial-verdict-badge.is-pass {
+  background-color: #d7e8c2;
+  color: #1f4d2e;
+  border-color: #1f4d2e;
+}
+
+.trial-verdict-badge.is-fail {
+  background-color: #f9dede;
+  color: #9e2a2b;
+  border-color: #9e2a2b;
+}
+
+/* 03. Vấn đề phát sinh */
+.trial-issues-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.trial-issue-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 0.75px solid #4e4035;
+  background-color: rgba(255, 255, 255, 0.75);
+  color: #4e4035;
+  font-family: inherit;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.trial-issue-chip:hover {
+  background-color: rgba(231, 247, 14, 0.45);
+}
+
+.trial-issue-chip.is-selected {
+  background-color: #e7f70e;
+  font-weight: bold;
+}
+
+.trial-custom-issue-form {
+  display: flex;
+  gap: 8px;
+}
+
+.trial-custom-issue-input {
+  flex: 1;
+  padding: 7px 10px;
+  border: 0.75px solid #4e4035;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #4e4035;
+  font-family: inherit;
+  font-size: 12px;
+  outline: none;
+}
+
+.trial-custom-issue-input:focus {
+  background-color: #ffffff;
+  box-shadow: inset 0 0 0 1px #4e4035;
+}
+
+@media (max-width: 960px) {
+  .trial-workspace-grid {
+    grid-template-columns: 1fr;
+  }
+}
