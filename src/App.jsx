@@ -22,7 +22,9 @@ import {
   CalendarX,
   CalendarClock,
   Ban,
-  FolderOpen
+  FolderOpen,
+  RefreshCw,
+  Archive
 } from 'lucide-react';
 
 import curriculumData from './data/curriculum.json';
@@ -43,6 +45,11 @@ import {
   forgetDataFolder,
   writeJsonFile
 } from './lib/fileSync';
+import {
+  fetchRosterFromSheet,
+  pushFeedbackToSheet,
+  formatTodayDDMM
+} from './lib/sheetSync';
 
 const TRIAL_STUDENT_MODULES = import.meta.glob('./data/trial_students.json', {
   eager: true
@@ -73,7 +80,6 @@ function isCodeCombatTrack(track) {
   return t === 'CODECOMBAT';
 }
 
-// Starting module suggested from the trial result (the teacher can still change it)
 const PLACEMENT_RULES = {
   PYTHON: { 'Type 1': 'python-m1', 'Type 2': 'python-m2' },
   SCRATCH: { 'Type 1': 'scratch-m1', 'Type 2': 'scratch-m2' },
@@ -143,6 +149,15 @@ const fmtShortDate = iso => {
   const [, m, d] = String(iso).split('-');
   return d && m ? `${d}/${m}` : String(iso);
 };
+
+function extractDDMMFromLessonItem(item) {
+  const match = String(item?.displayDate || '').match(/(\d{1,2}\/\d{1,2})/);
+  if (match) return match[1];
+  if (item?.date && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) {
+    return fmtShortDate(item.date);
+  }
+  return formatTodayDDMM();
+}
 
 const SAVED_WORKSPACE = loadSavedWorkspace();
 
@@ -298,6 +313,12 @@ export default function App() {
     (INITIAL_TRIAL_STUDENTS[0] || INITIAL_STUDENTS[0])?.id || ''
   );
 
+  // ---- Google Sheet Roster Sync state ----
+  const [sheetRoster, setSheetRoster] = useState([]);
+  const [sheetSyncing, setSheetSyncing] = useState(false);
+  const [sheetSyncMsg, setSheetSyncMsg] = useState('');
+  const [showArchivedSheetItems, setShowArchivedSheetItems] = useState(false);
+
   const [hasSelectedClass, setHasSelectedClass] = useState(false);
   const [classForm, setClassForm] = useState(null);
   const [showAddStudent, setShowAddStudent] = useState(false);
@@ -376,6 +397,70 @@ export default function App() {
   const [feedbackDraft, setFeedbackDraft] = useState('');
   const [parentRating, setParentRating] = useState(5);
 
+  const triggerToast = msg => {
+    setToast(msg);
+    setTimeout(() => setToast(null), 2800);
+  };
+
+  // ---- Google Sheet Roster Sync handler ----
+  const handleSyncRosterFromSheet = async (silent = false) => {
+    if (!import.meta.env.VITE_SHEET_WEB_APP_URL) {
+      if (!silent) triggerToast('Chưa cấu hình VITE_SHEET_WEB_APP_URL trong .env');
+      return;
+    }
+    try {
+      setSheetSyncing(true);
+      setSheetSyncMsg('Syncing...');
+      const roster = await fetchRosterFromSheet();
+      setSheetRoster(roster);
+
+      const byStudentId = new Map(roster.map(r => [r.studentId, r]));
+
+      setStudents(prev =>
+        prev.map(stu => {
+          const matched =
+            (stu.sheetStudentId && byStudentId.get(stu.sheetStudentId)) ||
+            roster.find(
+              r =>
+                r.studentName &&
+                stu.name &&
+                r.studentName.trim().toLowerCase() === stu.name.trim().toLowerCase()
+            );
+          if (!matched) return stu;
+          return {
+            ...stu,
+            sheetStudentId: matched.studentId,
+            sheetClassCode: matched.classCode,
+            sheetArchived: Boolean(matched.archived),
+            sheetArchivedReason: matched.archivedReason || ''
+          };
+        })
+      );
+
+      const archivedCount = roster.filter(r => r.archived).length;
+      const activeCount = roster.filter(r => !r.archived).length;
+      setSheetSyncMsg(`${activeCount} active • ${archivedCount} archived`);
+      if (!silent) {
+        triggerToast(`Synced Sheet: ${activeCount} active, ${archivedCount} not in charge`);
+      }
+    } catch (err) {
+      setSheetSyncMsg('Sync error');
+      if (!silent) triggerToast(err?.message || 'Lỗi đồng bộ Google Sheet');
+    } finally {
+      setSheetSyncing(false);
+    }
+  };
+
+  useEffect(() => {
+    handleSyncRosterFromSheet(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const archivedSheetItems = useMemo(
+    () => sheetRoster.filter(r => r.archived),
+    [sheetRoster]
+  );
+
   const enrichStudentList = list =>
     (list || []).map(s => {
       const dateInfo = parseStudentYearAndDate(s);
@@ -429,9 +514,18 @@ export default function App() {
         ? enrichedTrialStudents.filter(
           s => s._year === selectedYear && !assignedStudentIds.has(s.id)
         )
-        : enrichedStudents.filter(s => s._year === selectedYear);
+        : enrichedStudents.filter(
+          s => s._year === selectedYear && (showArchivedSheetItems || !s.sheetArchived)
+        );
     return baseList.sort((a, b) => b._timestamp - a._timestamp);
-  }, [activeTab, enrichedTrialStudents, enrichedStudents, selectedYear, assignedStudentIds]);
+  }, [
+    activeTab,
+    enrichedTrialStudents,
+    enrichedStudents,
+    selectedYear,
+    assignedStudentIds,
+    showArchivedSheetItems
+  ]);
 
   useEffect(() => {
     if (visibleStudents.length === 0) return;
@@ -491,10 +585,10 @@ export default function App() {
 
   const activeClassStudents = useMemo(() => {
     if (!activeClass) return [];
-    return (activeClass.enrolledIds || []).map(
-      id => enrichedStudents.find(s => s.id === id) || { id, name: id, _missing: true }
-    );
-  }, [activeClass, enrichedStudents]);
+    return (activeClass.enrolledIds || [])
+      .map(id => enrichedStudents.find(s => s.id === id) || { id, name: id, _missing: true })
+      .filter(stu => showArchivedSheetItems || !stu.sheetArchived);
+  }, [activeClass, enrichedStudents, showArchivedSheetItems]);
 
   const enrollCandidates = useMemo(() => {
     if (!activeClass) return [];
@@ -502,7 +596,7 @@ export default function App() {
     const byId = new Map();
     [...trialStudents, ...students].forEach(s => byId.set(s.id, s));
     return [...byId.values()]
-      .filter(s => !enrolled.has(s.id))
+      .filter(s => !enrolled.has(s.id) && !s.sheetArchived)
       .map(s => ({
         id: s.id,
         name: s.name,
@@ -554,7 +648,6 @@ export default function App() {
     ? classModules.find(m => m.order === activeModule.order + 1) || null
     : null;
 
-  // CodeCombat active CS course & current level selection
   const activeCcCourse = useMemo(() => {
     if (!classIsCodeCombat) return null;
     const savedCs = activeClass?.codecombatCs || 'CS1';
@@ -628,11 +721,6 @@ export default function App() {
       null
     );
   }, [visibleStudents, activeSourceStudents, selectedStudentId]);
-
-  const triggerToast = msg => {
-    setToast(msg);
-    setTimeout(() => setToast(null), 2800);
-  };
 
   const handleConnectGoogleCalendar = () => {
     setGoogleConnected(prev => {
@@ -748,7 +836,9 @@ export default function App() {
 
   const handleInsertCodeCombatSummary = () => {
     if (!activeClass || !activeCcCourse || !activeCcLevel) return;
-    const sessionTag = activeLessonObj ? `Session L${activeLessonObj.lesson} (${activeLessonObj.displayDate})` : 'Today';
+    const sessionTag = activeLessonObj
+      ? `Session L${activeLessonObj.lesson} (${activeLessonObj.displayDate})`
+      : 'Today';
     const summaryBlock = `[${sessionTag} • ${activeCcCourse.id} - ${activeCcLevel.module}]\n${activeCcLevel.title}: ${activeCcLevel.summary}`;
     updateLessonDraft(d => ({
       ...d,
@@ -762,7 +852,6 @@ export default function App() {
     setManualLessonByClass(prev => ({ ...prev, [activeClass.id]: lessonNum }));
   };
 
-  // ---- class: add / edit / cancel / restore / delete ----
   const handleSubmitClassForm = values => {
     if (classForm?.mode === 'edit') {
       const moduleChanged = values.moduleId && values.moduleId !== classForm.cls.moduleId;
@@ -853,7 +942,6 @@ export default function App() {
     triggerToast('Class deleted');
   };
 
-  // ---- sessions: skip a week / delay lesson & following lessons ----
   const handleSkipSession = lessonNum => {
     const item = scheduledLessons.find(l => l.lesson === lessonNum);
     if (!activeClass || !item) return;
@@ -908,7 +996,6 @@ export default function App() {
     }));
   };
 
-  // ---- students: enroll / remove / create / delete ----
   const handleEnrollStudent = (cls, studentId) => {
     if ((cls.enrolledIds || []).includes(studentId)) return;
     const full = (cls.enrolledIds || []).length >= Number(cls.capacity || 0);
@@ -985,7 +1072,6 @@ export default function App() {
     triggerToast('Student deleted');
   };
 
-  // ---- JSON folder link ----
   const handleLinkFolder = async () => {
     try {
       const handle = await pickDataFolder();
@@ -1057,13 +1143,17 @@ export default function App() {
     updateLessonDraft(d => ({ ...d, feedback: { ...d.feedback, [studentId]: text } }));
   };
 
-  const handleSaveLesson = e => {
+  const handleSaveLesson = async e => {
     e.preventDefault();
     if (!activeClass || !canSaveLesson) return;
     const studentFeedback = {};
     Object.entries(lessonDraft.feedback).forEach(([sid, text]) => {
       if (text.trim()) studentFeedback[sid] = text.trim();
     });
+    const knowledgeSummary = lessonDraft.content.trim();
+    const dateStr = extractDDMMFromLessonItem(activeLessonObj);
+    const fullDateISO = activeLessonObj?.date || todayLocalIso();
+
     const entry = {
       id: `LS-${Date.now()}`,
       date: new Date().toLocaleDateString('en-GB'),
@@ -1079,9 +1169,10 @@ export default function App() {
           }
         }
         : {}),
-      content: lessonDraft.content.trim(),
+      content: knowledgeSummary,
       studentFeedback
     };
+
     setClasses(prev =>
       prev.map(c =>
         c.id === activeClass.id ? { ...c, lessonLog: [entry, ...(c.lessonLog || [])] } : c
@@ -1089,6 +1180,36 @@ export default function App() {
     );
     setLessonDrafts(prev => ({ ...prev, [activeClass.id]: { content: '', feedback: {} } }));
     triggerToast('Lesson saved');
+
+    // Auto-fill feedback vào tab TEACHER GIAO cho các học sinh có feedback và không bị archived
+    if (import.meta.env.VITE_SHEET_WEB_APP_URL) {
+      const targetStudents = activeClassStudents.filter(
+        stu => !stu.sheetArchived && Boolean(studentFeedback[stu.id])
+      );
+      await Promise.all(
+        targetStudents.map(stu => {
+          const matchedRoster =
+            (stu.sheetStudentId &&
+              sheetRoster.find(r => r.studentId === stu.sheetStudentId)) ||
+            sheetRoster.find(
+              r =>
+                r.studentName &&
+                stu.name &&
+                r.studentName.trim().toLowerCase() === stu.name.trim().toLowerCase()
+            );
+
+          return pushFeedbackToSheet({
+            studentId: matchedRoster?.studentId || stu.sheetStudentId || stu.id,
+            studentName: matchedRoster?.studentName || stu.name || '',
+            classCode: matchedRoster?.classCode || stu.sheetClassCode || activeClass.classCode || '',
+            dateStr,
+            fullDateISO,
+            knowledge: knowledgeSummary,
+            feedback: studentFeedback[stu.id]
+          });
+        })
+      );
+    }
   };
 
   const handleCheckupVerdict = (checkupId, verdict) => {
@@ -1216,6 +1337,35 @@ export default function App() {
         </div>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => handleSyncRosterFromSheet(false)}
+            disabled={sheetSyncing}
+            className="flex items-center gap-1.5 px-2.5 py-1 text-xs border border-[#e5e7eb] bg-white hover:bg-[#f3f4f6] rounded-sm cursor-pointer disabled:opacity-50"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${sheetSyncing ? 'animate-spin' : ''}`} />
+            <span>{sheetSyncing ? 'Syncing...' : 'Sync Roster'}</span>
+          </button>
+
+          {archivedSheetItems.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setShowArchivedSheetItems(prev => !prev)}
+              title="Toggle archived / not in charge students from Sheet"
+              className={`hidden md:flex items-center gap-1 px-2 py-1 text-xs border rounded-sm cursor-pointer ${showArchivedSheetItems
+                ? 'bg-[#fef9c3] border-[#fde047] text-[#854d0e]'
+                : 'bg-white border-[#e5e7eb] text-[#6b7280] hover:bg-[#f3f4f6]'
+                }`}
+            >
+              <Archive className="w-3.5 h-3.5" />
+              <span>Archived ({archivedSheetItems.length})</span>
+            </button>
+          )}
+
+          {sheetSyncMsg && (
+            <span className="hidden xl:inline text-[11px] text-[#6b7280]">{sheetSyncMsg}</span>
+          )}
+
           <span
             className={`hidden sm:inline text-[11px] ${syncLabel.tone}`}
             title={syncState.error || ''}
@@ -1283,8 +1433,8 @@ export default function App() {
                       }
                     }}
                     className={`flex items-center gap-2.5 px-3 py-2 text-xs text-left rounded-sm whitespace-nowrap cursor-pointer transition-colors ${isActive
-                        ? 'bg-[#111827] text-white'
-                        : 'text-[#374151] hover:bg-[#f3f4f6]'
+                      ? 'bg-[#111827] text-white'
+                      : 'text-[#374151] hover:bg-[#f3f4f6]'
                       }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -1294,7 +1444,6 @@ export default function App() {
               })}
             </nav>
 
-            {/* Monthly Calendar below the 4 main sections */}
             <div className="hidden lg:block">
               <SidebarMonthlyCalendar
                 scheduledLessons={activeTab === 'classes' && hasSelectedClass ? scheduledLessons : []}
@@ -1356,8 +1505,8 @@ export default function App() {
                       setHasSelectedClass(false);
                     }}
                     className={`px-2 py-0.5 text-[11px] border rounded-sm cursor-pointer ${activeTrack === track
-                        ? 'bg-[#111827] text-white border-[#111827]'
-                        : 'bg-white text-[#374151] border-[#e5e7eb] hover:bg-[#f3f4f6]'
+                      ? 'bg-[#111827] text-white border-[#111827]'
+                      : 'bg-white text-[#374151] border-[#e5e7eb] hover:bg-[#f3f4f6]'
                       }`}
                   >
                     {track}
@@ -1369,8 +1518,8 @@ export default function App() {
                     type="button"
                     onClick={() => setSelectedYear(yr)}
                     className={`px-2 py-0.5 text-[11px] border rounded-sm cursor-pointer ${selectedYear === yr
-                        ? 'bg-[#111827] text-white border-[#111827]'
-                        : 'bg-white text-[#374151] border-[#e5e7eb] hover:bg-[#f3f4f6]'
+                      ? 'bg-[#111827] text-white border-[#111827]'
+                      : 'bg-white text-[#374151] border-[#e5e7eb] hover:bg-[#f3f4f6]'
                       }`}
                   >
                     {yr}
@@ -1454,8 +1603,8 @@ export default function App() {
                         onClick={e => handleToggleDone(e, stu.id, stu.isDone)}
                         title={stu.isDone ? 'Done' : 'Pending'}
                         className={`w-3.5 h-3.5 rounded-full border flex items-center justify-center shrink-0 cursor-pointer ${stu.isDone
-                            ? 'bg-[#111827] border-[#111827]'
-                            : 'border-[#9ca3af] bg-white'
+                          ? 'bg-[#111827] border-[#111827]'
+                          : 'border-[#9ca3af] bg-white'
                           }`}
                       >
                         {stu.isDone && <span className="w-1.5 h-1.5 rounded-full bg-white" />}
@@ -1465,6 +1614,7 @@ export default function App() {
                         <div className="text-xs text-[#111827] truncate">{stu.name}</div>
                         <div className="text-[11px] text-[#6b7280] truncate">
                           {stu.track} • {stu.studentType || 'Type 1'}
+                          {stu.sheetArchived ? ' • Archived' : ''}
                         </div>
                       </div>
                     </div>
@@ -1493,7 +1643,6 @@ export default function App() {
           {activeTab === 'classes' ? (
             activeClass ? (
               <div className="max-w-4xl mx-auto space-y-5">
-                {/* Class Summary Card */}
                 <div className="bg-white border border-[#e5e7eb] rounded-sm p-4 sm:p-5 space-y-3">
                   <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#f1f3f5] pb-3">
                     <div>
@@ -1511,8 +1660,8 @@ export default function App() {
                       </span>
                       <span
                         className={`px-2.5 py-1 text-xs border rounded-sm ${isCancelledClass(activeClass)
-                            ? 'bg-[#fee2e2] border-[#fca5a5] text-[#991b1b]'
-                            : 'bg-[#dcfce7] border-[#86efac] text-[#166534]'
+                          ? 'bg-[#fee2e2] border-[#fca5a5] text-[#991b1b]'
+                          : 'bg-[#dcfce7] border-[#86efac] text-[#166534]'
                           }`}
                       >
                         {isCancelledClass(activeClass)
@@ -1542,7 +1691,7 @@ export default function App() {
                     <div>
                       <span className="text-[#6b7280] block text-[11px]">Enrolled</span>
                       <span className="text-[#111827]">
-                        {activeClass.enrolledIds.length}/{activeClass.capacity}
+                        {activeClassStudents.length}/{activeClass.capacity}
                       </span>
                     </div>
                     <div>
@@ -1566,7 +1715,7 @@ export default function App() {
                       href={
                         activeLessonObj?.lessonUrl ||
                         activeClass.meetLink ||
-                        '[https://classin.com](https://classin.com)'
+                        'https://classin.com'
                       }
                       target="_blank"
                       rel="noreferrer"
@@ -1724,7 +1873,6 @@ export default function App() {
                     </>
                   )}
 
-                  {/* 10 Lesson Boxes Strip */}
                   <LessonProgressStrip
                     scheduledLessons={scheduledLessons}
                     selectedLessonNumber={selectedLessonNumber}
@@ -1732,7 +1880,6 @@ export default function App() {
                   />
                 </div>
 
-                {/* Schedule changes: skip a week, delay a lesson & following ones, edit module & schedule */}
                 {isCancelledClass(activeClass) ? (
                   <div className="bg-[#fef2f2] border border-[#fca5a5] rounded-sm p-4 text-xs text-[#991b1b]">
                     This class is cancelled and its students are back in the unassigned list.
@@ -1860,7 +2007,6 @@ export default function App() {
                   </div>
                 )}
 
-                {/* Selected Lesson Detail & Lesson Log Form */}
                 <form onSubmit={handleSaveLesson} className="space-y-5">
                   <div className="bg-white border border-[#e5e7eb] rounded-sm p-4 space-y-2.5">
                     <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -1911,7 +2057,6 @@ export default function App() {
                     />
                   </div>
 
-                  {/* Students, each with an individual feedback */}
                   <div className="bg-white border border-[#e5e7eb] rounded-sm p-4 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <div className="text-xs uppercase tracking-wider text-[#111827]">
@@ -2006,8 +2151,8 @@ export default function App() {
                                             handleToggleKnowledge(stu.id, activeModule.id, item)
                                           }
                                           className={`px-2 py-0.5 text-[11px] border rounded-sm cursor-pointer ${ticked
-                                              ? 'bg-[#111827] text-white border-[#111827]'
-                                              : 'bg-[#f9fafb] text-[#374151] border-[#e5e7eb] hover:bg-[#f3f4f6]'
+                                            ? 'bg-[#111827] text-white border-[#111827]'
+                                            : 'bg-[#f9fafb] text-[#374151] border-[#e5e7eb] hover:bg-[#f3f4f6]'
                                             }`}
                                         >
                                           {ticked ? '✓ ' : '+ '}
@@ -2054,7 +2199,6 @@ export default function App() {
                   </div>
                 </form>
 
-                {/* Lesson log */}
                 {(activeClass.lessonLog || []).length > 0 && (
                   <div className="bg-white border border-[#e5e7eb] rounded-sm p-4 space-y-2.5">
                     <div className="text-xs uppercase tracking-wider text-[#111827]">
@@ -2100,7 +2244,6 @@ export default function App() {
             )
           ) : activeStudent ? (
             <div className="max-w-4xl mx-auto space-y-5">
-              {/* Student Summary Card */}
               <div className="bg-white border border-[#e5e7eb] rounded-sm p-4 sm:p-5 space-y-3">
                 <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#f1f3f5] pb-3">
                   <div>
@@ -2122,8 +2265,8 @@ export default function App() {
                         handleToggleDone(e, activeStudent.id, Boolean(activeStudent.isDone))
                       }
                       className={`px-2.5 py-1 text-xs border rounded-sm cursor-pointer ${activeStudent.isDone
-                          ? 'bg-[#dcfce7] border-[#86efac] text-[#166534]'
-                          : 'bg-[#fef9c3] border-[#fde047] text-[#854d0e]'
+                        ? 'bg-[#dcfce7] border-[#86efac] text-[#166534]'
+                        : 'bg-[#fef9c3] border-[#fde047] text-[#854d0e]'
                         }`}
                     >
                       {activeStudent.isDone ? 'Done' : 'Pending'}
@@ -2158,7 +2301,7 @@ export default function App() {
 
                 <div className="pt-2 flex items-center justify-between gap-2 flex-wrap">
                   <a
-                    href={activeStudent.meetLink || '[https://classin.com](https://classin.com)'}
+                    href={activeStudent.meetLink || 'https://classin.com'}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs bg-[#111827] text-white rounded-sm hover:bg-[#1f2937]"
@@ -2186,7 +2329,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* TAB 1: TRIAL CLASS */}
               {activeTab === 'trial' && (
                 <div className="space-y-4">
                   <div className="bg-white border border-[#e5e7eb] rounded-sm p-4 space-y-2.5">
@@ -2211,8 +2353,8 @@ export default function App() {
                               }))
                             }
                             className={`px-3 py-2 text-xs border rounded-sm text-left cursor-pointer ${selected
-                                ? 'bg-[#111827] text-white border-[#111827]'
-                                : 'bg-white text-[#374151] border-[#e5e7eb] hover:bg-[#f9fafb]'
+                              ? 'bg-[#111827] text-white border-[#111827]'
+                              : 'bg-white text-[#374151] border-[#e5e7eb] hover:bg-[#f9fafb]'
                               }`}
                           >
                             {type === 'Type 1'
@@ -2263,8 +2405,8 @@ export default function App() {
                             <div className="flex items-start gap-2.5">
                               <span
                                 className={`w-4 h-4 mt-0.5 border rounded-sm flex items-center justify-center shrink-0 ${isPassed
-                                    ? 'bg-[#111827] border-[#111827] text-white'
-                                    : 'border-[#9ca3af] bg-white'
+                                  ? 'bg-[#111827] border-[#111827] text-white'
+                                  : 'border-[#9ca3af] bg-white'
                                   }`}
                               >
                                 {isPassed && <Check className="w-3 h-3" />}
@@ -2279,8 +2421,8 @@ export default function App() {
 
                             <span
                               className={`px-2 py-0.5 text-[11px] border rounded-sm shrink-0 ${isPassed
-                                  ? 'bg-[#dcfce7] border-[#86efac] text-[#166534]'
-                                  : 'bg-[#fee2e2] border-[#fca5a5] text-[#991b1b]'
+                                ? 'bg-[#dcfce7] border-[#86efac] text-[#166534]'
+                                : 'bg-[#fee2e2] border-[#fca5a5] text-[#991b1b]'
                                 }`}
                             >
                               {isPassed ? 'Pass' : 'Not yet'}
@@ -2372,8 +2514,8 @@ export default function App() {
                             type="button"
                             onClick={() => handleToggleIssue(issue)}
                             className={`px-2.5 py-1 text-xs border rounded-sm cursor-pointer ${isSelected
-                                ? 'bg-[#111827] text-white border-[#111827]'
-                                : 'bg-[#f9fafb] text-[#374151] border-[#e5e7eb] hover:bg-[#f3f4f6]'
+                              ? 'bg-[#111827] text-white border-[#111827]'
+                              : 'bg-[#f9fafb] text-[#374151] border-[#e5e7eb] hover:bg-[#f3f4f6]'
                               }`}
                           >
                             {isSelected ? '✓ ' : '+ '}
@@ -2480,7 +2622,6 @@ export default function App() {
                 </div>
               )}
 
-              {/* TAB 3: STUDENT'S PROGRESSION */}
               {activeTab === 'progression' && (
                 <div className="space-y-4">
                   <div className="bg-white border border-[#e5e7eb] rounded-sm p-4 space-y-2.5">
@@ -2504,10 +2645,10 @@ export default function App() {
                             </div>
                             <span
                               className={`px-2 py-0.5 text-[11px] border rounded-sm shrink-0 ${isCurrent
-                                  ? 'bg-[#111827] text-white border-[#111827]'
-                                  : isDone
-                                    ? 'bg-[#dcfce7] text-[#166534] border-[#86efac]'
-                                    : 'bg-[#f9fafb] text-[#6b7280] border-[#e5e7eb]'
+                                ? 'bg-[#111827] text-white border-[#111827]'
+                                : isDone
+                                  ? 'bg-[#dcfce7] text-[#166534] border-[#86efac]'
+                                  : 'bg-[#f9fafb] text-[#6b7280] border-[#e5e7eb]'
                                 }`}
                             >
                               {isCurrent ? 'In progress' : isDone ? 'Completed' : 'Locked'}
@@ -2538,8 +2679,8 @@ export default function App() {
                               type="button"
                               onClick={() => handleCheckupVerdict(chk.id, 'Pass')}
                               className={`px-2.5 py-1 text-xs border rounded-sm cursor-pointer ${chk.status === 'Pass'
-                                  ? 'bg-[#111827] text-white border-[#111827]'
-                                  : 'bg-white text-[#374151] border-[#e5e7eb] hover:bg-[#f9fafb]'
+                                ? 'bg-[#111827] text-white border-[#111827]'
+                                : 'bg-white text-[#374151] border-[#e5e7eb] hover:bg-[#f9fafb]'
                                 }`}
                             >
                               Pass
@@ -2548,8 +2689,8 @@ export default function App() {
                               type="button"
                               onClick={() => handleCheckupVerdict(chk.id, 'Fail')}
                               className={`px-2.5 py-1 text-xs border rounded-sm cursor-pointer ${chk.status === 'Fail'
-                                  ? 'bg-[#991b1b] text-white border-[#991b1b]'
-                                  : 'bg-white text-[#374151] border-[#e5e7eb] hover:bg-[#f9fafb]'
+                                ? 'bg-[#991b1b] text-white border-[#991b1b]'
+                                : 'bg-white text-[#374151] border-[#e5e7eb] hover:bg-[#f9fafb]'
                                 }`}
                             >
                               Fail (Reset)
@@ -2572,7 +2713,6 @@ export default function App() {
                 </div>
               )}
 
-              {/* TAB 4: FORM AND FEEDBACK */}
               {activeTab === 'feedback' && (
                 <div className="space-y-4">
                   <form
@@ -2590,8 +2730,8 @@ export default function App() {
                             type="button"
                             onClick={() => setParentRating(star)}
                             className={`px-2 py-0.5 text-xs border rounded-sm cursor-pointer ${parentRating >= star
-                                ? 'bg-[#111827] text-white border-[#111827]'
-                                : 'bg-white text-[#6b7280] border-[#e5e7eb]'
+                              ? 'bg-[#111827] text-white border-[#111827]'
+                              : 'bg-white text-[#6b7280] border-[#e5e7eb]'
                               }`}
                           >
                             {star}★
