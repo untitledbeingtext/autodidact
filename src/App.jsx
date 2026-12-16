@@ -8,7 +8,7 @@ import {
   ExternalLink,
   Database,
   HelpCircle,
-  LogIn,
+  LogOut,
   Send,
   RotateCcw,
   Users,
@@ -37,6 +37,7 @@ import {
   SidebarMonthlyCalendar
 } from './components/LessonScheduleWidgets';
 import { ClassFormModal, AddStudentModal } from './components/ClassEditors';
+import LoginPage from './components/LoginPage';
 import {
   fsSupported,
   pickDataFolder,
@@ -50,6 +51,7 @@ import {
   pushFeedbackToSheet,
   formatTodayDDMM
 } from './lib/sheetSync';
+import './theme.css';
 
 const TRIAL_STUDENT_MODULES = import.meta.glob('./data/trial_students.json', {
   eager: true
@@ -115,6 +117,16 @@ function suggestedModuleId(student) {
 }
 
 const STORAGE_KEY = 'autodidact-workspace-v2';
+const AUTH_STORAGE_KEY = 'autodidact-auth-session-v1';
+
+function loadAuthSession() {
+  try {
+    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
 
 function loadSavedWorkspace() {
   try {
@@ -306,6 +318,8 @@ function parseSchedule(schedule) {
 }
 
 export default function App() {
+  const [authUser, setAuthUser] = useState(() => loadAuthSession());
+
   const [activeTab, setActiveTab] = useState('trial');
   const [students, setStudents] = useState(SAVED_WORKSPACE?.students || INITIAL_STUDENTS);
   const [trialStudents, setTrialStudents] = useState(
@@ -333,6 +347,24 @@ export default function App() {
   const [moveDate, setMoveDate] = useState('');
   const [googleConnected, setGoogleConnected] = useState(false);
   const [manualLessonByClass, setManualLessonByClass] = useState({});
+
+  const handleLoginSuccess = userSession => {
+    try {
+      localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(userSession));
+    } catch {
+      // ignore
+    }
+    setAuthUser(userSession);
+  };
+
+  const handleLogout = () => {
+    try {
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+    setAuthUser(null);
+  };
 
   useEffect(() => {
     try {
@@ -395,7 +427,6 @@ export default function App() {
 
   const [showSchemaModal, setShowSchemaModal] = useState(false);
   const [showHelpModal, setShowHelpModal] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
   const [copiedJson, setCopiedJson] = useState(false);
   const [toast, setToast] = useState(null);
 
@@ -717,25 +748,12 @@ export default function App() {
     ? movePick
     : String(upcomingLessons[0]?.lesson ?? '');
 
-  const activeLessonObj = useMemo(() => {
-    const picked =
-      scheduledLessons.find(l => l.lesson === selectedLessonNumber) ||
-      nextActiveLesson ||
-      scheduledLessons[0] ||
-      null;
-    if (!picked || !activeModule?.lessons) return picked;
-    const targetLessonNum = picked.curriculumLesson ?? picked.lesson;
-    const matchedLesson = activeModule.lessons.find(l => Number(l.lesson) === Number(targetLessonNum));
-    return matchedLesson
-      ? {
-        ...picked,
-        title: matchedLesson.title || picked.title,
-        project: matchedLesson.project ?? picked.project,
-        concepts: matchedLesson.concepts ?? picked.concepts,
-        lessonUrl: matchedLesson.lessonUrl ?? picked.lessonUrl
-      }
-      : picked;
-  }, [scheduledLessons, selectedLessonNumber, nextActiveLesson, activeModule]);
+  const activeLessonObj =
+    scheduledLessons.find(l => l.lesson === selectedLessonNumber) ||
+    nextActiveLesson ||
+    scheduledLessons[0] ||
+    null;
+
   const emptyLessonDraft = { content: '', feedback: {} };
   const lessonDraft = (activeClass && lessonDrafts[activeClass.id]) || emptyLessonDraft;
   const canSaveLesson =
@@ -1355,6 +1373,10 @@ export default function App() {
   const currentSectionLabel =
     NAV_SECTIONS.find(s => s.id === activeTab)?.label || 'Trial Class';
 
+  if (!authUser) {
+    return <LoginPage onLoginSuccess={handleLoginSuccess} />;
+  }
+
   return (
     <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#f8f9fa] text-[#1f2328]">
       {/* Top Bar */}
@@ -1424,14 +1446,12 @@ export default function App() {
 
           <button
             type="button"
-            onClick={() => {
-              setIsLoggedIn(!isLoggedIn);
-              triggerToast(isLoggedIn ? 'Switched to Guest view' : 'Signed in as Giao Phan');
-            }}
+            onClick={handleLogout}
+            title="Sign out"
             className="flex items-center gap-1.5 px-2.5 py-1 text-xs bg-[#111827] text-white hover:bg-[#1f2937] rounded-sm cursor-pointer"
           >
-            <LogIn className="w-3.5 h-3.5" />
-            <span>{isLoggedIn ? 'Giao Phan' : 'Sign in'}</span>
+            <LogOut className="w-3.5 h-3.5" />
+            <span>{authUser.name} • Sign out</span>
           </button>
         </div>
       </header>

@@ -1,0 +1,86 @@
+/* ==========================================================================
+   AUTODIDACT - CUSTOM DESIGN THEME (SỬA TẬP TRUNG TẠI ĐÂY)
+   ========================================================================== */
+
+:root {
+  /* 1. Bảng màu chính */
+  --bg-app: #f8f9fa;
+  /* Nền tổng thể vùng làm việc */
+  --bg-surface: #ffffff;
+  /* Nền sidebar, danh sách, card */
+  --bg-subtle: #f9fafb;
+  /* Nền phụ / ô nhập / hàng hover */
+  --bg-selected: #eef2ff;
+  /* Nền item đang được chọn */
+
+  --text-main: #111827;
+  /* Chữ chính / tiêu đề */
+  --text-body: #1f2328;
+  /* Chữ nội dung */
+  --text-muted: #6b7280;
+  /* Chữ phụ / nhãn mô tả */
+
+  --border-color: #e5e7eb;
+  /* Viền mặc định */
+  --accent-bg: #111827;
+  /* Nền nút chính / tab đang chọn */
+  --accent-text: #ffffff;
+  /* Chữ trên nút chính */
+
+  /* 2. Bo góc & cỡ chữ */
+  --radius-sm: 4px;
+  /* Bo góc nhỏ (nút, badge, ô L1..L10) */
+  --radius-md: 8px;
+  /* Bo góc vừa (card, box) */
+  --radius-lg: 12px;
+  /* Bo góc lớn (lịch mini) */
+  --font-size-base: 12px;
+  /* Cỡ chữ chuẩn */
+}
+
+body {
+  background-color: var(--bg-app) !important;
+  color: var(--text-body) !important;
+  font-size: var(--font-size-base);
+}
+
+.bg-\[\#f8f9fa\] {
+  background-color: var(--bg-app) !important;
+}
+
+.bg-white {
+  background-color: var(--bg-surface) !important;
+}
+
+.bg-\[\#f9fafb\] {
+  background-color: var(--bg-subtle) !important;
+}
+
+.bg-\[\#eef2ff\] {
+  background-color: var(--bg-selected) !important;
+}
+
+.text-\[\#111827\] {
+  color: var(--text-main) !important;
+}
+
+.text-\[\#6b7280\] {
+  color: var(--text-muted) !important;
+}
+
+.border-\[\#e5e7eb\] {
+  border-color: var(--border-color) !important;
+}
+
+.bg-\[\#111827\] {
+  background-color: var(--accent-bg) !important;
+  color: var(--accent-text) !important;
+}
+
+.rounded-sm {
+  border-radius: var(--radius-sm) !important;
+}
+
+main .bg-white.border {
+  border-radius: var(--radius-md) !important;
+}
