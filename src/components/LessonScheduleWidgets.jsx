@@ -1,6 +1,8 @@
 import React, { useMemo, useState, useEffect } from "react";
 import { Calendar, CheckCircle2, RefreshCw } from "lucide-react";
 
+const JS_DAY_TO_CODE = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
 function toLocalIsoDate(dateObj) {
   return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, "0")}-${String(
     dateObj.getDate()
@@ -13,10 +15,25 @@ function addDays(dateObj, days) {
   return d;
 }
 
-// Step one week forward (dir = 1) or backward (dir = -1), jumping over skipped (cancelled) weeks.
-function stepWeek(dateObj, dir, skippedSet) {
-  let d = addDays(dateObj, 7 * dir);
-  while (skippedSet.has(toLocalIsoDate(d))) d = addDays(d, 7 * dir);
+// Tiến tới buổi học kế tiếp theo danh sách thứ trong tuần (vd: ['WED', 'FRI']), bỏ qua ngày nghỉ.
+function stepNextSession(dateObj, allowedDaysSet, skippedSet) {
+  if (!allowedDaysSet || allowedDaysSet.size === 0) {
+    let d = addDays(dateObj, 7);
+    while (skippedSet.has(toLocalIsoDate(d))) d = addDays(d, 7);
+    return d;
+  }
+
+  let d = addDays(dateObj, 1);
+  let guard = 0;
+  while (guard < 365) {
+    const code = JS_DAY_TO_CODE[d.getDay()];
+    const iso = toLocalIsoDate(d);
+    if (allowedDaysSet.has(code) && !skippedSet.has(iso)) {
+      return d;
+    }
+    d = addDays(d, 1);
+    guard++;
+  }
   return d;
 }
 
@@ -27,10 +44,12 @@ function parseIso(iso) {
 }
 
 /**
- * Lessons run weekly from a module start date (Lesson 1).
- * options.skippedDates  -> ["YYYY-MM-DD"]: weeks with no class; lessons slide forward.
+ * Lessons run weekly (1 session/week) or across multiple days per week (sessionsPerWeek > 1).
+ * options.skippedDates  -> ["YYYY-MM-DD"]: dates/weeks with no class; lessons slide forward.
  * options.dateOverrides -> { [lessonNumber]: "YYYY-MM-DD" }: delay a lesson to a new date,
- *                          and following lessons continue weekly from that new date.
+ *                          and following lessons continue from that new date.
+ * options.sessionsPerWeek -> number of sessions per week (1, 2, 3...)
+ * options.scheduleDays  -> ["MON", "WED", ...]
  */
 export function buildLessonSchedule(
   lessons = [],
@@ -40,24 +59,34 @@ export function buildLessonSchedule(
 ) {
   const skipped = new Set(options.skippedDates || []);
   const overrides = options.dateOverrides || {};
+  const sessionsPerWeek = Number(options.sessionsPerWeek) || 1;
+  const lessonCount = sessionsPerWeek >= 2 ? 20 : 10;
+  const activeDays =
+    sessionsPerWeek > 1 && Array.isArray(options.scheduleDays) && options.scheduleDays.length > 0
+      ? new Set(options.scheduleDays.slice(0, sessionsPerWeek))
+      : null;
+
   const todayIso = toLocalIsoDate(new Date());
 
   let cursor = parseIso(moduleStartDateStr) || new Date("2026-12-16T00:00:00");
-  while (skipped.has(toLocalIsoDate(cursor))) {
-    cursor = addDays(cursor, 7);
+  while (
+    skipped.has(toLocalIsoDate(cursor)) ||
+    (activeDays && !activeDays.has(JS_DAY_TO_CODE[cursor.getDay()]))
+  ) {
+    cursor = addDays(cursor, 1);
   }
 
-  const slots = new Array(10);
-  const movedMap = new Array(10).fill(false);
+  const slots = new Array(lessonCount);
+  const movedMap = new Array(lessonCount).fill(false);
 
-  for (let idx = 0; idx < 10; idx++) {
+  for (let idx = 0; idx < lessonCount; idx++) {
     const lessonNum = idx + 1;
     const explicitMove = parseIso(overrides[lessonNum]);
 
     if (explicitMove) {
       let d = explicitMove;
       while (skipped.has(toLocalIsoDate(d))) {
-        d = addDays(d, 7);
+        d = activeDays ? stepNextSession(d, activeDays, skipped) : addDays(d, 7);
       }
       slots[idx] = d;
       movedMap[idx] = true;
@@ -65,19 +94,27 @@ export function buildLessonSchedule(
     } else if (idx === 0) {
       slots[idx] = cursor;
     } else {
-      cursor = stepWeek(cursor, 1, skipped);
+      cursor = stepNextSession(cursor, activeDays, skipped);
       slots[idx] = cursor;
     }
   }
 
   const rawItems = slots.map((dt, idx) => {
-    const lessonNum = idx + 1;
+    const sessionNum = idx + 1;
+    const lessonNum = sessionsPerWeek >= 2 ? Math.ceil(sessionNum / 2) : sessionNum;
+    const partIndex = sessionsPerWeek >= 2 ? ((sessionNum - 1) % 2) + 1 : 1;
+    const partTotal = sessionsPerWeek >= 2 ? 2 : 1;
+
     const found = lessons.find((l) => Number(l.lesson) === lessonNum);
     const finalIso = toLocalIsoDate(dt);
+    const baseTitle = found?.title || `Lesson ${lessonNum}`;
 
     return {
-      lesson: lessonNum,
-      title: found?.title || `Lesson ${lessonNum}`,
+      lesson: sessionNum,
+      curriculumLesson: lessonNum,
+      partIndex,
+      partTotal,
+      title: partTotal > 1 ? `${baseTitle} (${partIndex}/${partTotal})` : baseTitle,
       project: found?.project || "",
       concepts: found?.concepts || [],
       lessonUrl: found?.lessonUrl || "",
@@ -88,9 +125,9 @@ export function buildLessonSchedule(
     };
   });
 
-  const autoNext = rawItems.find((item) => item.date >= todayIso)?.lesson ?? 10;
+  const autoNext = rawItems.find((item) => item.date >= todayIso)?.lesson ?? lessonCount;
   const activeLessonNum = options.manualLesson
-    ? Math.min(10, Math.max(1, Number(options.manualLesson)))
+    ? Math.min(lessonCount, Math.max(1, Number(options.manualLesson)))
     : autoNext;
 
   return rawItems.map((item) => {
@@ -127,7 +164,10 @@ export function LessonProgressStrip({
               className={`px-1.5 py-2 rounded-sm border text-center transition cursor-pointer ${boxStyle} ${isSelected ? "ring-2 ring-slate-900 ring-offset-1" : ""
                 }`}
             >
-              <div className="text-[11px] font-semibold">L{item.lesson}</div>
+              <div className="text-[11px] font-semibold">
+                L{item.curriculumLesson ?? item.lesson}
+                {item.partTotal > 1 ? ` · ${item.partIndex}/${item.partTotal}` : ""}
+              </div>
               <div className="text-[10px] opacity-85 mt-0.5">
                 {item.displayDate}
                 {item.moved ? "*" : ""}
@@ -268,8 +308,8 @@ export function SidebarMonthlyCalendar({
         type="button"
         onClick={onConnectGoogleCalendar}
         className={`mt-2.5 w-full flex items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[11px] font-medium border transition cursor-pointer ${googleConnected
-            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-            : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
+          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+          : "bg-white text-slate-700 border-slate-200 hover:bg-slate-100"
           }`}
       >
         {googleConnected ? (

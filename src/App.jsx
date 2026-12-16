@@ -218,6 +218,7 @@ const DAY_ALIASES = {
   WEDNESDAY: 'WED',
   T5: 'THU',
   THU: 'THU',
+  THUR: 'THU',
   THURSDAY: 'THU',
   T6: 'FRI',
   FRI: 'FRI',
@@ -253,12 +254,16 @@ function formatMinutes(total) {
 
 function parseSchedule(schedule) {
   const raw = String(schedule || '').trim();
-  const dayMatch = raw.match(
-    /^(T[2-7]|CN|MON(?:DAY)?|TUE(?:SDAY)?|WED(?:NESDAY)?|THU(?:RSDAY)?|FRI(?:DAY)?|SAT(?:URDAY)?|SUN(?:DAY)?)\b/i
-  );
-  const normalizedDay = dayMatch ? DAY_ALIASES[dayMatch[1].toUpperCase()] || null : null;
+  const dayRegex =
+    /\b(T[2-7]|CN|MON(?:DAY)?|TUE(?:SDAY)?|WED(?:NESDAY)?|THU(?:RS?|RSDAY)?|FRI(?:DAY)?|SAT(?:URDAY)?|SUN(?:DAY)?)\b/gi;
 
-  const timePart = dayMatch ? raw.slice(dayMatch[0].length) : raw;
+  const days = [];
+  for (const m of raw.matchAll(dayRegex)) {
+    const code = DAY_ALIASES[m[1].toUpperCase()];
+    if (code && !days.includes(code)) days.push(code);
+  }
+  const normalizedDay = days[0] || null;
+  const timePart = raw.replace(dayRegex, ' ').replace(/[+,/&]/g, ' ');
 
   const found = [...timePart.matchAll(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?/gi)].map(x => ({
     h: Number(x[1]),
@@ -290,6 +295,7 @@ function parseSchedule(schedule) {
 
   return {
     day: normalizedDay,
+    days,
     startMinutes,
     timeLabel: Number.isFinite(startMinutes)
       ? endMinutes !== null
@@ -664,6 +670,13 @@ export default function App() {
     );
   }, [activeCcCourse, activeClass?.codecombatLevelKey]);
 
+  const activeSessionsPerWeek = useMemo(() => {
+    if (!activeClass) return 1;
+    if (activeClass.sessionsPerWeek) return Number(activeClass.sessionsPerWeek) || 1;
+    const parsedDaysCount = activeClass._sched?.days?.length || 0;
+    return parsedDaysCount > 1 ? parsedDaysCount : 1;
+  }, [activeClass]);
+
   const scheduledLessons = useMemo(
     () =>
       buildLessonSchedule(
@@ -673,7 +686,9 @@ export default function App() {
         {
           skippedDates: activeClass?.skippedDates,
           dateOverrides: activeClass?.dateOverrides,
-          manualLesson: activeClass ? manualLessonByClass[activeClass.id] : null
+          manualLesson: activeClass ? manualLessonByClass[activeClass.id] : null,
+          sessionsPerWeek: activeSessionsPerWeek,
+          scheduleDays: activeClass?._sched?.days || []
         }
       ),
     [
@@ -682,6 +697,8 @@ export default function App() {
       activeClass?.skippedDates,
       activeClass?.dateOverrides,
       activeClass?.id,
+      activeClass?._sched,
+      activeSessionsPerWeek,
       manualLessonByClass
     ]
   );
@@ -700,12 +717,25 @@ export default function App() {
     ? movePick
     : String(upcomingLessons[0]?.lesson ?? '');
 
-  const activeLessonObj =
-    scheduledLessons.find(l => l.lesson === selectedLessonNumber) ||
-    nextActiveLesson ||
-    scheduledLessons[0] ||
-    null;
-
+  const activeLessonObj = useMemo(() => {
+    const picked =
+      scheduledLessons.find(l => l.lesson === selectedLessonNumber) ||
+      nextActiveLesson ||
+      scheduledLessons[0] ||
+      null;
+    if (!picked || !activeModule?.lessons) return picked;
+    const targetLessonNum = picked.curriculumLesson ?? picked.lesson;
+    const matchedLesson = activeModule.lessons.find(l => Number(l.lesson) === Number(targetLessonNum));
+    return matchedLesson
+      ? {
+        ...picked,
+        title: matchedLesson.title || picked.title,
+        project: matchedLesson.project ?? picked.project,
+        concepts: matchedLesson.concepts ?? picked.concepts,
+        lessonUrl: matchedLesson.lessonUrl ?? picked.lessonUrl
+      }
+      : picked;
+  }, [scheduledLessons, selectedLessonNumber, nextActiveLesson, activeModule]);
   const emptyLessonDraft = { content: '', feedback: {} };
   const lessonDraft = (activeClass && lessonDrafts[activeClass.id]) || emptyLessonDraft;
   const canSaveLesson =
@@ -853,11 +883,13 @@ export default function App() {
   };
 
   const handleSubmitClassForm = values => {
+    const sessionsPerWeek = Number(values.sessionsPerWeek) || 1;
     if (classForm?.mode === 'edit') {
       const moduleChanged = values.moduleId && values.moduleId !== classForm.cls.moduleId;
       updateClass(classForm.cls.id, {
         name: values.name,
         level: values.level,
+        sessionsPerWeek,
         schedule: values.schedule,
         capacity: values.capacity,
         moduleId: values.moduleId || classForm.cls.moduleId,
@@ -881,6 +913,7 @@ export default function App() {
           name: values.name,
           track: values.track,
           level: values.level,
+          sessionsPerWeek,
           schedule: values.schedule,
           capacity: values.capacity,
           enrolledIds: [],
@@ -947,7 +980,7 @@ export default function App() {
     if (!activeClass || !item) return;
     if (
       !window.confirm(
-        `No class on ${item.date} (L${item.lesson})?\nThis lesson and every lesson after it move forward one week.`
+        `No class on ${item.date} (L${item.lesson})?\nThis lesson and every lesson after it shift forward.`
       )
     )
       return;
@@ -1181,7 +1214,6 @@ export default function App() {
     setLessonDrafts(prev => ({ ...prev, [activeClass.id]: { content: '', feedback: {} } }));
     triggerToast('Lesson saved');
 
-    // Auto-fill feedback vào tab TEACHER GIAO cho các học sinh có feedback và không bị archived
     if (import.meta.env.VITE_SHEET_WEB_APP_URL) {
       const targetStudents = activeClassStudents.filter(
         stu => !stu.sheetArchived && Boolean(studentFeedback[stu.id])
@@ -1548,6 +1580,8 @@ export default function App() {
                         : c.moduleId
                           ? ` • ${MODULES.find(m => m.id === c.moduleId)?.name.split(':')[0] || ''}`
                           : '';
+                      const wkCount =
+                        c.sessionsPerWeek || (c._sched?.days?.length > 1 ? c._sched.days.length : 1);
                       return (
                         <div
                           key={c.id}
@@ -1570,7 +1604,7 @@ export default function App() {
                             </span>
                           </div>
                           <div className="text-[11px] text-[#6b7280] truncate">
-                            {c.name} • {c.level}
+                            {c.name} • {c.level} • {wkCount}x/wk
                             {ccTag}
                           </div>
                         </div>
@@ -1683,8 +1717,8 @@ export default function App() {
                     <div>
                       <span className="text-[#6b7280] block text-[11px]">Schedule</span>
                       <span className="text-[#111827]">
-                        {activeClass._sched?.day
-                          ? `${DAY_LABELS[activeClass._sched.day]} (${activeClass._sched.timeLabel})`
+                        {activeClass._sched?.days?.length
+                          ? `${activeClass._sched.days.map(d => DAY_LABELS[d]).join(' & ')} (${activeClass._sched.timeLabel}) • ${activeSessionsPerWeek}x/wk`
                           : activeClass.schedule || '—'}
                       </span>
                     </div>
@@ -1904,7 +1938,7 @@ export default function App() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                       <div className="space-y-1.5">
                         <div className="text-[11px] text-[#6b7280]">
-                          No class that week — later lessons shift forward by one week
+                          Skip this session — later lessons shift forward
                         </div>
                         <div className="flex gap-1.5">
                           <select
@@ -1932,7 +1966,7 @@ export default function App() {
 
                       <div className="space-y-1.5">
                         <div className="text-[11px] text-[#6b7280]">
-                          Delay from this lesson — following lessons continue weekly from the new date
+                          Delay from this lesson — following lessons continue from the new date
                         </div>
                         <div className="flex gap-1.5">
                           <select
@@ -1978,7 +2012,7 @@ export default function App() {
                               Off {fmtShortDate(d)}
                               <button
                                 type="button"
-                                title="Restore this week"
+                                title="Restore this date"
                                 onClick={() => handleRestoreSkippedDate(d)}
                                 className="cursor-pointer"
                               >
@@ -2108,7 +2142,9 @@ export default function App() {
                               const today = todayLocalIso();
                               const startSched = startIso
                                 ? buildLessonSchedule(activeModule.lessons || [], 1, startIso, {
-                                  skippedDates: activeClass.skippedDates
+                                  skippedDates: activeClass.skippedDates,
+                                  sessionsPerWeek: activeSessionsPerWeek,
+                                  scheduleDays: activeClass?._sched?.days || []
                                 })
                                 : [];
                               const lessonsDone = startSched.filter(l => l.date < today).length;
@@ -2797,7 +2833,7 @@ export default function App() {
           initial={classForm.mode === 'edit' ? classForm.cls : { track: activeTrack }}
           tracks={formTracks}
           modules={MODULES}
-          dayOfSchedule={str => parseSchedule(str).day}
+          daysOfSchedule={str => parseSchedule(str).days}
           onSubmit={handleSubmitClassForm}
           onClose={() => setClassForm(null)}
         />

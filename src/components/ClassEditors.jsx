@@ -53,16 +53,19 @@ export function ClassFormModal({
   initial,
   tracks,
   modules,
-  dayOfSchedule, // (scheduleString) => 'MON'..'SUN' | null
+  daysOfSchedule, // (scheduleString) => ['MON', ...]
   onSubmit,
   onClose
 }) {
   const isEdit = mode === 'edit';
-  // Trong ClassFormModal (ClassEditors.jsx)
+  const initialDays = daysOfSchedule ? daysOfSchedule(initial?.schedule || '') : [];
+
   const [form, setForm] = useState({
     name: initial?.name || '',
     track: initial?.track || tracks[0] || '',
     level: initial?.level || '',
+    sessionsPerWeek:
+      initial?.sessionsPerWeek || (initialDays.length > 1 ? initialDays.length : 1),
     schedule: initial?.schedule || '',
     capacity: initial?.capacity ?? 6,
     moduleStartDate: initial?.moduleStartDate || initial?.nextSessionDate || todayIso(),
@@ -71,8 +74,6 @@ export function ClassFormModal({
     moduleId: initial?.moduleId || ''
   });
 
-  // Kiểm tra thứ của moduleStartDate
-  
   const [error, setError] = useState('');
 
   const set = key => e => setForm(f => ({ ...f, [key]: e.target.value }));
@@ -82,28 +83,48 @@ export function ClassFormModal({
     [modules, form.track]
   );
 
-  const scheduleDay = dayOfSchedule(form.schedule);
+  const sessionsPerWeek = Number(form.sessionsPerWeek) || 1;
+  const scheduleDays = daysOfSchedule ? daysOfSchedule(form.schedule) : [];
   const dateObj = new Date(`${form.moduleStartDate}T00:00:00`);
   const dateDay = Number.isNaN(dateObj.getTime()) ? null : DAY_CODES[(dateObj.getDay() + 6) % 7];
-  const weekdayMismatch = scheduleDay && dateDay && scheduleDay !== dateDay;
+
+  const weekdayMismatch =
+    scheduleDays.length > 0 && dateDay && !scheduleDays.includes(dateDay);
+  const countMismatch =
+    scheduleDays.length > 0 && scheduleDays.length !== sessionsPerWeek;
 
   const handleSubmit = e => {
     e.preventDefault();
     const enrolled = (initial?.enrolledIds || []).length;
     if (!form.name.trim()) return setError('Class name is required.');
     if (!form.track) return setError('Pick a track.');
-    if (!scheduleDay)
-      return setError('Schedule must start with a weekday, e.g. "T4 18:00-19:30" or "WED 6PM-7:30PM".');
-    if (Number.isNaN(dateObj.getTime())) return setError('Pick a valid date for the current lesson.');
+    if (scheduleDays.length === 0) {
+      return setError(
+        sessionsPerWeek > 1
+          ? 'Nhập đủ các thứ trong tuần, ví dụ: "WED + FRI 6:30-7:30PM" hoặc "TUE + THU 7-8PM".'
+          : 'Schedule must include a weekday, e.g. "T4 18:00-19:30" or "WED 6PM-7:30PM".'
+      );
+    }
+    if (sessionsPerWeek > 1 && scheduleDays.length < sessionsPerWeek) {
+      return setError(
+        `Bạn đang chọn ${sessionsPerWeek} buổi/tuần nhưng Weekly slot mới có ${scheduleDays.length} thứ (${scheduleDays.join(', ')}).`
+      );
+    }
+    if (Number.isNaN(dateObj.getTime())) {
+      return setError('Pick a valid start date for Lesson 1.');
+    }
     const capacity = Number(form.capacity);
     if (!Number.isFinite(capacity) || capacity < 1) return setError('Capacity must be at least 1.');
-    if (capacity < enrolled)
+    if (capacity < enrolled) {
       return setError(`${enrolled} students are already enrolled, so capacity can't be lower.`);
+    }
+
     setError('');
     onSubmit({
       ...form,
       name: form.name.trim(),
       level: form.level.trim(),
+      sessionsPerWeek,
       schedule: form.schedule.trim(),
       meetLink: form.meetLink.trim(),
       studyingApp: form.studyingApp.trim(),
@@ -116,9 +137,26 @@ export function ClassFormModal({
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
           <div className="col-span-2">
-            <Field label="Class name">
-              <input className={inputCls} value={form.name} onChange={set('name')} autoFocus />
+            <Field
+              label="Module start date (Lesson 1)"
+              hint={
+                sessionsPerWeek >= 2
+                  ? `Hệ thống tự rải 20 buổi theo ${sessionsPerWeek} buổi/tuần (${scheduleDays.join(' + ') || 'các thứ đã chọn'}) và tự lùi khi có buổi nghỉ.`
+                  : 'Hệ thống tự tính 10 buổi hàng tuần từ ngày này và tự lùi khi có buổi nghỉ.'
+              }
+            >
+              <input
+                type="date"
+                className={inputCls}
+                value={form.moduleStartDate}
+                onChange={set('moduleStartDate')}
+              />
             </Field>
+            {weekdayMismatch && (
+              <div className="text-[11px] text-[#854d0e] mt-1">
+                Heads up: ngày này là {dateDay}, không nằm trong lịch ({scheduleDays.join(', ')}).
+              </div>
+            )}
           </div>
 
           <Field label="Track" hint={isEdit ? 'Track is fixed after the class is created.' : undefined}>
@@ -137,16 +175,26 @@ export function ClassFormModal({
           </Field>
 
           <Field label="Level">
-            <input className={inputCls} value={form.level} onChange={set('level')} placeholder="e.g. Beginner" />
-          </Field>
-
-          <Field label="Weekly slot" hint='Format: "T4 18:00-19:30"'>
             <input
               className={inputCls}
-              value={form.schedule}
-              onChange={set('schedule')}
-              placeholder="T4 18:00-19:30"
+              value={form.level}
+              onChange={set('level')}
+              placeholder="e.g. Type 1"
             />
+          </Field>
+
+          <Field label="Sessions / week">
+            <select
+              className={inputCls}
+              value={form.sessionsPerWeek}
+              onChange={e =>
+                setForm(f => ({ ...f, sessionsPerWeek: Number(e.target.value) }))
+              }
+            >
+              <option value={1}>1 buổi / tuần</option>
+              <option value={2}>2 buổi / tuần</option>
+              <option value={3}>3 buổi / tuần</option>
+            </select>
           </Field>
 
           <Field label="Capacity">
@@ -161,23 +209,25 @@ export function ClassFormModal({
 
           <div className="col-span-2">
             <Field
-              label={isEdit ? 'Date of the current lesson' : 'Date of the first lesson'}
+              label="Weekly slot"
               hint={
-                isEdit
-                  ? 'Changing this moves the current lesson and every lesson after it (weekly).'
-                  : undefined
+                sessionsPerWeek > 1
+                  ? 'Ghi đủ các thứ trong tuần, VD: "WED + FRI 6:30-7:30PM" hoặc "TUE + THU 7-8PM"'
+                  : 'Format: "T4 18:00-19:30" hoặc "WED 6:30-7:30PM"'
               }
             >
               <input
-                type="date"
                 className={inputCls}
-                value={form.nextSessionDate}
-                onChange={set('nextSessionDate')}
+                value={form.schedule}
+                onChange={set('schedule')}
+                placeholder={
+                  sessionsPerWeek > 1 ? 'WED + FRI 6:30-7:30PM' : 'T4 18:00-19:30'
+                }
               />
             </Field>
-            {weekdayMismatch && (
+            {countMismatch && (
               <div className="text-[11px] text-[#854d0e] mt-1">
-                Heads up: this date is a {dateDay}, but the weekly slot says {scheduleDay}.
+                Lưu ý: Đang chọn {sessionsPerWeek} buổi/tuần nhưng lịch đang có {scheduleDays.length} thứ ({scheduleDays.join(', ')}).
               </div>
             )}
           </div>
@@ -198,7 +248,11 @@ export function ClassFormModal({
           <div className="col-span-2">
             <Field
               label="Module start date (Lesson 1)"
-              hint="Hệ thống tự tính 10 buổi hàng tuần từ ngày này và tự lùi khi có buổi nghỉ."
+              hint={
+                sessionsPerWeek > 1
+                  ? `Hệ thống tự rải 10 buổi theo ${sessionsPerWeek} buổi/tuần (${scheduleDays.join(' + ') || 'các thứ đã chọn'}) và tự lùi khi có buổi nghỉ.`
+                  : 'Hệ thống tự tính 10 buổi hàng tuần từ ngày này và tự lùi khi có buổi nghỉ.'
+              }
             >
               <input
                 type="date"
@@ -209,7 +263,7 @@ export function ClassFormModal({
             </Field>
             {weekdayMismatch && (
               <div className="text-[11px] text-[#854d0e] mt-1">
-                Heads up: this date is a {dateDay}, but the weekly slot says {scheduleDay}.
+                Heads up: ngày này là {dateDay}, không nằm trong lịch ({scheduleDays.join(', ')}).
               </div>
             )}
           </div>
@@ -295,8 +349,8 @@ export function AddStudentModal({ cls, candidates, onAddExisting, onCreateNew, o
             type="button"
             onClick={() => setTab(id)}
             className={`px-2.5 py-1 text-xs border rounded-sm cursor-pointer ${tab === id
-                ? 'bg-[#111827] text-white border-[#111827]'
-                : 'bg-white text-[#374151] border-[#e5e7eb] hover:bg-[#f3f4f6]'
+              ? 'bg-[#111827] text-white border-[#111827]'
+              : 'bg-white text-[#374151] border-[#e5e7eb] hover:bg-[#f3f4f6]'
               }`}
           >
             {label}
